@@ -26,9 +26,9 @@ dotnet build ./src/ValleyLedger/ValleyLedger.csproj -c Release '-p:GamePath=C:\G
 ## 测试各自证明什么
 
 - Check-Docs：当前基线、需求映射、局部链接及已记录核心报告源码指纹一致。
-- Test-Core：61 项，含 640,000 次固定种子操作；只验证假物品适配器下搬运、批次锁生命周期、请求序号、分页快照和生成策略/边界，不证明实际生成或菜单渲染。
+- Test-Core：84 项，含 640,000 次固定种子操作；只验证假物品适配器下搬运、批次锁生命周期、请求序号、分页快照、生成策略/边界及客机 prepare/commit/receipt/ACK 故障状态机，不证明实际生成或菜单渲染。
 - Test-GameAdapter：18 项，加载本机合法游戏程序集与原创合成内容，不启动游戏；验证实际物品/库存/箱锁以及两个 Inventory 原生根的内存增量，不证明SMAPI或网络传输。
-- Test-NativeSync：23项，实际Farmer/NetFarmerRoot+四项明确的夹具初始化跳过；原生箱批次、镜像回包、原生插值收据、冻结拾取和整根广播保护。无运行游戏或SMAPI传输，尚未接到取放事务入口。
+- Test-NativeSync：30项，实际Farmer/NetFarmerRoot+四项明确的夹具初始化跳过；原生箱批次、镜像回包、原生插值收据、冻结拾取和整根广播保护。新增同一份生产协议和 NativePeerTransfer 后端的实际取出/存入、重复消息、部分容量和插值检查。没有运行游戏或 SMAPI 传输；SMAPI 适配器只有编译证据。
 - Test-Knowledge：Ruff + 26 项合成夹具；只验证受限字面量读取、离线研究规范化、诊断、来源保留及输出护栏。
 - 游戏与双人实测：尚未执行，仍是发布前必过门槛。
 
@@ -42,7 +42,7 @@ dotnet build ./src/ValleyLedger/ValleyLedger.csproj -c Release '-p:GamePath=C:\G
 
 - 默认 B 打开菜单，可配置 OpenKey；或载入隔离测试档后执行 `valleyledger_open`。
 - `valleyledger_creative on|off` 仅房主可执行；默认 off，客户端本地开关不能替代房主策略。显式生成只写使用者本人的背包，不操作队友背包或扣箱子库存。
-- 房主真实取放已接入；客机向房主获取全地图库存展示快照，真实取放仍禁用。消息传输未实测，不能把核心协议测试宣称为联机通过。
+- 房主真实取放已接入；客机向房主获取全地图库存展示快照，真实取放在双方显式开启 EnableExperimentalMultiplayerTransfers 后可走实验路径，默认关闭。消息传输未实测，不能把核心协议测试宣称为联机通过。
 - 百科八栏目已有 UI 容器，但仅运行时基础信息和来源说明有内容，其他栏目明确未导入。
 - 尚未启动游戏验证这些行为。不要在正式存档试用，不覆盖已装 Mod。完整包仍按既定门槛后再交。
 
@@ -59,3 +59,14 @@ dotnet build ./src/ValleyLedger/ValleyLedger.csproj -c Release '-p:GamePath=C:\G
 Test-All先记录源代码指纹，全部完成后确认没有并发源码变化，再写有限通过结果。旧成功标记在运行前失效。纯核心、程序集适配、NativeSync分别记录provenance；Check-Docs会检查三者不是失败/过期报告。默认证据在work，打包输出在忽略的artifacts，不复制现有Mods或存档。
 
 Build-TestPackage只产出明确的alpha测试包，拒绝覆盖同名ZIP；严格白名单并逐条校验压缩后内容哈希。详见测试包说明。**此命令不代表通过T-RELEASE-01的游戏内安装/升级/卸载验证**，也不自动发布GitHub Release。
+
+
+## alpha.3 联机实验与排障
+
+仅用于隔离存档：房主和使用者安装同一构建，在各自配置将 `EnableExperimentalMultiplayerTransfers` 设为 `true`，重新启动并联机。缺任一端同协议支持或未开启时不开放客机写入。创造模式开关独立。
+
+客机开始前强制调用原版 `Game1.Multiplayer.UpdateLate(forceSync: true)` 刷出已有原生队列，再冻结拾取及 Farmer 广播；房主 prepare 和 commit 均核对正常远端 Farmer 镜像指纹。原生队列与 SMAPI 直发跨路径的真实顺序仍需运行游戏记录，不能从内存测试推断。
+
+提交前等待超时可取消；提交后只查询原票据。原生包完整且校验成功才交给 Read，等待正常更新后的指纹确认；丢 ACK 只重发 ACK。结果不确定或原生解析失败保留保护，控制台 `valleyledger_disconnect` 走原版退出标题流程后再重连。它不生成补偿，不保证未实测的断线恢复已安全。
+
+`PeerTransferRuntime`、联机策略接线、菜单模态保护目前只有编译/静态复核；生产纯协议和原生后端有自动测试，两种证据不可互换。整个 Farmer root 的增量可能包含背包外的原生字段，也必须在游戏矩阵中核对；不是自定义“仅物品 JSON”。

@@ -9,9 +9,9 @@
   ],
   "gameAssemblyVersion": "1.6.15.24356",
   "gameAssemblySha256": "7f1e5b8e58d2758b78570ba771bbeb03d33522f62188bf6c32edf0cf626deaee",
-  "total": 23,
+  "total": 30,
   "failures": 0,
-  "durationMilliseconds": 3182,
+  "durationMilliseconds": 3128,
   "checks": [
     {
       "name": "actual Farmer connection packet preserves inventory fingerprint without a running game",
@@ -125,6 +125,41 @@
     },
     {
       "name": "peer guard permits authenticated native result reading but waits for the separate receipt",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "shared protocol moves original native chest item and requires a verified receipt before ACK",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "shared protocol retains native guard while an existing stack interpolates",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "shared protocol native partial capacity records only the moved quantity",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "shared protocol native deposit clears actual guest slot without item factories",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "shared protocol duplicate native commit and result do not duplicate real quantities",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "shared protocol missing native result keeps protection even after long timeout and abandon",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "shared protocol native full backpack reports zero movement with unchanged source",
       "passed": true,
       "error": null
     }

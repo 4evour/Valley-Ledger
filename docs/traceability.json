@@ -42,13 +42,18 @@
         "T-MP-01",
         "T-MP-06"
       ],
-      "implementationStatus": "partial_host_real_transfer_client_transfer_pending",
-      "verificationStatus": "partial_core_and_synthetic_game_assembly_evidence_only",
+      "implementationStatus": "partial_host_transfer_and_opt_in_experimental_peer_transaction_wired",
+      "verificationStatus": "core_and_native_backend_fixtures_only_smapi_transport_and_game_untested",
       "evidence": [
         {
           "path": "docs/evidence/game-adapter-tests.json",
           "scope": "18_installed_assembly_synthetic_fixture_checks",
           "doesNotProve": "running_game_or_transport_or_two_computer_multiplayer"
+        },
+        {
+          "path": "docs/evidence/native-sync-tests.json",
+          "scope": "30_installed_native_root_guard_and_production_protocol_backend_checks",
+          "doesNotProve": "SMAPI_adapter_runtime_queue_order_observers_disconnect_save_reconnect_or_two_computers"
         }
       ]
     },
@@ -71,13 +76,18 @@
         "T-CORE-02",
         "T-GAME-02"
       ],
-      "implementationStatus": "partial_host_real_transfer_client_transfer_pending",
-      "verificationStatus": "partial_core_and_synthetic_game_assembly_evidence_only",
+      "implementationStatus": "partial_host_transfer_and_opt_in_experimental_peer_transaction_wired",
+      "verificationStatus": "core_and_native_backend_fixtures_only_smapi_transport_and_game_untested",
       "evidence": [
         {
           "path": "docs/evidence/game-adapter-tests.json",
           "scope": "18_installed_assembly_synthetic_fixture_checks",
           "doesNotProve": "running_game_or_transport_or_two_computer_multiplayer"
+        },
+        {
+          "path": "docs/evidence/native-sync-tests.json",
+          "scope": "30_installed_native_root_guard_and_production_protocol_backend_checks",
+          "doesNotProve": "SMAPI_adapter_runtime_queue_order_observers_disconnect_save_reconnect_or_two_computers"
         }
       ]
     },
@@ -100,13 +110,13 @@
         "T-MP-01",
         "T-MP-09"
       ],
-      "implementationStatus": "incomplete",
-      "verificationStatus": "partial_native_farmer_root_fixture_evidence_not_SMAPI_transport",
+      "implementationStatus": "partial_host_transfer_and_opt_in_experimental_peer_transaction_wired",
+      "verificationStatus": "core_and_native_backend_fixtures_only_smapi_transport_and_game_untested",
       "evidence": [
         {
           "path": "docs/evidence/native-sync-tests.json",
-          "scope": "23_native_farmer_root_and_guard_checks_with_four_initialization_suppressions",
-          "doesNotProve": "SMAPI_commit_flow_network_disconnect_save_or_two_computer_test"
+          "scope": "30_installed_native_root_guard_and_production_protocol_backend_checks",
+          "doesNotProve": "SMAPI_adapter_runtime_queue_order_observers_disconnect_save_reconnect_or_two_computers"
         }
       ]
     },
@@ -127,12 +137,12 @@
         "T-MP-08",
         "T-MP-10"
       ],
-      "implementationStatus": "partial_host_real_transfer_client_transfer_pending",
-      "verificationStatus": "partial_native_farmer_root_fixture_evidence_not_SMAPI_transport",
+      "implementationStatus": "partial_host_transfer_and_opt_in_experimental_peer_transaction_wired",
+      "verificationStatus": "core_and_native_backend_fixtures_only_smapi_transport_and_game_untested",
       "evidence": [
         {
           "path": "docs/evidence/core-tests.json",
-          "scope": "partial_core_only_61_checks_640000_fake_adapter_moves",
+          "scope": "partial_core_only_84_checks_640000_fake_adapter_moves_and_peer_protocol_faults",
           "doesNotProve": "game_adapter_or_multiplayer"
         },
         {
@@ -142,8 +152,8 @@
         },
         {
           "path": "docs/evidence/native-sync-tests.json",
-          "scope": "23_native_farmer_root_and_guard_checks_with_four_initialization_suppressions",
-          "doesNotProve": "SMAPI_commit_flow_network_disconnect_save_or_two_computer_test"
+          "scope": "30_installed_native_root_guard_and_production_protocol_backend_checks",
+          "doesNotProve": "SMAPI_adapter_runtime_queue_order_observers_disconnect_save_reconnect_or_two_computers"
         }
       ]
     },

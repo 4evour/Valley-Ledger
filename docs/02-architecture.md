@@ -65,3 +65,8 @@ UI 不自行修改箱子或抓网页。百科身份用 QualifiedItemId；真实�
 ## 8. 当前已接入代码（不更改完整目标）
 
 房主真实取放使用TransferBatch/NativeChestContainer，等锁后重查、同步移动、幂等释放；批次可部分成功，取消只停止后续步骤。没有隐藏中转或新增存档字段。客机用分页StockSnapshot显示房主全图扫描结果，协议模型有回归，但真实消息传输与客机真实取放尚未通过验证。调查与原生程序集实验的边界见 [联机笔记](09-multiplayer-notes.md)。
+
+
+### alpha.3 实验补充
+
+PeerTransferHost/Client 已由 PeerTransferRuntime 接SMAPI消息和原生菜单；NativePeerTransfer复用原版箱锁/真实Farmer镜像，显式原生增量回传。双端同构建显式开启实验开关，默认关闭。实际背包指纹确认后才解冻/ACK；未决不能因超时、关闭菜单或ReturnedToTitle释放，实际Disconnect后才清理。没有持久化中转。纯协议和原生后端联动已自动测试，SMAPI队列、磁盘保存、旁观者与真实联机未测；完整状态见联机笔记末节。

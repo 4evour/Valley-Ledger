@@ -3,5 +3,5 @@
     <OutputType>Exe</OutputType><TargetFramework>net6.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><LangVersion>10</LangVersion>
   </PropertyGroup>
   <ItemGroup><Compile Include="../../src/ValleyLedger/Core/Transfer.cs" Link="Core/Transfer.cs"/><Compile Include="../../src/ValleyLedger/Core/CreativeGate.cs" Link="Core/CreativeGate.cs"/><Compile Include="../../src/ValleyLedger/Core/TransferBatch.cs" Link="Core/TransferBatch.cs"/>  <Compile Include="../../src/ValleyLedger/Core/StockSnapshot.cs" Link="Core/StockSnapshot.cs"/>
-  </ItemGroup>
+  <Compile Include="../../src/ValleyLedger/Core/PeerTransferProtocol.cs" Link="Core/PeerTransferProtocol.cs"/><Compile Include="../../src/ValleyLedger/Core/PeerTransferClient.cs" Link="Core/PeerTransferClient.cs"/></ItemGroup>
 </Project>

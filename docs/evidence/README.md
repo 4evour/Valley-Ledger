@@ -4,9 +4,9 @@
 
 | 文件 | 证据边界 |
 | --- | --- |
-| core-tests.json | 61项通过；640,000次固定种子搬运；假物品适配器、批次协调/取消/锁、RequestFence、CreativeGate、分页快照模型 |
+| core-tests.json | 84项通过；640,000次固定种子搬运；假物品适配器、批次协调/取消/锁、RequestFence、CreativeGate、分页快照模型和客机事务故障状态机 |
 | game-adapter-tests.json | 18项通过；本机合法游戏DLL+原创合成内容/最小身份夹具；实际Inventory、getOne品质/modData/preserve/颜色、成对Inventory根内存增量、原版箱锁与真实箱子适配 |
-| native-sync-tests.json | 23项实际Farmer/NetFarmerRoot、原版箱批次到远端镜像、显式原生回包、正常插值收据及冻结补丁检查；四项夹具初始化被跳过；无真实传输/保存/断线 |
+| native-sync-tests.json | 30项实际Farmer/NetFarmerRoot、原版箱批次到远端镜像、显式原生回包、正常插值收据及冻结补丁、同一份生产协议/原生后端联动检查；四项夹具初始化被跳过；无真实传输/保存/断线 |
 | *-provenance.json | 对应测试的源文件SHA-256，用于发现过期证据，不是数字签名或正确性证明 |
 | verification.json | 整体构建、知识回归/Ruff和文档检查的有限自动验证结果；gameProcessTested/twoComputerTested/completeEncyclopedia均false |
 | source-state.json | 汇总执行时的源码指纹；不含游戏资源、存档或Wiki缓存 |

@@ -1,10 +1,10 @@
 {
   "suite": "ValleyLedger.CoreTests",
   "evidenceScope": "game-independent core only; not game adapter or multiplayer validation",
-  "total": 61,
+  "total": 84,
   "failures": 0,
   "randomMoves": 640000,
-  "durationMilliseconds": 15719,
+  "durationMilliseconds": 14775,
   "checks": [
     {
       "name": "empty source and null slot are no-ops",
@@ -308,6 +308,121 @@
     },
     {
       "name": "snapshot copies collected page arrays rather than aliasing caller-owned slots",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer transfer complete handshake waits for native receipt and ACK",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer duplicate commits and queries never repeat backend",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer backend failure after mutation stays uncertain without replay",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer dropped commit can only query not blindly recommit",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer prepare timeout releases only before commit and ignores late ticket",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer preflight local change cancels without a commit",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer host baseline changes before commit reject without movement",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer wrong sender session nonce sequence and ticket cannot write",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer untrusted result cannot unlock or parse native packet",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer out of order pages and identical duplicate pages apply once",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer conflicting page freezes and never parses partial native data",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer checksum failure never calls native reader",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer page bounds reject oversized and inconsistent metadata",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer ACK loss resends ACK without repeating native application",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer unacknowledged result blocks a new sequence and nonce rotation",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer backend reentrancy cannot enter a second real transfer",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer abandon after commit never disposes inventory protection",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer lost commit query eventually proves an expired ticket never executed",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer native apply exception retains protection and does not retry the parser",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer can begin a higher sequence after confirmed ACK but old commit stays dead",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer cached result bytes are isolated from returned transport arrays",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer native receipt timeout reports uncertainty without unlocking or rereading",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer expired unused prepare permits a higher sequence",
       "passed": true,
       "error": null
     }

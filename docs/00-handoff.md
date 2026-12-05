@@ -1,63 +1,64 @@
 # 上下文恢复与接续入口
 
-基线 v0.2，2026-12-05。**本文件是接续索引，不替代读取当前代码和重新验证。**
+基线 v0.2，2026-12-05。每次恢复后读取当前代码及fresh验证，不把此文件当测试。
 
-## 1. 不得跑偏的目标
+## 1. 目标与不可改要求
 
-在 `D:/StardewItemAssistant` 持续开发星谷万物簿 / Valley Ledger，GitHub `4evour/Valley-Ledger`。目标是完整原生 SMAPI Mod：普通共享箱子全局查询/真实取放、详细客观百科、正常合作联机，另有独立物品生成模式。
+在 `D:/StardewItemAssistant` 开发星谷万物簿 / Valley Ledger；GitHub `4evour/Valley-Ledger`，代码 ValleyLedger，SMAPI ID ValleyLedger.Core。用户要求持续做到完整版本，不等逐阶段Alpha审批，不需要Docker。
 
-用户不要求中间 Alpha 逐阶段验收，不需要准备 Docker，不让广泛兼容性阻塞。普通技术细节自行处理；内部测试与真实联机验证仍要做。不是只做三样本、只给 Wiki 链接、只支持客机当前地图或只完成浏览器界面。
+普通共享木/石箱与大号变体全部默认共享，全图真实取放、完整客观百科、原生UI、正常合作联机；独立生成模式默认关。无私人箱/排除、定位、任务/献祭缺口判断、卖留建议。百科批量Wiki复用优先，不逐物品手写、不缩成链接/三样本。持久化中转未批准也未启用。首发Windows Steam、中文、键鼠、不同电脑联机，不以其他平台/任意Mod兼容阻塞。
 
-百科全部栏目保留，批量复用 Wiki 优先；不判断当前任务/献祭进度、不做卖留建议。所有支持箱子默认共享，不加权限/排除。持久化中转未定，优先原版/开源，不因已有草架就默认采用。
+不动正式存档，不覆盖现有Mods，不上传SDK/游戏DLL/贴图/存档/账号/反编译代码/未经许可Wiki缓存。原创代码MIT不改变第三方许可。不强推、不自动发Release。编译、纯核心、真实程序集夹具、游戏、真实联机证据分开。
 
-## 2. 按这个顺序恢复
+## 2. 恢复顺序与命令
 
-1. 读根目录 AGENTS.md、docs/README.md、docs/baseline.json 与最新 decisions。
-2. 看 git status、src/tests/scripts 实际文件，再读 docs/07-decisions-status.md。
-3. 查看 work 中现有测试/数据诊断，不把旧报告当最新代码的通过证据。
-4. 普通开发继续推进；不重新让用户核定已经解决的交付/环境事项。
+1. 根AGENTS、docs/README、baseline、07-decisions-status、09-multiplayer-notes末节。
+2. git status/log与src/tests/scripts，不重复安装SDK或已有根同步实验。
+3. 检查报告来源指纹；改源码就重新跑测试，不能只改哈希/数字。
 
-## 3. 已有工作（不等于目标完成）
+本机游戏 `D:/Steam/steamapps/common/Stardew Valley`；已记录1.6.15/SMAPI4.5.2，实际启动前复核。SDK `work/sdk/dotnet.exe` 6.0.428；Python `C:/Users/Lenovo/AppData/Local/Programs/Python/Python311/python.exe`。
 
-- `ModEntry`、`Catalog/ItemCatalog`、`Runtime/LedgerSession`、`UI/LedgerMenu` 与 `Core/CreativeGate` 已有原生路径。入口**不启用旧 StorageService**，无中转库存或新增存档字段。
-- 房主真实取放已接入：`Core/TransferBatch.cs` + `Storage/NativeChestContainer.cs`；真实物品引用/原版 NetMutex，分箱同步移动、等锁重查、取消/超时隔离迟到回调。取消保留之前已完成的移动，不承诺整批回滚。
-- 客机全地图库存只读快照已接入：`Core/StockSnapshot.cs`，由房主扫描，128行/页，连接 nonce/序号、完整后原子替换显示、10秒超时、上限32,768组。**尚未实际传输验证，客机真实取放仍明确禁用。**
-- 核心测试61项通过，640,000次种子移动。新增真实游戏程序集测试18项：合成内容/最小身份夹具，验证实际 Inventory/getOne/属性/NetRoot内存增量/箱锁；无游戏进程、存档、SMAPI事件或网络传输。报告见 docs/evidence；不能冒充游戏实测。
-- 新增`Storage/NativeInventorySync.cs`、`Runtime/PeerInventoryGuard.cs`与NativeSyncTests **23项通过**：实际Farmer/NetFarmerRoot原生包、房主真实箱子/批次到客机镜像、原生回包、正常插值收据和六项冻结补丁。夹具跳过四项非库存初始化，完整边界见09笔记。**尚未接入实际联机事务，ModEntry未安装这些运行时补丁，客机取放仍禁用。**
-- `scripts/Test-All.ps1` 汇总核心61、真实程序集适配18、新增NativeSync23、26项知识回归/Ruff、Mod编译和文档检查，写源码指纹；`Build-TestPackage.ps1` 调用新验证再按严格白名单打技术alpha包。不自动Release，不把技术包当完成。
-- 知识管线仍有受限Lua读取/离线研究规范化与26项回归。研究索引2,150目录/486变体/642送礼源/36鱼塘源、572诊断，**完整百科条目=0，releaseEligible=false**。完整语义与分发数据仍缺。英文Wiki通用许可已于本轮实际核对为CC BY-NC-SA 3.0（版权页revision139502），具体页面例外/署名仍需管线保留；BWIKI缓存不可借用这个许可。
-- work/sdk/dotnet.exe 6.0.428、work/tools/ilspycmd.exe 8.2；不重装SDK。参考源码 work/reference/StardewMods 固定 f804f7135d3f7c3aa663be9f78187cee0fe2f997；反编译仅留 work，不提交。
-- HTML原型仍在Codex输出目录，不是正式界面实现。
+```powershell
+& scripts/Test-All.ps1 -Python C:/Users/Lenovo/AppData/Local/Programs/Python/Python311/python.exe -OutputDirectory docs/evidence
+& scripts/Build-TestPackage.ps1 -Python C:/Users/Lenovo/AppData/Local/Programs/Python/Python311/python.exe -OutputDirectory artifacts/alpha3-clean
+```
 
-## 4. 立即继续的工作
+## 3. 当前实现（alpha.3，不是成品）
 
-1. 查看git diff与最新自动化报告；任何源码变化重新验证，不只改报告数字。当前工作不得被旧25项报告或旧alpha.2包覆盖。已有alpha.2二进制仍对应5a4d610，当前新源码尚未重新打包。
-2. 下一步立即实现客机**真实全地图取放**的prepare/commit/receipt/ACK与消息去重/结果查询，优先房主处理真实箱子+正常Farmer镜像+显式原生增量回传候选；不是重做已有23项原生实验。需要先确认原生队列flush和SMAPI直发顺序、客户端匹配房主已知背包基线后才冻结提交、丢ACK不重搬、断线前不广播旧整根。未确定结果不得靠超时/关菜单解冻。
-   - NativeInventoryReceipt只观察由正常原生更新落地后的背包指纹；15tick插值已实证不能把Read返回当完成。
-   - PeerInventoryGuard不可在ReturnedToTitle回调里无条件释放；真实Disconnect会强制广播旧整根，且Context可能已非WorldReady。保护要持续到确认结果或实际连接关闭。
-   - Guard未覆盖任意其他Mod直接写Items/Item.Stack，第一目标仍正常原版路径；不能用该限制删掉基本拾取/菜单/并发验证。
-   - 远程地点订阅保留备选，不继续无边界研究所有地图。持久化中转仍未批准，也不需要因这条原生候选创建隐藏库存。
-3. 在隔离测试环境验证原生渲染、输入、房主取放与生成；不得启动正式存档或覆盖既有Mod。游戏和双人验证仍未执行。
-4. 继续批量百科全栏目、版本条件与资料许可，不能逐物品手写、只留链接、把源码研究索引当完整百科。
-5. 审计后仅提交原创源码/测试/脚本/文档，正常推送。测试包明确alpha/缺口，完整目标仍active。
+- 原生ModEntry、ItemCatalog、LedgerSession、LedgerMenu，房主真实箱子批次已接；动态背包分页、品质、生成开关，客机房主全图128行/页展示快照。
+- 新增 `Core/PeerTransferProtocol.cs` / `PeerTransferClient.cs`，`Runtime/PeerTransferRuntime.cs`，`Storage/NativePeerTransfer.cs`。**已接SMAPI和原生菜单**，不是仅构建块。默认关闭；房主和使用者均需 `EnableExperimentalMultiplayerTransfers=true`、同构建才能启用实验客机写入。
+- 入口安装SMAPI自带Harmony的PeerInventoryGuard，失败则禁实验写入。无隐藏箱/中转/新增存档字段，旧StorageService仍不启用。
+- 链路：客机原版UpdateLate(forceSync:true)刷队列→冻结→prepare/基线核对→commit→房主真实箱锁/实物到正常远端Farmer镜像→缓存原生根delta→16KiB分页/4MiB上限/整包哈希→Read→正常插值后指纹receipt→解冻/ACK→ACK确认。
+- 固定主机会话/连接nonce/单调序号/票据，执行前设executing；重复commit不重搬；ACK前不超时驱逐结果，ACK后保留最新序号墓碑。prepare10秒过期、可安全取消；commit未知只能查询；明确未执行才释放保护。
+- NativeInventorySync.WriteDelta消耗dirty，不可拿来预览。Read不代表立即更新，NativeInventoryReceipt.Poll只观察正常游戏更新，不自行Tick/睡眠/重读。原生Read非原子，异常必须uncertain保留保护。
+- 菜单未决时模态，禁止关闭和事务重入；若菜单被替换，世界可用时重建。控制台 `valleyledger_disconnect` 走Game1.ExitToTitle退出再重连，不生成补偿。
+- Reset/ReturnedToTitle不能Dispose已提交保护：原版Disconnect会sendFarmhand+强制UpdateLate，旧整根广播需继续阻止，实际Game1.client=null后postfix清理。
+- observer走原生Farmer队列，真实排序未测。展示刷新/observer queue失败记录日志，不丢弃已经序列化的实物收据。
 
-## 5. 本轮问题与关键边界
+## 4. 已有自动验证与边界
 
-- 曾有一项真实程序集测试失败，已先复现再修复：headless Farmer 无构造夹具缺 `currentLocationRef`，而 NetLocationRef 又读 Game1 当前实例。夹具补充空位置引用与未构造的最小 Game1 getter 容器后18/18通过；没有删/跳过失败检查。它不是完整游戏模拟。
-- NetMutex按地点过滤会释放不在该地图的owner；全在线农民集合可保持远程锁。当前房主每次本线程取锁/移动/释放已验证合成路径，不能据此声称客机远程锁可用。
-- 两个 Inventory NetRoot 的内存增量往返已验证属性/守恒；**没有证明完整 Farmer/GameLocation 组合、保存或断网的原子性**。房主修改客机背包不会自动成为客机本地权威根更新，不能贸然放开。
-- 新增NativeSync初次出现11/12失败，原因是原生正常插值延迟。已修真实等待逻辑并增加收据/身份/前置状态检查，不删失败要求；23/23已通过。
-- 游戏记录版本Windows Steam1.6.15/SMAPI4.5.2，运行时net6.0；实际启动前复核。真实物品不得按展示ID重建。
+- Core 84项；640,000次固定种子移动。新增23项真实运行同份协议的故障模型：重放、丢包、丢ACK、分包/哈希、异常、超时/放弃、nonce、执行前去重。假物品不是游戏验证。
+- GameAdapter 18项，实际Inventory/getOne/NetRoot增量/NativeChestContainer，原创合成数据和最小身份夹具。
+- NativeSync 30项，实际Farmer/NetFarmerRoot/Chest/原生序列化及保护；新增7项同份生产协议+NativePeerTransfer后端联动（真实取/存、重复、现有堆叠15tick等待、部分容量、丢回包、零空间）。
+- 真实Farmer夹具跳过4项初始化/外观：PlayerStatusList.AddSpriteDefinition、Farmer.farmerInit、Farmer.UpdateClothing、AnimatedSprite.LoadTexture；没有修改库存/NetField/序列化算法。测试不是运行的游戏。
+- 新断言失败已诊断：空槽新增引用可立即落地，既有堆叠可能15tick；分别验证实际指纹确认与延迟，不规定固定等待。
+- Knowledge 26项合成回归及Ruff。Mod Release构建需要fresh重跑。测试证据/打包结果看docs/evidence，不直接沿用旧报告。
+- **PeerTransferRuntime/SMAPI适配器、模态UI、真实传输、旁观者、Disconnect/磁盘保存/睡觉/重连、两台电脑全部未实测。** 不把同份后端实验等同于适配器运行。
+- 保护不沙箱任意Mod直接写Items/Stack；原生Farmer delta也可能含背包外字段，真实队列排序和不吞正常字段仍需核对。
 
-## 6. 安全与仓库
+## 5. 下一步，不要重复研究根同步
 
-没有修改正式存档、没有覆盖现有 Mod。没有可用成品可宣称。GitHub 只提交经过审计的原创源码/测试/文档；work、research、游戏 DLL/贴图、存档、账号信息、未经许可 Wiki 数据不推送。当前公开仓库名已确定为带连字符的 Valley-Ledger，不再提拟用 ValleyLedger。
+1. 全部fresh验证、审计并正常提交推送，产alpha.3干净源码测试包；旧alpha.2不含当前功能，不可混淆。检查实际git和包记录。
+2. 在隔离环境验证原生UI/基本取放/生成；后续真实双端验证SMAPI原生队列顺序、拾取保护、最后一堆并发、回包前断线/退出、保存/睡觉/重连。保持默认实验关闭直到证据齐全，不把这个默认开关当永久缩小目标。
+3. 并行方向（单个agent可顺序推进）：继续百科批量全栏目语义、版本条件/出处与许可及原生展示。不能只做库存就结束。
+4. 实验未决锁交互目前连阅读点击也禁用，这是保守实现的UI缺口；需求仍允许阅读，真实游戏验证后可优化。失败日志保留在work，不覆盖失败用例。
 
-本地 main 已配置 origin。2026-12-05 网络重试已恢复，远端初始为空且 receive-pack 通告 SHA-256；本地旧 SHA-1 初推被拒。已保留 work/git-sha1-metadata-20261205 与 bundle，字节核验后转换为 SHA-256，43 个工作文件未改；原始基线的转换后提交为 2a6bff7。2026-12-05 已正常推送到 origin/main，原生开发路径提交 198d13e 的完整本地/远端 SHA 已核对一致，未强推。之后更新以 git log、upstream 和 ls-remote 为准。
+## 6. 百科与包/Git
 
-### 最新网络与包状态（2026-12-05）
+知识管线 scripts/knowledge/lua_literal.py、normalize_snapshot.py：研究索引2150目录/486变体/642送礼/36鱼塘源记录、572诊断。completeEncyclopediaItems=0、releaseEligible=false。不是完整百科。
 
-- 本轮新增房主真实取放、客机分页只读快照与61+18项自动检查；技术测试包脚本已实际生成并验证ZIP（仅工程包，不是游戏内验收）。当前包版本0.1.0-alpha.2。
-- 本轮起初GitHub连接重置/超时，后续正常push成功；`5a4d6105e635f721ee9a12e1c153efe75c2a33f80407bb011c41069ac03d1202`已推送且用ls-remote回读核对本地/远端main一致，未强推。后续文档提交仍以实际git状态为准。
-- 已从该干净提交重新构建alpha.2测试ZIP（sourceTreeDirty=false），六文件白名单/内容哈希和干净目录解压manifest验证均通过，见docs/evidence/package-filecheck.json。包在artifacts/alpha2-clean，最终复制到Codex outputs供下载；无游戏运行验证。
-- 英文Wiki版权页与CC许可已通过公开网页核对；同轮普通API三页批量请求返回403，已停止且未绕过。不要把BWIKI缓存直接改成可分发数据，也不要把API访问失败说成一般许可未知。
+英文Wiki通用许可CC BY-NC-SA3.0及revision139502证据在docs/evidence/wiki-license-review.json和THIRD-PARTY-NOTICES。不自动涵盖BWIKI缓存/游戏图像；BWIKI分发许可未厘清。普通英文API请求曾403，已停，无绕过；不能把缓存可读当许可。
+
+Git main/origin正确，SHA-256对象格式（远端实际通告），不要重建SHA-1。上一轮已推并回读2c076aee15b41b34d4ce19ca451987845a7584bfa720d6be09c23c66d97ade3a；新提交以实际git log为准。旧元数据备份、反编译片段、研究缓存都在ignored work/research。
+
+alpha.2历史包来自干净5a4d610，不含后续NativeSync/协议。alpha.3包严格六文件白名单，不带游戏/Harmony依赖或Wiki原文，不自动Release。最终用户下载物复制到 `C:/Users/Lenovo/Documents/Codex/2026-12-05/w-m/outputs`，聊天只链接此outputs交付物；源码始终在D盘。目标仍active，不因包/编译通过标完成。

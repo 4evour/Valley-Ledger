@@ -32,7 +32,7 @@ internal sealed class LedgerMenu : IClickableMenu
 
     public LedgerMenu(LedgerSession session)
     {
-        this.session = session; catalogMode = !StardewModdingAPI.Context.IsMainPlayer;
+        this.session = session; catalogMode = false;
         Texture2D box = Game1.content.Load<Texture2D>("LooseSprites\\textBox");
         search = new TextBox(box, null, Game1.smallFont, Game1.textColor) { Text = "", textLimit = 80 };
         quantity = new TextBox(box, null, Game1.smallFont, Game1.textColor) { Text = "1", numbersOnly = true, textLimit = 4 };
@@ -111,10 +111,12 @@ internal sealed class LedgerMenu : IClickableMenu
         packPage = Math.Clamp(packPage, 0, PackPages - 1);
     }
     public override void gameWindowSizeChanged(Rectangle oldBounds, Rectangle newBounds) { Layout(); Refilter(); }
+    public override bool readyToClose() => !session.BlockMenuExit && base.readyToClose();
     protected override void cleanupBeforeExit()
     { search.Selected = false; quantity.Selected = false; session.CancelTransfer(); base.cleanupBeforeExit(); }
     public override void receiveKeyPress(Keys key)
     {
+        if (session.BlockMenuExit) { search.Selected = false; quantity.Selected = false; return; }
         if (key == Keys.Escape)
         {
             if (search.Selected || quantity.Selected) { search.Selected = false; quantity.Selected = false; return; }
@@ -125,13 +127,13 @@ internal sealed class LedgerMenu : IClickableMenu
     }
     public override void receiveLeftClick(int x, int y, bool playSound = true)
     {
+        if (session.BlockMenuExit) { search.Selected = false; quantity.Selected = false; return; }
         if (upperRightCloseButton.containsPoint(x, y)) { exitThisMenu(); return; }
         if (compact) return;
         search.Update(); quantity.Update();
         if (modeButton.Contains(x, y)) { catalogMode = !catalogMode; page = 0; Refilter(); return; }
         if (stockButton.Contains(x, y))
         {
-            if (!StardewModdingAPI.Context.IsMainPlayer) { notice = "客机全局库存尚未接入，不把未知数量当成零库存。"; return; }
             onlyStock = !onlyStock; page = 0; Refilter(); return;
         }
         if (qualityButton.Contains(x, y)) { if (catalogMode) { notice = "品质筛选用于实际箱子库存；目录品质由生成选项设置。"; return; } qualityFilter = qualityFilter switch { -1 => 0, 0 => 1, 1 => 2, 2 => 4, _ => -1 }; page = 0; Refilter(); return; }
@@ -225,7 +227,7 @@ internal sealed class LedgerMenu : IClickableMenu
         int x = xPositionOnScreen + 24, y = yPositionOnScreen;
         Label(b, "星谷万物簿", x, y + 22); Label(b, "VALLEY LEDGER  /  开发构建", x + 210, y + 28, Muted, .7f);
         Button(b, modeButton, catalogMode ? "全部目录" : "箱子库存", catalogMode);
-        Button(b, stockButton, onlyStock ? "仅有库存 ✓" : "仅有库存", onlyStock, StardewModdingAPI.Context.IsMainPlayer);
+        Button(b, stockButton, onlyStock ? "仅有库存 ✓" : "仅有库存", onlyStock, true);
         Button(b, qualityButton, qualityFilter < 0 ? "全部品质" : QualityName(qualityFilter), false, !catalogMode);
         Button(b, refreshButton, "刷新"); search.Draw(b);
         if (search.Text.Length == 0 && !search.Selected) Label(b, "搜索名称 / ID", search.X + 12, search.Y + 12, Muted, .75f);

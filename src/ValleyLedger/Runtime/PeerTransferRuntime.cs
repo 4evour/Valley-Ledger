@@ -1,0 +1,120 @@
+using Netcode;
+using StardewModdingAPI;
+using StardewValley;
+using ValleyLedger.Core;
+using ValleyLedger.Storage;
+
+namespace ValleyLedger.Runtime;
+
+/// <summary>MP-01/MP-02 experimental SMAPI transport adapter; no staging inventory/save structure.</summary>
+internal sealed class PeerTransferRuntime
+{
+    public const string MessageType = "native-transfer-v1";
+    private readonly IModHelper helper;
+    private readonly IMonitor monitor;
+    private readonly ModConfig config;
+    private readonly string modId;
+    private readonly Func<long, PeerTransferMessage, PeerTransferExecution> execute;
+    private PeerTransferHost? server;
+    private PeerTransferClient? client;
+    private IDisposable? lease;
+    private long host;
+    public bool Suspended { get; set; }
+    public bool Available => config.EnableExperimentalMultiplayerTransfers && PeerInventoryGuard.Installed && client is not null && !Suspended;
+    public bool Busy => client?.Busy == true;
+    public string State => client?.State ?? "disabled";
+    public string Status => client is null ? "客机真实取放默认关闭；需要所有测试参与者显式开启实验配置。" : client.State switch
+    {
+        "preparing" => "实验联机取放：正在核对房主背包镜像；尚未提交，背包暂时锁定。",
+        "committed" => "实验联机取放已提交：等待房主结果，不可取消或重复搬运。",
+        "applying" => "正在等待原版背包更新实际落地；收到消息不代表已经完成。",
+        "uncertain" => "联机结果不确定，已保留保护；不会补发或再搬。请从 SMAPI 控制台执行 valleyledger_disconnect 后重新联机。",
+        "awaiting-ack" => "原版背包已确认，等待房主接收确认；不会再次搬运。",
+        "completed" => $"实验联机取放完成：实际移动 {client.Moved} 件；未装下的仍在原处。尚需真实双人验证。",
+        "rejected" or "cancelled" => $"未提交实物移动或已明确拒绝：{client.Detail}。可刷新库存后重试。",
+        _ => "实验客机取放已连接；仅用于隔离测试存档，尚未经过真实双人验证。"
+    };
+    public PeerTransferRuntime(IModHelper helper, IMonitor monitor, ModConfig config, string modId,
+        Func<long, PeerTransferMessage, PeerTransferExecution> execute)
+    { this.helper = helper; this.monitor = monitor; this.config = config; this.modId = modId; this.execute = execute; }
+    public void Begin(string epoch)
+    {
+        Reset();
+        if (Context.IsMainPlayer)
+            server = new(epoch, player => { EnsureHostReady(); return NativeInventorySync.Fingerprint(Root(player).Value); },
+                (player, request) => { EnsureHostReady(); return execute(player, request); });
+    }
+    public void Reset()
+    {
+        client?.Abandon(); // Deliberately does NOT release an outstanding committed lease.
+        client = null; server = null; host = 0; Suspended = false;
+        // A stale lease token is harmless; actual native Disconnect clears the static guard.
+        // Never dispose here: ReturnedToTitle can run before native forced Farmer broadcast.
+        lease = null;
+    }
+    public bool Register(long player, string nonce) => server?.Register(player, nonce) == true;
+    public void ApplyPolicy(long player, string epoch, string nonce, bool enabled)
+    {
+        if (Context.IsMainPlayer || !config.EnableExperimentalMultiplayerTransfers || !enabled || !PeerInventoryGuard.Installed || client is not null) return;
+        host = player;
+        client = new(player, epoch, nonce, () => NativeInventorySync.Fingerprint(Game1.player),
+            () => Game1.Multiplayer.UpdateLate(forceSync: true),
+            () => lease = PeerInventoryGuard.Freeze(Game1.player),
+            () => { lease?.Dispose(); lease = null; },
+            (bytes, before, after) =>
+            {
+                var receipt = NativeInventorySync.BeginApply((NetRoot<Farmer>)Game1.player.NetFields.Root,
+                    Game1.player.UniqueMultiplayerID, bytes, before, after);
+                return receipt.Poll;
+            });
+    }
+    public void Start(string direction, string token, int slot, int amount)
+    {
+        if (!Available || Busy) return;
+        try { Send(host, client!.Begin(direction, token, slot, amount, Environment.TickCount64)); }
+        catch (Exception ex) { monitor.Log($"Peer transfer start/transport failed; protection follows the recorded protocol phase: {ex}", LogLevel.Error); }
+    }
+    public void Receive(long sender, PeerTransferMessage message)
+    {
+        if (Context.IsMainPlayer)
+        {
+            if (!config.EnableExperimentalMultiplayerTransfers || server is null
+                || !helper.Multiplayer.GetConnectedPlayers().Any(p => p.PlayerID == sender)) return;
+            foreach (var reply in server.Receive(sender, message, Environment.TickCount64))
+            {
+                monitor.Log($"Native transfer peer={sender} sequence={message.Sequence} {message.Kind}->{reply.Kind} page={reply.Index + 1}/{reply.Pages} moved={reply.Moved} detail={reply.Detail}", LogLevel.Trace);
+                Send(sender, reply);
+            }
+        }
+        else if (client is not null)
+        {
+            PeerTransferMessage? response = client.Receive(sender, message, Environment.TickCount64);
+            if (response is not null) Send(host, response);
+        }
+    }
+    public void Tick()
+    {
+        if (client is null) return;
+        try
+        {
+            PeerTransferMessage? message = client.Tick(Environment.TickCount64);
+            if (message is not null) Send(host, message);
+        }
+        catch (Exception ex) { monitor.Log($"Peer transfer tick/transport failed; never auto-unlocking a commit: {ex.Message}", LogLevel.Warn); }
+    }
+    public void CancelPrepare()
+    {
+        PeerTransferMessage? cancel = client?.CancelPrepare();
+        if (cancel is not null) try { Send(host, cancel); } catch (Exception ex) { monitor.Log(ex.Message, LogLevel.Warn); }
+    }
+    public void Disconnected(long player) { server?.Disconnect(player); if (player == host) { client?.Abandon(); client = null; } }
+    private void Send(long player, PeerTransferMessage value) => helper.Multiplayer.SendMessage(value, MessageType, new[] { modId }, new[] { player });
+    private void EnsureHostReady()
+    { if (!Context.IsWorldReady || !Context.IsMainPlayer || Suspended) throw new InvalidOperationException("Host not ready or saving."); }
+    public static NetRoot<Farmer> Root(long player)
+    {
+        if (!Game1.otherFarmers.Roots.TryGetValue(player, out NetRoot<Farmer>? root) || root?.Value?.UniqueMultiplayerID != player)
+            throw new InvalidOperationException("Connected Farmer root unavailable.");
+        return root;
+    }
+}

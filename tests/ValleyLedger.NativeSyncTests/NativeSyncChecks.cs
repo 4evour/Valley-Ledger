@@ -177,6 +177,7 @@ internal static class NativeSyncChecks
             }
         });
         GuardChecks.Register(Test, Check);
+        NativePeerProtocolChecks.Register(Test, Check);
         using FileStream dll = File.OpenRead(Path.Combine(game, "Stardew Valley.dll")); using SHA256 sha = SHA256.Create();
         var report = new { suite = "ValleyLedger.NativeSyncTests", evidenceScope = "Installed native Farmer/NetFarmerRoot and Chest serializers in memory with four test-only content/render/default initialization suppressions. No graphics, save file, Steam, SMAPI transport, disconnect or two-computer test.",
             suppressedFixtureMethods = new[] { "PlayerStatusList.AddSpriteDefinition", "Farmer.farmerInit", "Farmer.UpdateClothing", "AnimatedSprite.LoadTexture" },

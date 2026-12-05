@@ -12,6 +12,14 @@
       "sha256": "994fed6e79a9f345fe09f57eafd227962506d9a9ab8d13aad3a4026369b2cfd0"
     },
     {
+      "path": "src/ValleyLedger/Core/PeerTransferClient.cs",
+      "sha256": "1e902b83f86ac0223ea509012c3acdfcc49b1f1a9b3a32a195da99575af80f5c"
+    },
+    {
+      "path": "src/ValleyLedger/Core/PeerTransferProtocol.cs",
+      "sha256": "c74283f2e3e20f8cb7702e4dae8074dcc6f7c0fdbeba554ea3b4f8de6ebcfb5f"
+    },
+    {
       "path": "src/ValleyLedger/Core/StockSnapshot.cs",
       "sha256": "c907b2a694c9edc700fc639d89cca5f5e3015104515c473c600adf67ea5958aa"
     },
@@ -28,8 +36,12 @@
       "sha256": "f54ad3e623cfe21556855ee77d87a0293cd856ce6d675d06f4cf0badd73fc48f"
     },
     {
+      "path": "tests/ValleyLedger.CoreTests/PeerTransferChecks.cs",
+      "sha256": "b18253c87250fca1cd7bd430982e222d998f24f77252874a5e644040bfe1fe9b"
+    },
+    {
       "path": "tests/ValleyLedger.CoreTests/Program.cs",
-      "sha256": "d3622c9d2178aa15cf9b67c481372488e95ad44e71b783460b44d2ab548858d8"
+      "sha256": "4d42d4aeefd643bfeb45ad888d4b81427c39a62097adec9869173e01e0c89b0d"
     },
     {
       "path": "tests/ValleyLedger.CoreTests/SnapshotChecks.cs",
@@ -37,7 +49,7 @@
     },
     {
       "path": "tests/ValleyLedger.CoreTests/ValleyLedger.CoreTests.csproj",
-      "sha256": "1643835228e0459ac6657cced8266ddb1b9afcd2d3edeb5095dd15ab15dea393"
+      "sha256": "f747018afb5740ff315cc66b6b2569030a6083dc3ce6beaecadf7e5d611581ea"
     }
   ],
   "normalization": "UTF-8 text without BOM; CRLF normalized to LF"

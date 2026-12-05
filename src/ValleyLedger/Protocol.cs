@@ -34,4 +34,5 @@ internal sealed class ModConfig
 {
     public StardewModdingAPI.SButton OpenKey { get; set; } = StardewModdingAPI.SButton.B;
     public bool EnableCreativeMode { get; set; } = false;
+    public bool EnableExperimentalMultiplayerTransfers { get; set; } = false;
 }

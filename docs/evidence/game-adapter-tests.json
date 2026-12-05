@@ -5,7 +5,7 @@
   "gameAssemblySha256": "7f1e5b8e58d2758b78570ba771bbeb03d33522f62188bf6c32edf0cf626deaee",
   "total": 18,
   "failures": 0,
-  "durationMilliseconds": 103,
+  "durationMilliseconds": 105,
   "checks": [
     {
       "name": "real Inventory whole stack keeps CLR identity and changes native root parent",

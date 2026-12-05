@@ -12,6 +12,7 @@ internal sealed class PolicyRequest
 {
     public int Protocol { get; set; } = 1;
     public string Nonce { get; set; } = "";
+    public int NativeTransferVersion { get; set; }
 }
 internal sealed class PolicyReply
 {
@@ -19,6 +20,7 @@ internal sealed class PolicyReply
     public string Nonce { get; set; } = "";
     public string Session { get; set; } = "";
     public bool Creative { get; set; }
+    public int NativeTransferVersion { get; set; }
 }
 
 /// <summary>No transit inventories or save-data hooks. Creative actions only affect the local farmer.</summary>
@@ -30,14 +32,17 @@ internal sealed class LedgerSession
     private readonly string modId;
     private readonly CreativeGate gate = new();
     private readonly SnapshotInbox snapshots = new();
+    private readonly PeerTransferRuntime peers;
+    private string peerStatus = "";
+    public bool BlockMenuExit => peers.Busy;
     private readonly Dictionary<long, long> lastSnapshotRequests = new();
     private readonly Dictionary<long, string> peerNonces = new();
     private string session = "";
     private TransferBatch<Item>? transfer;
     private string transferVerb = "";
     private Dictionary<string, StockGroup> groups = new(StringComparer.Ordinal);
-    public bool TransferBusy => transfer is not null;
-    public bool CanTransfer => Context.IsWorldReady && Context.IsMainPlayer && !TransferBusy;
+    public bool TransferBusy => transfer is not null || peers.Busy;
+    public bool CanTransfer => Context.IsWorldReady && !peers.Suspended && (Context.IsMainPlayer || peers.Available) && !TransferBusy;
     public ItemCatalog Catalog { get; }
     public IReadOnlyList<LedgerItem> Stock { get; private set; } = Array.Empty<LedgerItem>();
     public int ChestCount { get; private set; }
@@ -45,16 +50,16 @@ internal sealed class LedgerSession
     public string Status { get; private set; } = "开发构建：尚未完成游戏内与双人验证。";
     public int Revision { get; private set; }
     public LedgerSession(IModHelper helper, IMonitor monitor, ModConfig config, string modId)
-    { this.helper = helper; this.monitor = monitor; this.config = config; this.modId = modId; Catalog = new(monitor); }
+    { this.helper = helper; this.monitor = monitor; this.config = config; this.modId = modId; Catalog = new(monitor); peers = new(helper, monitor, config, modId, ExecutePeerTransfer); }
 
     public void Begin()
     {
-        Reset(); session = Guid.NewGuid().ToString("N"); Catalog.Load();
+        Reset(); session = Guid.NewGuid().ToString("N"); peers.Begin(session); Catalog.Load();
         if (!Context.IsMainPlayer) { gate.Begin(Game1.MasterPlayer.UniqueMultiplayerID); snapshots.Begin(gate.Host); RequestPolicy(); }
         Refresh();
     }
     public void Reset()
-    { transfer?.Cancel(); transfer = null; groups.Clear(); snapshots.Reset(); lastSnapshotRequests.Clear(); gate.Reset(); peerNonces.Clear(); session = ""; Catalog.Clear(); Stock = Array.Empty<LedgerItem>(); ChestCount = 0; Revision++; }
+    { peers.Reset(); peerStatus = ""; transfer?.Cancel(); transfer = null; groups.Clear(); snapshots.Reset(); lastSnapshotRequests.Clear(); gate.Reset(); peerNonces.Clear(); session = ""; Catalog.Clear(); Stock = Array.Empty<LedgerItem>(); ChestCount = 0; Revision++; }
     public void Refresh()
     {
         if (!Context.IsWorldReady) return;
@@ -134,7 +139,7 @@ internal sealed class LedgerSession
                 InternalName = row.InternalName, Quality = row.Quality, Count = row.Count,
                 Description = catalog.GetValueOrDefault(row.ItemId)?.Description ?? "本机没有此物品的有效说明，可能需要安装与房主相同的内容 Mod。" }).ToArray();
             ChestCount = snapshots.Chests;
-            Status = $"房主全地图库存快照：{ChestCount} 个普通箱子，{Stock.Count} 组物品。数量可能变化；客机真实取放尚未接入。";
+            Status = $"房主全地图库存快照：{ChestCount} 个普通箱子，{Stock.Count} 组物品。数量可能变化；真实取放需要双方显式开启实验开关。";
             Revision++;
         }
         else if (result == SnapshotResult.Rejected)
@@ -142,6 +147,10 @@ internal sealed class LedgerSession
     }
     public void Tick()
     {
+        peers.Tick();
+        SyncPeerStatus();
+        if (peers.Busy && Context.IsWorldReady && Game1.activeClickableMenu is not ValleyLedger.UI.LedgerMenu)
+            Game1.activeClickableMenu = new ValleyLedger.UI.LedgerMenu(this);
         if (snapshots.Tick(Environment.TickCount64))
         { Status = "房主库存快照等待超时；显示上次完整快照（如有），不是实时库存。请刷新重试。"; Revision++; }
         if (transfer is null) return;
@@ -150,7 +159,53 @@ internal sealed class LedgerSession
         CompleteTransfer();
     }
     public void CancelTransfer()
-    { transfer?.Cancel(); CompleteTransfer(); }
+    { peers.CancelPrepare(); transfer?.Cancel(); CompleteTransfer(); }
+    public void SetSaving(bool value) { peers.Suspended = value; if (value) CancelTransfer(); }
+    private void SyncPeerStatus()
+    {
+        if (peerStatus == peers.Status) return;
+        peerStatus = peers.Status;
+        if (!Context.IsMainPlayer && peers.State != "disabled") { Status = peerStatus; Revision++; }
+    }
+    private PeerTransferExecution ExecutePeerTransfer(long player, PeerTransferMessage request)
+    {
+        try
+        {
+            var root = PeerTransferRuntime.Root(player); Farmer farmer = root.Value;
+            TransferBatch<Item> batch;
+            if (request.Direction == "withdraw")
+            {
+                ScanHostStock();
+                if (!groups.TryGetValue(request.Token, out StockGroup? group))
+                    return new(request.Before, Array.Empty<byte>(), 0, "source-expired-refresh-stock");
+                var candidates = group.Sources.GroupBy<StockSource, Chest>(source => source.Chest, ReferenceEqualityComparer.Instance)
+                    .Select(sources => new TransferCandidate<Item>(Container(sources.Key), sources.Select(source => source.Item).ToArray()));
+                batch = TransferBatch<Item>.Withdraw(candidates, farmer.Items, () => farmer.MaxItems, request.Amount, GameStacks.Instance);
+            }
+            else
+            {
+                if (request.Slot < 0 || request.Slot >= farmer.Items.Count || farmer.Items[request.Slot] is not Item item)
+                    return new(request.Before, Array.Empty<byte>(), 0, "source-slot-changed");
+                batch = TransferBatch<Item>.Deposit(WorldStorage.GetChests().Select(Container), farmer.Items,
+                    request.Slot, item, request.Amount, GameStacks.Instance);
+            }
+            PeerTransferExecution result = NativePeerTransfer.Execute(root, request, batch, Environment.TickCount64);
+            // The affected peer receives the guarded packet; observers receive the same native
+            // Farmer delta through the game's normal queue. Real ordering remains an in-game test.
+            try
+            {
+                if (result.Delta.Length > 0)
+                    foreach (Farmer observer in Game1.otherFarmers.Values.Where(f => f.UniqueMultiplayerID != player && f != Game1.player))
+                        observer.queueMessage(0, farmer, player, result.Delta);
+            }
+            catch (Exception ex) { monitor.Log($"Native observer queue failed after real movement; preserve result: {ex}", LogLevel.Error); }
+            // A display-only refresh failure must not discard an already serialized real receipt.
+            try { ScanHostStock(); }
+            catch (Exception ex) { monitor.Log($"Stock refresh failed after real movement; preserve result: {ex}", LogLevel.Error); }
+            return result;
+        }
+        catch (Exception ex) { monitor.Log($"Host peer transfer failed; never repeat movement: {ex}", LogLevel.Error); throw; }
+    }
     private void CompleteTransfer()
     {
         if (transfer?.Receipt is not TransferReceipt receipt) return;
@@ -178,7 +233,13 @@ internal sealed class LedgerSession
     }
     public void Withdraw(LedgerItem? selected, int amount)
     {
-        if (!CanTransfer) { Status = TransferBusy ? "正在执行取放，请等待完成。" : "客机全地图取放尚未接入，未进行任何搬运或生成。"; return; }
+        if (!CanTransfer) { Status = TransferBusy ? "正在执行取放，请等待完成。" : "客机真实取放默认关闭；需房主和使用者开启实验配置，未进行搬运或生成。"; return; }
+        if (!Context.IsMainPlayer)
+        {
+            if (selected is null || !Stock.Any(row => row.Key == selected.Key) || !CreativeGate.ValidAmount(amount))
+            { Status = "请选择房主完整库存快照中的物品和有效数量。"; return; }
+            peers.Start("withdraw", selected.Key, -1, amount); SyncPeerStatus(); return;
+        }
         if (selected is null || !CreativeGate.ValidAmount(amount) || !groups.TryGetValue(selected.Key, out StockGroup? group))
         { Status = "请选择当前箱子库存中的物品和 1—9999 的数量；目录项不是实物来源。"; return; }
         var candidates = group.Sources.GroupBy<StockSource, Chest>(source => source.Chest, ReferenceEqualityComparer.Instance)
@@ -188,23 +249,25 @@ internal sealed class LedgerSession
     }
     public void Deposit(int slot, Item? expectedItem, int amount)
     {
-        if (!CanTransfer) { Status = TransferBusy ? "正在执行取放，请等待完成。" : "客机全地图取放尚未接入，未进行任何搬运或生成。"; return; }
+        if (!CanTransfer) { Status = TransferBusy ? "正在执行取放，请等待完成。" : "客机真实取放默认关闭；需房主和使用者开启实验配置，未进行搬运或生成。"; return; }
         if (expectedItem is null || !CreativeGate.ValidAmount(amount) || slot < 0 || slot >= Game1.player.Items.Count || !ReferenceEquals(Game1.player.Items[slot], expectedItem))
         { Status = "请选择本人背包中尚未变化的物品和有效数量。"; return; }
+        if (!Context.IsMainPlayer) { peers.Start("deposit", "", slot, amount); SyncPeerStatus(); return; }
         transfer = TransferBatch<Item>.Deposit(WorldStorage.GetChests().Select(Container), Game1.player.Items, slot, expectedItem, amount, GameStacks.Instance);
         transferVerb = "存入"; Status = "正在获取箱锁并移动真实物品……"; Revision++;
     }
     private void RequestPolicy()
     {
         if (!Context.IsWorldReady || Context.IsMainPlayer || gate.Nonce.Length == 0) return;
-        helper.Multiplayer.SendMessage(new PolicyRequest { Nonce = gate.Nonce }, "creative-policy-request", new[] { modId }, new[] { gate.Host });
+        helper.Multiplayer.SendMessage(new PolicyRequest { Nonce = gate.Nonce, NativeTransferVersion = 1 }, "creative-policy-request", new[] { modId }, new[] { gate.Host });
     }
     public void Receive(ModMessageReceivedEventArgs e)
     {
         if (!Context.IsWorldReady || e.FromModID != modId) return;
         try
         {
-            if (e.Type == "stock-snapshot-request-v1" && Context.IsMainPlayer)
+            if (e.Type == PeerTransferRuntime.MessageType) peers.Receive(e.FromPlayerID, e.ReadAs<PeerTransferMessage>());
+            else if (e.Type == "stock-snapshot-request-v1" && Context.IsMainPlayer)
                 SendStockSnapshot(e.FromPlayerID, e.ReadAs<SnapshotRequest>());
             else if (e.Type == "stock-snapshot-page-v1" && !Context.IsMainPlayer)
                 ReceiveStockSnapshot(e.FromPlayerID, e.ReadAs<SnapshotPage>());
@@ -213,12 +276,16 @@ internal sealed class LedgerSession
                 PolicyRequest request = e.ReadAs<PolicyRequest>();
                 if (request.Protocol != 1 || request.Nonce.Length is not 32 || !Guid.TryParseExact(request.Nonce, "N", out _)
                     || !helper.Multiplayer.GetConnectedPlayers().Any(p => p.PlayerID == e.FromPlayerID)) return;
-                peerNonces[e.FromPlayerID] = request.Nonce; SendPolicy(e.FromPlayerID, request.Nonce);
+                if (peerNonces.TryGetValue(e.FromPlayerID, out string? oldNonce) && oldNonce != request.Nonce) return;
+                peerNonces[e.FromPlayerID] = request.Nonce;
+                bool native = request.NativeTransferVersion == 1 && peers.Register(e.FromPlayerID, request.Nonce);
+                SendPolicy(e.FromPlayerID, request.Nonce, native);
             }
             else if (e.Type == "creative-policy" && !Context.IsMainPlayer)
             {
                 PolicyReply reply = e.ReadAs<PolicyReply>();
-                if (reply.Protocol == 1 && gate.Apply(e.FromPlayerID, reply.Nonce, reply.Session, reply.Creative)) Revision++;
+                if (reply.Protocol == 1 && gate.Apply(e.FromPlayerID, reply.Nonce, reply.Session, reply.Creative))
+                { peers.ApplyPolicy(e.FromPlayerID, reply.Session, reply.Nonce, reply.NativeTransferVersion == 1); Revision++; }
             }
         }
         catch (Exception ex) { monitor.Log($"Rejected malformed ledger message: {ex.Message}", LogLevel.Warn); }
@@ -230,12 +297,13 @@ internal sealed class LedgerSession
     }
     public void Disconnected(long peer)
     {
-        peerNonces.Remove(peer); lastSnapshotRequests.Remove(peer);
+        peers.Disconnected(peer); peerNonces.Remove(peer); lastSnapshotRequests.Remove(peer);
         if (peer == gate.Host)
         { gate.Reset(); snapshots.Reset(); Stock = Array.Empty<LedgerItem>(); ChestCount = 0; Status = "与房主的连接已断开；已清空旧会话库存。"; Revision++; }
     }
-    private void SendPolicy(long peer, string nonce) => helper.Multiplayer.SendMessage(
-        new PolicyReply { Nonce = nonce, Session = session, Creative = config.EnableCreativeMode }, "creative-policy", new[] { modId }, new[] { peer });
+    private void SendPolicy(long peer, string nonce, bool native = false) => helper.Multiplayer.SendMessage(
+        new PolicyReply { Nonce = nonce, Session = session, Creative = config.EnableCreativeMode,
+            NativeTransferVersion = native && config.EnableExperimentalMultiplayerTransfers ? 1 : 0 }, "creative-policy", new[] { modId }, new[] { peer });
     public void SetCreative(bool enabled)
     {
         if (!Context.IsWorldReady || !Context.IsMainPlayer) return;

@@ -15,5 +15,9 @@
     <Compile Include="../../src/ValleyLedger/Core/TransferBatch.cs" Link="Core/TransferBatch.cs"/>
     <Compile Include="../../src/ValleyLedger/Storage/GameStacks.cs" Link="Storage/GameStacks.cs"/>
     <Compile Include="../../src/ValleyLedger/Storage/NativeChestContainer.cs" Link="Storage/NativeChestContainer.cs"/>
+    <Compile Include="../../src/ValleyLedger/Core/CreativeGate.cs" Link="Core/CreativeGate.cs"/>
+    <Compile Include="../../src/ValleyLedger/Core/PeerTransferProtocol.cs" Link="Core/PeerTransferProtocol.cs"/>
+    <Compile Include="../../src/ValleyLedger/Core/PeerTransferClient.cs" Link="Core/PeerTransferClient.cs"/>
+    <Compile Include="../../src/ValleyLedger/Storage/NativePeerTransfer.cs" Link="Storage/NativePeerTransfer.cs"/>
   </ItemGroup>
 </Project>

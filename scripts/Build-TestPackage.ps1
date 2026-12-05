@@ -40,7 +40,7 @@ Write-VerificationJson (Join-Path $package 'BUILD-INFO.json') ([ordered]@{
     installedAssemblyChecks = $verification.installedAssemblyChecks; nativeRootChecks = $verification.nativeRootChecks; knowledgeChecksPassed = $verification.knowledgeChecksPassed
     gameAssemblyVersion = (Get-Content -LiteralPath (Join-Path $evidence 'game-adapter-tests.json') -Raw | ConvertFrom-Json).gameAssemblyVersion
     gameProcessTested = $false; twoComputerTested = $false; completeEncyclopedia = $false; stableReleaseEligible = $false
-    limitations = @('Client full-world snapshot path has not been transport-tested.', 'Client real transfers are not enabled.', 'Native rendering/input and creative spawning have not been tested in a running game.', 'No distributable Wiki knowledge dataset is bundled.')
+    limitations = @('Client full-world snapshot path has not been transport-tested.', 'Client real transfers are experimental and default off; both peers must explicitly opt in. Real SMAPI ordering, disconnect/save/reconnect and observer delivery remain untested.', 'Native rendering/input and creative spawning have not been tested in a running game.', 'No distributable Wiki knowledge dataset is bundled.')
 })
 # Strict allowlist: no recursive copy of bin/, game assemblies, saves, configs, images or Wiki caches.
 $allowed = @('ValleyLedger.dll', 'manifest.json', 'LICENSE', 'TEST-PACKAGE.md', 'BUILD-INFO.json', 'THIRD-PARTY-NOTICES.md')
