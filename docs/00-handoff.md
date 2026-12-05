@@ -110,3 +110,8 @@ alpha.5一体化分发包已完成：`artifacts/distribution-alpha5/ValleyLedger
 
 
 alpha.6一体化包已完成并保留alpha.5历史包：`artifacts/distribution-alpha6/ValleyLedger-0.1.0-alpha.6-zh-CN.zip`；SHA256 `1677336c1916ec7a60954418c9a28e9c9bcbd61e3d8843aaa5280f89e4d6678e`，源码a336929，sourceTreeDirty=false。包内DLL和百科hash均与本轮设置界面静音冒烟相同；只做必要构建/实际book读取/ZIP白名单hash。见evidence/distribution-alpha6.json；分发文件复制到Codex outputs。接续优先百科共用页/变体与栏目缺口，不重做设置、命名、SDK或重跑已通过的快速检查。双人未测不阻塞开发，Goal仍未因预览包完成而结束。
+
+
+alpha.6推送状态：4f6df3e（分发记录）及其源码a336929均本地已提交；本轮两次普通push分别低速超时、无法连接github.com:443，没有成功证据，不声称GitHub已有alpha.6。不改用户代理、不强推。alpha.5的a4fc4c9曾明确核对已在远端。下一次有新进展时再有限重试，不以网络阻塞本地开发。
+
+下一步百科线索（只读清点，不是新覆盖）：未映射150个O目录项中很多是世界石块/废弃ID；真正常用品缺口有“Joja 可乐”“破损的 CD”等排版空格差异，以及蛋/大鸡蛋共用页。优先增加有唯一性约束的中文与拉丁文本之间排版空格规范化、来源分类消歧及明确共用页身份依据，禁止模糊猜配；不必为补几条反复打包。另有S301、WP138、FL97等共用目录页/外观变体缺口，后续应复用共用页内容而非逐个手写。
