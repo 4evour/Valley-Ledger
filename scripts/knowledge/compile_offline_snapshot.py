@@ -19,6 +19,8 @@ from normalize_snapshot import FIELDS, normalize_id
 from item_identity import normalized_name
 from collection_articles import add_clothing_articles
 from subject_articles import add_subject_articles
+from machine_articles import add_machine_relations
+from shared_output_articles import add_shared_output_articles
 from wiki_document import DocumentParser, extract_document, plain, tidy
 
 SITE = "https://zh.stardewvalleywiki.com"
@@ -147,7 +149,8 @@ def compile_snapshot(
         "schemaVersion": 1,
         "dataVersion": "official-zh-"
         + imported["snapshotId"]
-        + ("-subject-pixels-v1" if subject_bindings else "-collections-v1"),
+        + ("-subject-pixels-v1" if subject_bindings else "-collections-v1")
+        + "-relations-v2",
         "distributionEligible": True,
         "releaseEligible": False,
         "license": LICENSE,
@@ -363,6 +366,8 @@ def compile_snapshot(
     add_subject_articles(
         result, snapshot, catalog, index, collection_source, subject_bindings
     )
+    add_shared_output_articles(result, snapshot, catalog, index, collection_source)
+    add_machine_relations(result, snapshot, index, collection_source)
     result["coverage"] = {
         "sourcePages": len(index),
         "items": len(result["items"]),

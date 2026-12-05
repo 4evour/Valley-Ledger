@@ -1,52 +1,52 @@
 {
   "schemaVersion": 1,
   "recordedAt": "2026-12-05",
-  "dataVersion": "official-zh-20260811T015121Z-7206e5e0cacc-subject-pixels-v1",
+  "dataVersion": "official-zh-20260811T015121Z-7206e5e0cacc-subject-pixels-v1-relations-v2",
   "archiveSha256": "9b7a965819651aa78639c4c8c3b83e0136ea0c976add9dea834b959ae277313f",
   "distributionEligible": true,
   "completeEncyclopedia": false,
   "sourcePages": 2301,
-  "items": 1861,
+  "items": 1863,
   "completeItems": 0,
   "gameCatalogItems": 2446,
   "fields": {
     "overview": {
-      "value": 1861,
+      "value": 1863,
       "not_covered": 0,
       "parse_error": 0
     },
     "acquisition": {
-      "value": 1831,
+      "value": 1833,
       "not_covered": 30,
       "parse_error": 0
     },
     "uses": {
-      "value": 538,
-      "not_covered": 1323,
+      "value": 548,
+      "not_covered": 1315,
       "parse_error": 0
     },
     "processing": {
-      "value": 191,
-      "not_covered": 1670,
+      "value": 240,
+      "not_covered": 1623,
       "parse_error": 0
     },
     "gifts": {
-      "value": 625,
+      "value": 627,
       "not_covered": 1236,
       "parse_error": 0
     },
     "requirements": {
-      "value": 527,
+      "value": 529,
       "not_covered": 1334,
       "parse_error": 0
     },
     "specific": {
-      "value": 905,
-      "not_covered": 956,
+      "value": 961,
+      "not_covered": 902,
       "parse_error": 0
     },
     "sources": {
-      "value": 1861,
+      "value": 1863,
       "not_covered": 0,
       "parse_error": 0
     }
@@ -70,9 +70,31 @@
     "imagesBundled": false,
     "approximateMatching": false
   },
-  "dataSha256": "ae683c2bfbff1ccd9a16002fbdcf0b081cb541c5a5f58a1e33695dac0c45ed36",
-  "previousItemsRetained": 1824,
-  "previousItemsChanged": 0,
-  "newItems": 37,
-  "identityPolicy": "Prior exact name/type and clothing-row identity is retained. Previously unmatched primary subjects additionally require pinned source-page hash and unique exact sprite pixels, dimensions, name, texture and sprite index in the local game. No fuzzy image match or filename-number guesses. Shared-page variant conditions remain explicit."
+  "machineCompilation": {
+    "method": "unique_linked_page_machine_table_rows",
+    "machinePages": 8,
+    "acceptedRows": 29,
+    "skippedRows": 4,
+    "inputItemsWithProcessing": 24,
+    "outputItemsWithAcquisition": 26,
+    "categoryExpansion": false,
+    "sharedPageRequiresUniqueVisibleName": true,
+    "sourceFootnotesRetained": true,
+    "inferredOutputCounts": false,
+    "originalConditionsPreserved": true
+  },
+  "sharedOutputCompilation": {
+    "addedItems": 2,
+    "method": "explicit_machine_output_link_and_shared_title_name",
+    "fuzzyMatching": false,
+    "sharedConditionsPreserved": true
+  },
+  "dataSha256": "1e85c2db0c7f841c4ffc61744a0185971143ea7d07512434fa3a4dbab4d3a80c",
+  "previousItemsRetained": 1861,
+  "previousTextBlocksLost": 0,
+  "newItems": 2,
+  "existingItemsWithAdditionalBlocks": 78,
+  "addedBlocksOnExistingItems": 184,
+  "reclassifiedBlocks": 656,
+  "identityPolicy": "Prior name/type, shared clothing rows and unique primary pixels retained. Machine relations use linked article IDs with unique item identity or unique exact visible name on a shared page; shared outputs additionally require a whole title-name part and a unique exact catalog name. No fuzzy match, category expansion or inferred output counts. Conditions and source footnotes retained."
 }

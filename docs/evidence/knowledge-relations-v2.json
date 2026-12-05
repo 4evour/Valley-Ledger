@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-05",
+  "scope": "Offline Wiki field routing, machine-table relation reuse and explicitly named shared-output articles. Not a new game or network test.",
+  "dataVersion": "official-zh-20260811T015121Z-7206e5e0cacc-subject-pixels-v1-relations-v2",
+  "dataSha256": "1e85c2db0c7f841c4ffc61744a0185971143ea7d07512434fa3a4dbab4d3a80c",
+  "previousItems": 1861,
+  "items": 1863,
+  "previousTextBlocksLost": 0,
+  "existingItemsWithAdditionalBlocks": 78,
+  "addedBlocksOnExistingItems": 184,
+  "reclassifiedBlocks": 656,
+  "newItems": [
+    {
+      "itemId": "(O)342",
+      "name": "腌菜",
+      "coverageScope": "shared_named_output_article"
+    },
+    {
+      "itemId": "(O)344",
+      "name": "果酱",
+      "coverageScope": "shared_named_output_article"
+    }
+  ],
+  "previousFields": {
+    "overview": {
+      "value": 1861,
+      "not_covered": 0,
+      "parse_error": 0
+    },
+    "acquisition": {
+      "value": 1831,
+      "not_covered": 30,
+      "parse_error": 0
+    },
+    "uses": {
+      "value": 538,
+      "not_covered": 1323,
+      "parse_error": 0
+    },
+    "processing": {
+      "value": 191,
+      "not_covered": 1670,
+      "parse_error": 0
+    },
+    "gifts": {
+      "value": 625,
+      "not_covered": 1236,
+      "parse_error": 0
+    },
+    "requirements": {
+      "value": 527,
+      "not_covered": 1334,
+      "parse_error": 0
+    },
+    "specific": {
+      "value": 905,
+      "not_covered": 956,
+      "parse_error": 0
+    },
+    "sources": {
+      "value": 1861,
+      "not_covered": 0,
+      "parse_error": 0
+    }
+  },
+  "currentFields": {
+    "overview": {
+      "value": 1863,
+      "not_covered": 0,
+      "parse_error": 0
+    },
+    "acquisition": {
+      "value": 1833,
+      "not_covered": 30,
+      "parse_error": 0
+    },
+    "uses": {
+      "value": 548,
+      "not_covered": 1315,
+      "parse_error": 0
+    },
+    "processing": {
+      "value": 240,
+      "not_covered": 1623,
+      "parse_error": 0
+    },
+    "gifts": {
+      "value": 627,
+      "not_covered": 1236,
+      "parse_error": 0
+    },
+    "requirements": {
+      "value": 529,
+      "not_covered": 1334,
+      "parse_error": 0
+    },
+    "specific": {
+      "value": 961,
+      "not_covered": 902,
+      "parse_error": 0
+    },
+    "sources": {
+      "value": 1863,
+      "not_covered": 0,
+      "parse_error": 0
+    }
+  },
+  "machineCompilation": {
+    "method": "unique_linked_page_machine_table_rows",
+    "machinePages": 8,
+    "acceptedRows": 29,
+    "skippedRows": 4,
+    "inputItemsWithProcessing": 24,
+    "outputItemsWithAcquisition": 26,
+    "categoryExpansion": false,
+    "sharedPageRequiresUniqueVisibleName": true,
+    "sourceFootnotesRetained": true,
+    "inferredOutputCounts": false,
+    "originalConditionsPreserved": true
+  },
+  "sharedOutputCompilation": {
+    "addedItems": 2,
+    "method": "explicit_machine_output_link_and_shared_title_name",
+    "fuzzyMatching": false,
+    "sharedConditionsPreserved": true
+  },
+  "checks": {
+    "focusedMachineAndSharedIdentityTestsPassed": 4,
+    "existingRelatedHtmlParserTestsPassed": 12,
+    "ruffCheckAndFormatPassed": true,
+    "productionReaderAccepted": true,
+    "fullRegressionMatrixRerun": false
+  },
+  "sourceSha256": {
+    "scripts/knowledge/wiki_document.py": "b4024f8795f4af448d61e34c6cf6de39240bce62298178c0be615f35022fce6d",
+    "scripts/knowledge/machine_articles.py": "c94edac33149053ba0bf54972c1ff44eced7e239c55ed56ab1e1d962fd34e991",
+    "scripts/knowledge/shared_output_articles.py": "2008be93928f64152c076afd6117fb0e0cc9877d3789e30b935188bee2fb3203",
+    "scripts/knowledge/compile_offline_snapshot.py": "f32fc85f6366318a924181d1b3aa62c2685bf260c4b44fedb030cbf8eab904bb",
+    "tests/knowledge/test_machines.py": "784b850b26cc4285239e40867cef2c73528338bff0db2ec6ae4c3a9abb8b8452"
+  },
+  "completeEncyclopedia": false,
+  "sourceTruthIndependentlyVerifiedAgainstAllGameRules": false,
+  "limitations": [
+    "Original snapshot/template version caveats remain",
+    "Ambiguous same-name IDs and generic ingredient categories not expanded",
+    "Merged/uncertain relation rows remain unlinked",
+    "Reader validation checks schema/provenance metadata, not the truth of every source statement"
+  ]
+}

@@ -58,16 +58,17 @@ EXCLUDED_HEADINGS = {
     "小贴士",
     "建议",
     "导航",
-    "笔记",
-    "注释",
 }
 HEADINGS = {
     "获取": "acquisition",
     "获取方式": "acquisition",
+    "获取途径": "acquisition",
+    "获得途径": "acquisition",
+    "获得方法": "acquisition",
     "获得方式": "acquisition",
     "来源": "acquisition",
-    "生长阶段": "acquisition",
-    "作物生长日历": "acquisition",
+    "生长阶段": "specific",
+    "作物生长日历": "specific",
     "地点": "acquisition",
     "地图": "acquisition",
     "种植": "acquisition",
@@ -79,6 +80,10 @@ HEADINGS = {
     "收集包": "requirements",
     "任务": "requirements",
     "食谱": "uses",
+    "用途": "uses",
+    "使用": "uses",
+    "使用方法": "uses",
+    "用法": "uses",
     "打造": "uses",
     "配方": "uses",
     "建筑制作": "uses",
@@ -91,6 +96,15 @@ HEADINGS = {
     "裁缝": "uses",
     "加工": "processing",
     "加工品": "processing",
+    "加工产品": "processing",
+    "工匠物品": "processing",
+    "工匠产品": "processing",
+    "产品": "processing",
+    "制品": "processing",
+    "产物": "processing",
+    "回收": "processing",
+    "碎骨机": "processing",
+    "陈酿价值": "processing",
     "酿造": "processing",
     "腌制": "processing",
     "鱼塘": "specific",
@@ -122,6 +136,7 @@ ACQUISITION_LABELS = {
     "材料",
     "解锁条件",
 }
+SPECIFIC_LABELS = {"生长时间", "成熟时间", "成熟需", "再收获", "再次收获", "再生时间"}
 PROCESSING_LABELS = {"制作时间", "加工时间", "加工用时", "处理用时"}
 
 
@@ -376,6 +391,8 @@ def extract_document(html: str):
             target = (
                 "processing"
                 if group in {"熔炼", "加工"} or label in PROCESSING_LABELS
+                else "specific"
+                if label in SPECIFIC_LABELS
                 else "acquisition"
                 if group == "打造" or label in ACQUISITION_LABELS
                 else "overview"
@@ -413,7 +430,11 @@ def extract_document(html: str):
             while section_stack and section_stack[-1][0] >= level:
                 section_stack.pop()
             parent_field = section_stack[-1][2] if section_stack else "specific"
-            field_name = HEADINGS.get(name, parent_field)
+            field_name = (
+                "specific"
+                if any(entry[1] == "鱼塘" for entry in section_stack)
+                else HEADINGS.get(name, parent_field)
+            )
             excluded = name in EXCLUDED_HEADINGS or bool(
                 section_stack and section_stack[-1][3]
             )
