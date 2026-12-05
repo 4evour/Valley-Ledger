@@ -52,4 +52,6 @@
 ### 最新网络与包状态（2026-12-05）
 
 - 本轮新增房主真实取放、客机分页只读快照与61+18项自动检查；技术测试包脚本已实际生成并验证ZIP（仅工程包，不是游戏内验收）。当前包版本0.1.0-alpha.2。
-- 本轮GitHub直连ls-remote重试分别出现连接重置、低速超时与443连接超时，不能声称本轮新提交已推送。旧的远端同步记录不代表新代码已经同步；恢复后正常fetch/fast-forward检查再push，禁止强推。无需因此停下本地开发。
+- 本轮起初GitHub连接重置/超时，后续正常push成功；`5a4d6105e635f721ee9a12e1c153efe75c2a33f80407bb011c41069ac03d1202`已推送且用ls-remote回读核对本地/远端main一致，未强推。后续文档提交仍以实际git状态为准。
+- 已从该干净提交重新构建alpha.2测试ZIP（sourceTreeDirty=false），六文件白名单/内容哈希和干净目录解压manifest验证均通过，见docs/evidence/package-filecheck.json。包在artifacts/alpha2-clean，最终复制到Codex outputs供下载；无游戏运行验证。
+- 英文Wiki版权页与CC许可已通过公开网页核对；同轮普通API三页批量请求返回403，已停止且未绕过。不要把BWIKI缓存直接改成可分发数据，也不要把API访问失败说成一般许可未知。

@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "scope": "Clean-directory ZIP extraction, manifest entry and six-file content inspection only; no game/SMAPI execution.",
+  "version": "0.1.0-alpha.2",
+  "sourceCommit": "5a4d6105e635f721ee9a12e1c153efe75c2a33f80407bb011c41069ac03d1202",
+  "sourceTreeDirty": false,
+  "modAssemblySha256": "7902090b603d1d60e9585a1e6b1f55ba0c7781315461b2752fbca88dbf71b7c4",
+  "zipSha256": "9e74f40df17bd722d15084219162a37e60ab344f1b2359ce2802e24dcfaabb81",
+  "gameProcessTested": false,
+  "twoComputerTested": false
+}

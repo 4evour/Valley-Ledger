@@ -205,9 +205,15 @@
         "T-LICENSE-01",
         "T-RELEASE-01"
       ],
-      "implementationStatus": "incomplete",
-      "verificationStatus": "not_verified",
-      "evidence": []
+      "implementationStatus": "partial_technical_test_zip_available_not_final_release",
+      "verificationStatus": "automated_build_and_zip_filecheck_only",
+      "evidence": [
+        {
+          "path": "docs/evidence/package-filecheck.json",
+          "scope": "clean_source_build_zip_content_and_clean_directory_extraction",
+          "doesNotProve": "SMAPI_install_runtime_upgrade_uninstall_or_release_readiness"
+        }
+      ]
     },
     {
       "id": "GEN-01",

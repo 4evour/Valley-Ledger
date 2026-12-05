@@ -9,6 +9,7 @@
 | *-provenance.json | 对应测试的源文件SHA-256，用于发现过期证据，不是数字签名或正确性证明 |
 | verification.json | 整体构建、知识回归/Ruff和文档检查的有限自动验证结果；gameProcessTested/twoComputerTested/completeEncyclopedia均false |
 | source-state.json | 汇总执行时的源码指纹；不含游戏资源、存档或Wiki缓存 |
+| package-filecheck.json | 干净提交alpha.2包的独立目录解压、manifest/DLL/六文件与哈希核对；不是游戏内安装/卸载实测 |
 | wiki-license-review.json | 英文Wiki通用版权页/许可的核对记录；不等于所有页面/图像或BWIKI获得分发许可，当前未附百科数据 |
 | documentation-checks.json | 基线、映射、局部链接和报告源码一致性，不证明功能正确 |
 
