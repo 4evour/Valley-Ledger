@@ -48,7 +48,7 @@
 
 ## 5. 下一步，不要重复研究根同步
 
-**alpha.4接续优先事项**：当前已有通用Wiki HTML/表格编译和严格C#离线reader，已接八栏目；见10-knowledge-pipeline。fresh Test-All已得Core101 / GameAdapter18 / NativeSync30 / Knowledge60 / Bridge4，仍无游戏/双人实测。更新后必须按源码指纹重跑，不直接信此段。先审计提交alpha.4源码与文档，干净检出打包、独立解压/hash后复制outputs，再记录实际提交/包并正常推送。包仍六文件，不附百科数据。
+**alpha.4接续优先事项**：当前已有通用Wiki HTML/表格编译和严格C#离线reader，已接八栏目；见10-knowledge-pipeline。fresh Test-All已得Core101 / GameAdapter18 / NativeSync30 / Knowledge60 / Bridge4，仍无游戏/双人实测。更新后必须按源码指纹重跑，不直接信此段。alpha.4源码已提交17ff4c2，干净检出打包、独立解压/hash/程序集名已核对并复制outputs；下一步核对文档记录提交与正常推送。包仍六文件，不附百科数据。
 
 3页缓存研究（土豆140334、河豚134108、铁锭139413）仅留work：铁锭数量冲突/土豆脚本日历缺口保留；完整与可分发条目均0。1892只是候选标题，不是抓取数。BWIKI许可未确认，帮助页无CC证据，rightsinfo空非授权；英文Wiki CC不得套用。HTTP567两次请求已停止，不能换代理/参数绕过。合成许可夹具不是实际授权。
 
@@ -72,3 +72,5 @@ alpha.2历史包来自干净5a4d610，不含后续NativeSync/协议。alpha.3包
 alpha.3测试包：artifacts/alpha3-clean/ValleyLedger-0.1.0-alpha.3-test.zip；SHA-256 `18bea444ae6d8dd6dc67d72e85fbd1a99283f593f28d7c256270524cf4614011`。已复制同名ZIP与.sha256到Codex outputs；包里默认关闭实验客机写入，仍无完整百科。
 
 alpha.4新增源码：scripts/knowledge/{capture_mediawiki,wiki_document,compile_book}.py、source_reviews.json、Core/Knowledge.cs；桥接脚本Test-KnowledgeBridge.ps1。未许可研究book仅work，C#拒绝；最新管线说明见docs/10-knowledge-pipeline.md。
+
+最新alpha.4包：artifacts/alpha4-clean/ValleyLedger-0.1.0-alpha.4-test.zip；SHA-256 `ff94c5bb5e6173ebad5df1c07f1c6d391fd8bec050b82f38a74d07fa17438a55`；干净源码17ff4c2，BUILD-INFO.sourceTreeDirty=false；已复制outputs。包与游戏实际验证严格分开，未测边界不变。

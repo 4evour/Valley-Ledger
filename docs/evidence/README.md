@@ -10,7 +10,7 @@
 | *-provenance.json | 对应测试的源文件SHA-256，用于发现过期证据，不是数字签名或正确性证明 |
 | verification.json | 整体构建、知识回归/Ruff和文档检查的有限自动验证结果；gameProcessTested/twoComputerTested/completeEncyclopedia均false |
 | source-state.json | 汇总执行时的源码指纹；不含游戏资源、存档或Wiki缓存 |
-| package-filecheck.json | 干净提交6d56511的alpha.3包，84+18+30项检查、六文件白名单/哈希/独立目录解压与manifest/DLL核对；不是游戏内安装/升级/卸载实测 |
+| package-filecheck.json | 干净提交17ff4c2的alpha.4包，101+18+30及桥接4项检查、六文件白名单/哈希/独立目录解压与manifest/DLL核对；不是游戏内安装/升级/卸载实测 |
 | wiki-license-review.json | 英文Wiki通用版权页/许可的核对记录；不等于所有页面/图像或BWIKI获得分发许可，当前未附百科数据 |
 | knowledge-bridge.json | 4项Python编译产物到实际C# reader的原创合成桥接检查；不证明Wiki事实、授权或UI渲染 |
 | knowledge-bridge-provenance.json | 桥接生产模块/测试/脚本指纹，发现过期证据 |

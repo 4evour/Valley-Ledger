@@ -1,26 +1,29 @@
 {
   "recordedDate": "2026-12-05",
   "passed": true,
-  "packageVersion": "0.1.0-alpha.3",
-  "zipFile": "ValleyLedger-0.1.0-alpha.3-test.zip",
-  "sha256": "18bea444ae6d8dd6dc67d72e85fbd1a99283f593f28d7c256270524cf4614011",
-  "sourceBaseCommit": "6d565113ec66dbe7400c9ec8f8d48ecbb3c706f8cd0c0b94c1e5477301130ed0",
+  "packageVersion": "0.1.0-alpha.4",
+  "zipFile": "ValleyLedger-0.1.0-alpha.4-test.zip",
+  "sha256": "ff94c5bb5e6173ebad5df1c07f1c6d391fd8bec050b82f38a74d07fa17438a55",
+  "sourceBaseCommit": "17ff4c271be117b34a77d48e9f8d423b9cfbd356360df66a450159ddbebc6ca0",
   "sourceTreeDirty": false,
   "files": [
     "BUILD-INFO.json",
     "LICENSE",
-    "manifest.json",
     "TEST-PACKAGE.md",
     "THIRD-PARTY-NOTICES.md",
-    "ValleyLedger.dll"
+    "ValleyLedger.dll",
+    "manifest.json"
   ],
-  "coreChecks": 84,
+  "coreChecks": 101,
   "installedAssemblyChecks": 18,
   "nativeRootChecks": 30,
+  "knowledgeBridgeChecks": 4,
+  "knowledgeChecks": 60,
   "extractedIntoIndependentDirectory": true,
   "manifestAndEntryDllVerified": true,
   "gameProcessTested": false,
   "twoComputerTested": false,
   "completeEncyclopedia": false,
-  "scope": "Clean source automated build, strict ZIP allowlist/hash, independent extraction and manifest/DLL metadata checks. Not game installation, saves or multiplayer validation."
+  "bundledWikiItems": 0,
+  "scope": "Clean source automated build, strict ZIP allowlist/hash, independent extraction and manifest/DLL inspection. Not game installation, saves or multiplayer validation."
 }
