@@ -1,3 +1,5 @@
+alpha.7新增 `distribution-alpha7.json`：干净b7462b4源码的Release构建/生产reader读取1,824条/白名单与哈希，ZIP 1,161,384字节；两项针对性身份/共用表格回归与相关Python Ruff通过。未启动本版游戏，不冒充双人实测或完整百科。`knowledge-coverage.json`与随包book版本和SHA256一致。
+
 alpha.6新增 `native-settings-alpha6.json`：隔离静音真实游戏中原生设置/帮助及配置保存快速冒烟；`knowledge-coverage.json`更新为1,490条，仍未完成全部栏目覆盖。报告不包含存档或完整原始日志。
 
 # 已执行验证的有限证据

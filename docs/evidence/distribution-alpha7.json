@@ -1,0 +1,40 @@
+{
+  "version": "0.1.0-alpha.7",
+  "sourceCommit": "b7462b4a9986cc18d424a34c0fb8e1dcdc45893e18d2601109267e8c0e38f258",
+  "sourceTreeDirty": false,
+  "zipName": "ValleyLedger-0.1.0-alpha.7-zh-CN.zip",
+  "bytes": 1161384,
+  "sha256": "0122936f715fb03737648b03d021d47e892af0124f0af6bd879e60c12689656c",
+  "knowledgeItems": 1824,
+  "knowledgeVersion": "official-zh-20260811T015121Z-7206e5e0cacc-collections-v1",
+  "checks": [
+    "Release build",
+    "Bundled dataset accepted by production C# reader",
+    "ZIP allowlist and file hashes",
+    "Ruff check and format for changed Python files",
+    "Two focused identity/row checks passed",
+    "All previous 1490 item IDs retained"
+  ],
+  "files": [
+    "ValleyLedger/assets/",
+    "ValleyLedger/安装与使用.md",
+    "ValleyLedger/先读我.txt",
+    "ValleyLedger/BUILD-INFO.json",
+    "ValleyLedger/KNOWLEDGE-COVERAGE.json",
+    "ValleyLedger/KNOWLEDGE-LICENSE.md",
+    "ValleyLedger/KNOWLEDGE-SOURCE-REVIEW.json",
+    "ValleyLedger/LICENSE",
+    "ValleyLedger/manifest.json",
+    "ValleyLedger/THIRD-PARTY-NOTICES.md",
+    "ValleyLedger/ValleyLedger.dll",
+    "ValleyLedger/assets/knowledge/ledger.json"
+  ],
+  "currentVersionGameRun": false,
+  "twoComputerTested": false,
+  "completeEncyclopedia": false,
+  "knownLimits": [
+    "Peer real transfers are experimental/default off and require both users to opt in.",
+    "Two-computer concurrency, disconnect/save/reconnect are untested.",
+    "Missing encyclopedia articles/columns remain explicitly marked."
+  ]
+}
