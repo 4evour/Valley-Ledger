@@ -21,6 +21,7 @@
 | [07-decisions-status.md](07-decisions-status.md) | 最新决定、当前实现状态和风险 |
 | [08-development.md](08-development.md) | 本地构建、测试复现及各类证据边界 |
 | [09-multiplayer-notes.md](09-multiplayer-notes.md) | 原生箱锁/根同步调查、当前实现与未证明边界 |
+| [10-knowledge-pipeline.md](10-knowledge-pipeline.md) | 捕获、正文/表格编译、离线读取、授权与覆盖分离及复现 |
 | [TEST-PACKAGE.md](TEST-PACKAGE.md) | 技术测试包范围、隔离安装和恢复/卸载说明 |
 | [traceability.json](traceability.json) | 需求到模块、验收定义与已有证据 |
 | [最新决策记录](decisions/2026-12-05-delivery-validation-creative.md) | 用户最新补充要求及旧提案处置 |

@@ -1,8 +1,8 @@
 {
   "evidenceScope": "documentation consistency only; not implementation correctness",
   "baselineVersion": "0.2",
-  "markdownFilesChecked": 18,
-  "localLinksChecked": 26,
+  "markdownFilesChecked": 19,
+  "localLinksChecked": 31,
   "requirementsChecked": 15,
   "acceptanceTestsReferenced": 30,
   "problems": []

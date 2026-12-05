@@ -46,7 +46,7 @@ foreach ($requirement in $trace.requirements) {
 foreach ($match in [regex]::Matches($product, '(?m)^\| ((?:INV|MP|ENC|UI|GEN|REL)-\d+) \|')) {
     if (-not $seen.Contains($match.Groups[1].Value)) { $problems.Add("Unmapped product requirement: $($match.Groups[1].Value)") }
 }
-foreach ($suite in @('core-tests', 'game-adapter-tests', 'native-sync-tests')) {
+foreach ($suite in @('core-tests', 'game-adapter-tests', 'native-sync-tests', 'knowledge-bridge')) {
 $testReport = Get-Content -LiteralPath (Join-Path $EvidenceDirectory ($suite + '.json')) -Raw | ConvertFrom-Json
 if ($testReport.failures -ne 0 -or $testReport.total -lt 1) { $problems.Add("Nonpassing evidence suite: $suite") }
 $provenance = Get-Content -LiteralPath (Join-Path $EvidenceDirectory ($suite + '-provenance.json')) -Raw | ConvertFrom-Json

@@ -142,7 +142,7 @@
       "evidence": [
         {
           "path": "docs/evidence/core-tests.json",
-          "scope": "partial_core_only_84_checks_640000_fake_adapter_moves_and_peer_protocol_faults",
+          "scope": "partial_core_only_101_checks_640000_fake_adapter_moves_and_peer_protocol_faults",
           "doesNotProve": "game_adapter_or_multiplayer"
         },
         {
@@ -165,9 +165,25 @@
         "T-DATA-01",
         "T-DATA-03"
       ],
-      "implementationStatus": "incomplete",
-      "verificationStatus": "not_verified",
-      "evidence": []
+      "implementationStatus": "partial_offline_compiler_and_native_reader_wired_no_distributable_dataset",
+      "verificationStatus": "synthetic_pipeline_and_reader_bridge_only_no_complete_encyclopedia_or_license_clearance",
+      "evidence": [
+        {
+          "path": "docs/evidence/core-tests.json",
+          "scope": "17_synthetic_knowledge_reader_checks_within_101_core_checks",
+          "doesNotProve": "Wiki_factual_truth_license_rights_all_item_coverage_or_native_rendering"
+        },
+        {
+          "path": "docs/evidence/knowledge-bridge.json",
+          "scope": "4_original_synthetic_Python_to_CSharp_checks",
+          "doesNotProve": "real_Wiki_semantics_license_or_game_runtime"
+        },
+        {
+          "path": "docs/evidence/wiki-rendered-research.json",
+          "scope": "8_local_cached_render_extraction_checks_three_research_articles",
+          "doesNotProve": "complete_columns_all_items_permission_or_distributable_book"
+        }
+      ]
     },
     {
       "id": "ENC-02",
@@ -178,9 +194,25 @@
         "T-DATA-04",
         "T-LICENSE-01"
       ],
-      "implementationStatus": "incomplete",
-      "verificationStatus": "not_verified",
-      "evidence": []
+      "implementationStatus": "partial_offline_compiler_and_native_reader_wired_no_distributable_dataset",
+      "verificationStatus": "synthetic_pipeline_and_reader_bridge_only_no_complete_encyclopedia_or_license_clearance",
+      "evidence": [
+        {
+          "path": "docs/evidence/core-tests.json",
+          "scope": "17_synthetic_knowledge_reader_checks_within_101_core_checks",
+          "doesNotProve": "Wiki_factual_truth_license_rights_all_item_coverage_or_native_rendering"
+        },
+        {
+          "path": "docs/evidence/knowledge-bridge.json",
+          "scope": "4_original_synthetic_Python_to_CSharp_checks",
+          "doesNotProve": "real_Wiki_semantics_license_or_game_runtime"
+        },
+        {
+          "path": "docs/evidence/wiki-rendered-research.json",
+          "scope": "8_local_cached_render_extraction_checks_three_research_articles",
+          "doesNotProve": "complete_columns_all_items_permission_or_distributable_book"
+        }
+      ]
     },
     {
       "id": "ENC-03",
@@ -189,9 +221,25 @@
       "acceptanceTests": [
         "T-DATA-05"
       ],
-      "implementationStatus": "incomplete",
-      "verificationStatus": "not_verified",
-      "evidence": []
+      "implementationStatus": "partial_offline_compiler_and_native_reader_wired_no_distributable_dataset",
+      "verificationStatus": "synthetic_pipeline_and_reader_bridge_only_no_complete_encyclopedia_or_license_clearance",
+      "evidence": [
+        {
+          "path": "docs/evidence/core-tests.json",
+          "scope": "17_synthetic_knowledge_reader_checks_within_101_core_checks",
+          "doesNotProve": "Wiki_factual_truth_license_rights_all_item_coverage_or_native_rendering"
+        },
+        {
+          "path": "docs/evidence/knowledge-bridge.json",
+          "scope": "4_original_synthetic_Python_to_CSharp_checks",
+          "doesNotProve": "real_Wiki_semantics_license_or_game_runtime"
+        },
+        {
+          "path": "docs/evidence/wiki-rendered-research.json",
+          "scope": "8_local_cached_render_extraction_checks_three_research_articles",
+          "doesNotProve": "complete_columns_all_items_permission_or_distributable_book"
+        }
+      ]
     },
     {
       "id": "ENC-04",
@@ -202,9 +250,25 @@
         "T-DATA-04",
         "T-DATA-05"
       ],
-      "implementationStatus": "incomplete",
-      "verificationStatus": "not_verified",
-      "evidence": []
+      "implementationStatus": "partial_offline_compiler_and_native_reader_wired_no_distributable_dataset",
+      "verificationStatus": "synthetic_pipeline_and_reader_bridge_only_no_complete_encyclopedia_or_license_clearance",
+      "evidence": [
+        {
+          "path": "docs/evidence/core-tests.json",
+          "scope": "17_synthetic_knowledge_reader_checks_within_101_core_checks",
+          "doesNotProve": "Wiki_factual_truth_license_rights_all_item_coverage_or_native_rendering"
+        },
+        {
+          "path": "docs/evidence/knowledge-bridge.json",
+          "scope": "4_original_synthetic_Python_to_CSharp_checks",
+          "doesNotProve": "real_Wiki_semantics_license_or_game_runtime"
+        },
+        {
+          "path": "docs/evidence/wiki-rendered-research.json",
+          "scope": "8_local_cached_render_extraction_checks_three_research_articles",
+          "doesNotProve": "complete_columns_all_items_permission_or_distributable_book"
+        }
+      ]
     },
     {
       "id": "UI-01",

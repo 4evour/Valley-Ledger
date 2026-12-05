@@ -1,0 +1,107 @@
+# 10 百科资料管线与证据边界
+
+更新：2026-12-05；关联 ENC-01/02/03/04、UI-01、REL-01。产品栏目与完整交付要求仍按 [03](03-encyclopedia.md)，没有因研究困难而缩小范围。
+
+## 当前事实，不是完成声明
+
+- 捕获、通用正文/表格编译、严格离线读取与原生八栏目接线已有代码。
+- 60 项 Python 原创合成回归 + Ruff；17 项 C# reader 检查包含于核心 101 项；4 项 Python→C# 桥接检查。以最新报告和源码指纹为准。
+- 本地真实缓存研究只有土豆、河豚、铁锭 3 页；覆盖矩阵不完整。**完整条目 0，可分发条目 0，包内百科条目 0。** 1,892 是候选标题数，不是已抓取数；旧模块研究索引也不是完整百科。
+- BWIKI 转载许可未确认；没有创建真实的“许可通过”政策文件。英文 Wiki 的通用许可不能套用于 BWIKI。访问限制已停止采集，没有绕过。
+- 原生阅读界面只有编译接线证据，尚未验证游戏内字体、长文本/滚动/点击；没有读任务或献祭完成状态。
+
+## 数据路径
+
+```text
+公开、只读 MediaWiki API（遵守站点政策及访问限制）
+  → work/wiki/ 中原始捕获 + 时间/请求/响应哈希（不提交）
+  → 通用 HTMLParser DOM / data-only Lua 字面量解析
+  → 按明确物品ID、栏目归类 + 诊断/冲突/逐块来源
+  → work/ 中研究 book + 覆盖报告（不提交、不装包）
+  → 来源许可审查、事实/版本/覆盖检查（当前未通过）
+  → 审计后的可分发离线 book（当前不存在）
+  → assets/knowledge/ledger.json 严格读取 → 原生八栏目
+```
+
+批量复用不是逐物品手写介绍。通用解析也不是事实正确性证明：来源可能错，表格可能缺条件，脚本可能没有展开，模板可能更新。只有明确表达或结构证据才形成事实；缺口不能转成“没有用途”。
+
+## 1. 捕获与缓存
+
+`scripts/knowledge/capture_mediawiki.py` 目前面向 BWIKI 只读入口：
+
+- parse 一页一请求；revisions 最多 20 标题一批；单并发，间隔至少 1.5 秒。
+- 采集前限制输出到 `work/`、核验参数；去重标题，保存请求URL/采集时间/canonical JSON SHA-256及传输响应哈希。
+- 已存在缓存必须通过身份和哈希检查，不拿任意JSON冒充已抓取结果。
+- 401/403/429/567 等 HTTP 错误立即停止、记录 `_capture-stop.json`，不自动重试。没有更换 UA/代理/域名绕过控制。
+- maxlag/错误响应不当成“页面没有内容”；缺页单独诊断。
+- 捕获 HTML 只作为输入，不执行 JS/Lua，不下载图像，不在游戏里临时联网。
+
+本轮成功缓存之后发生 HTTP567，已停止；`docs/evidence/wiki-rendered-research.json` 保留有限元数据。`captures-v1` 是对已有缓存重编码，不是新的网络获取，保留原时间/URL/hash。
+
+## 2. 通用提取与编译
+
+`wiki_document.py` 使用 stdlib HTMLParser：
+
+- 限定正文节点，移除脚本、样式、图片地址、导航、编辑/历史/建议和独立游戏风味描述。
+- 保留普通信息框值、表格行列、rowspan/colspan 上下文、嵌套表格、品质/职业/条件/数值文本。
+- 不只凭 `infoboxdetail` 类删除内容：正常数值也使用该类。
+- NPC 图标和文字链接去重，但不合并不同NPC或删掉限定条件。
+- 脚本日历、Lua错误、异常表格产生诊断；不编造缺失结果。未识别标题保留到专属信息，不擅自推导配方/任务关系。
+
+`compile_book.py`：
+
+- 校验捕获的站点、内容哈希、明确 page/revision；使用信息框里的明确物品编号绑定 QualifiedItemId，不靠显示名猜测。
+- 同物品多文章、同页不同修订/模板结果冲突不随意选择第一条。
+- 八栏目：`overview/acquisition/uses/processing/gifts/requirements/specific/sources`。
+- 六状态：`value/verified_none/not_applicable/not_covered/parse_error/conflict`。当前渲染文本归类只是 `source_only`，**不自动标完整或交叉核验**。
+- 每块有 `sourceRefs`；列保留诊断、是否完整及验证方式。复杂条件先精确保留文本，不冒充已完成结构化条件引擎。
+- 每个来源保留站点、标题、pageId、revisionId、采集时间、渲染SHA、历史链接、依赖标题。
+- `dependencyStatus=rendered_at_capture_unpinned`：依赖只是采集时的展开结果，未锁定全部模板/模块修订；oldid不等于模板原子快照。
+
+`source_reviews.json` 是少量可核对冲突锚点及原创诊断，不是逐条攻略库。铁锭 revision139413 信息框和正文的铜锭数量不同；两侧证据保留，overview/acquisition 标冲突。锚点变化须重审，不能自动当作已解决。
+
+## 3. 许可、结构、覆盖三道独立门
+
+| 门 | 作用 | 不能证明 |
+| --- | --- | --- |
+| 人工来源许可审查 | 来源声明/适用文本/署名/衍生要求及政策证据 | 事实正确、覆盖完整 |
+| 编译/reader 元数据与结构检查 | ID/列/引用/长度/哈希格式/政策URL一致性 | 声明真实、法律授权、事实正确 |
+| 语义/版本/覆盖验收 | 目标物品全集、条件、数值冲突、适用版本及遗漏 | 第三方许可 |
+
+目前原型只接受有完整审查元数据的 `CC-BY-NC-SA-3.0` 配置，**这是候选实现约束，不是对 BWIKI 许可的结论**。若最终来源采用别的许可，要先审查政策并修改契约/测试，不能硬填CC标签。程序无法确认审查文件是真的授权证明；合成测试内的政策字段全部原创，不可用于真实发布。
+
+BWIKI `rightsinfo` 为空并非公有领域；帮助页及缓存正文未提供可确认的CC声明。英文Wiki通用许可记录见既有 `wiki-license-review.json`；它不涵盖BWIKI、每张图片或每段第三方内容。当前没有实际审查通过的数据，**不运行带编造政策的 `--distributable` 来制造通过**。
+
+- `distributionEligible` 是元数据门结果，不是法律或事实保证；当前真实研究为 false。
+- `releaseEligible` 维持 false，不能用导入少数页面通过来宣称成品。
+- `--distributable` 还拒绝空结果，不覆盖旧文件；未分发研究输出必须在 `work/`。
+- 当前打包器保持六文件白名单，没有把 `assets` 自动复制进包。日后附数据必须独立增加授权/完整度/内容审计和包测试。
+
+## 4. 原生离线读取
+
+`Core/Knowledge.cs`：64 MiB输入上限、JSON深度、重复键（含大小写）拒绝；严格检查八栏目、六状态、ID、来源引用、元数据、文本预算。政策/来源URL中的title/oldid/action须精确对应，不采用子串匹配。采集时间必须有时区。不接受虚假稳定声明或未通过分发元数据的数据。
+
+`LedgerSession.Begin` 读取 `assets/knowledge/ledger.json`；缺文件明确显示未附资料，加载失败保留上一份通过结构校验的数据并记日志。这里“通过”仅指结构/元数据，不是事实或授权重新鉴定。
+
+`LedgerMenu` 的运行时名称/描述/品质/实际库存与原版离线知识分层。来源页显示贡献声明、改动声明、许可证/政策、修订/哈希/模板边界。冲突/未覆盖/解析失败都可见；不判断当前存档有没有还没完成的需求。
+
+## 5. 复现（不联网）
+
+从仓库根执行：
+
+```powershell
+./scripts/Test-Knowledge.ps1 -Python python
+./scripts/Test-KnowledgeBridge.ps1 -Python python
+./scripts/Test-Core.ps1
+```
+
+Python测试使用原创短文本/HTML/Lua；桥接实时调用同一Python编译器，C#同一reader检查正常、冲突、未审授权、缺栏目四例。不是两个分别手写的近似模型。输出夹具只留 `work/knowledge-bridge-*`。
+
+已核对来源许可且确认访问允许后才可采集，示例命令只是用法，并不表示当前允许继续请求：
+
+```powershell
+python scripts/knowledge/capture_mediawiki.py work/wiki/titles.json work/wiki/captures --kind parse --delay 2
+python scripts/knowledge/compile_book.py work/wiki/captures work/wiki/research-book.json --license-review work/wiki/unresolved-license-review.json --source-reviews scripts/knowledge/source_reviews.json
+```
+
+不把上述研究产物装进游戏/ZIP。当前3页研究证据只覆盖有限提取行为；后续仍需合法可批量复用的数据来源、版本/全物品覆盖、条件/数值验收及游戏内阅读实测。既不能退回逐物品手写，也不能以只有链接、三个样例或未覆盖占位当作完整百科。

@@ -2,6 +2,19 @@ using System.Diagnostics;
 using System.Text.Json;
 using ValleyLedger.Core;
 
+if (args.Length == 2 && args[0] == "--validate-book")
+{
+    try
+    {
+        KnowledgeBook book = KnowledgeBook.Load(args[1]);
+        Console.WriteLine(JsonSerializer.Serialize(new { valid = true, book.ItemCount, book.Version,
+            scope = "schema/provenance metadata validation only; not source truth, legal or game-runtime proof" }));
+        return 0;
+    }
+    catch (Exception ex) when (ex is InvalidDataException or IOException or UnauthorizedAccessException)
+    { Console.WriteLine(JsonSerializer.Serialize(new { valid = false, reason = ex.Message })); return 2; }
+}
+
 // No game, SMAPI, save files, network access, or third-party test packages are used here.
 var checks = new List<object>();
 int failures = 0;
@@ -180,6 +193,7 @@ Test("creative quality enum rejects unsupported values", () =>
 BatchChecks.Register(Test, Check);
 SnapshotChecks.Register(Test, Check);
 PeerTransferChecks.Register(Test, Check);
+KnowledgeChecks.Register(Test, Check);
 var report = new { suite = "ValleyLedger.CoreTests", evidenceScope = "game-independent core only; not game adapter or multiplayer validation", total = checks.Count, failures, randomMoves, durationMilliseconds = started.ElapsedMilliseconds, checks };
 string reportJson = JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true });
 if (args.Length == 2 && args[0] == "--report")

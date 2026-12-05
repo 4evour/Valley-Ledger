@@ -1,8 +1,8 @@
 {
   "Name": "Valley Ledger · 星谷万物簿",
   "Author": "ValleyLedger contributors",
-  "Version": "0.1.0-alpha.3",
-  "Description": "Technical alpha: native UI, host chest transfers, client stock snapshots and opt-in experimental peer transfers. Not game/two-computer tested. Full Wiki encyclopedia not yet bundled.",
+  "Version": "0.1.0-alpha.4",
+  "Description": "Technical alpha: native UI, shared chest access, opt-in peer transfers and a validated offline encyclopedia reader. Not game/two-computer tested. No distributable Wiki dataset bundled.",
   "UniqueID": "ValleyLedger.Core",
   "EntryDll": "ValleyLedger.dll",
   "MinimumApiVersion": "4.5.2",

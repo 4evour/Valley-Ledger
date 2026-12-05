@@ -44,6 +44,19 @@ internal sealed class LedgerSession
     public bool TransferBusy => transfer is not null || peers.Busy;
     public bool CanTransfer => Context.IsWorldReady && !peers.Suspended && (Context.IsMainPlayer || peers.Available) && !TransferBusy;
     public ItemCatalog Catalog { get; }
+    public KnowledgeBook Knowledge { get; private set; } = KnowledgeBook.Empty;
+    public string KnowledgeLoadWarning { get; private set; } = "";
+    private void LoadKnowledge()
+    {
+        string path = Path.Combine(helper.DirectoryPath, "assets", "knowledge", "ledger.json");
+        if (!File.Exists(path)) { KnowledgeLoadWarning = Knowledge.ItemCount > 0 ? "百科文件缺失；仍显示此前通过结构校验的离线资料。" : "未附离线百科数据；不是物品没有用途。"; return; }
+        try { Knowledge = KnowledgeBook.Load(path); KnowledgeLoadWarning = ""; }
+        catch (Exception ex)
+        {
+            KnowledgeLoadWarning = "新百科文件未通过结构或分发元数据校验；仍显示上一份已校验资料（如有），请查看日志。";
+            monitor.Log($"Knowledge import rejected without replacing the previous book: {ex}", LogLevel.Error);
+        }
+    }
     public IReadOnlyList<LedgerItem> Stock { get; private set; } = Array.Empty<LedgerItem>();
     public int ChestCount { get; private set; }
     public bool CreativeEnabled => Context.IsWorldReady && (Context.IsMainPlayer ? config.EnableCreativeMode : gate.Enabled);
@@ -54,7 +67,7 @@ internal sealed class LedgerSession
 
     public void Begin()
     {
-        Reset(); session = Guid.NewGuid().ToString("N"); peers.Begin(session); Catalog.Load();
+        Reset(); session = Guid.NewGuid().ToString("N"); peers.Begin(session); Catalog.Load(); LoadKnowledge();
         if (!Context.IsMainPlayer) { gate.Begin(Game1.MasterPlayer.UniqueMultiplayerID); snapshots.Begin(gate.Host); RequestPolicy(); }
         Refresh();
     }

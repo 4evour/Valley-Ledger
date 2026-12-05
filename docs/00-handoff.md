@@ -20,10 +20,10 @@
 
 ```powershell
 & scripts/Test-All.ps1 -Python C:/Users/Lenovo/AppData/Local/Programs/Python/Python311/python.exe -OutputDirectory docs/evidence
-& scripts/Build-TestPackage.ps1 -Python C:/Users/Lenovo/AppData/Local/Programs/Python/Python311/python.exe -OutputDirectory artifacts/alpha3-clean
+& scripts/Build-TestPackage.ps1 -Python C:/Users/Lenovo/AppData/Local/Programs/Python/Python311/python.exe -OutputDirectory artifacts/alpha4-clean
 ```
 
-## 3. 当前实现（alpha.3，不是成品）
+## 3. 当前实现（alpha.4 开发，不是成品）
 
 - 原生ModEntry、ItemCatalog、LedgerSession、LedgerMenu，房主真实箱子批次已接；动态背包分页、品质、生成开关，客机房主全图128行/页展示快照。
 - 新增 `Core/PeerTransferProtocol.cs` / `PeerTransferClient.cs`，`Runtime/PeerTransferRuntime.cs`，`Storage/NativePeerTransfer.cs`。**已接SMAPI和原生菜单**，不是仅构建块。默认关闭；房主和使用者均需 `EnableExperimentalMultiplayerTransfers=true`、同构建才能启用实验客机写入。
@@ -37,7 +37,7 @@
 
 ## 4. 已有自动验证与边界
 
-- Core 84项；640,000次固定种子移动。新增23项真实运行同份协议的故障模型：重放、丢包、丢ACK、分包/哈希、异常、超时/放弃、nonce、执行前去重。假物品不是游戏验证。
+- Core 101项；640,000次固定种子移动。新增23项真实运行同份协议的故障模型：重放、丢包、丢ACK、分包/哈希、异常、超时/放弃、nonce、执行前去重。假物品不是游戏验证。
 - GameAdapter 18项，实际Inventory/getOne/NetRoot增量/NativeChestContainer，原创合成数据和最小身份夹具。
 - NativeSync 30项，实际Farmer/NetFarmerRoot/Chest/原生序列化及保护；新增7项同份生产协议+NativePeerTransfer后端联动（真实取/存、重复、现有堆叠15tick等待、部分容量、丢回包、零空间）。
 - 真实Farmer夹具跳过4项初始化/外观：PlayerStatusList.AddSpriteDefinition、Farmer.farmerInit、Farmer.UpdateClothing、AnimatedSprite.LoadTexture；没有修改库存/NetField/序列化算法。测试不是运行的游戏。
@@ -47,6 +47,12 @@
 - 保护不沙箱任意Mod直接写Items/Stack；原生Farmer delta也可能含背包外字段，真实队列排序和不吞正常字段仍需核对。
 
 ## 5. 下一步，不要重复研究根同步
+
+**alpha.4接续优先事项**：当前已有通用Wiki HTML/表格编译和严格C#离线reader，已接八栏目；见10-knowledge-pipeline。fresh Test-All已得Core101 / GameAdapter18 / NativeSync30 / Knowledge60 / Bridge4，仍无游戏/双人实测。更新后必须按源码指纹重跑，不直接信此段。先审计提交alpha.4源码与文档，干净检出打包、独立解压/hash后复制outputs，再记录实际提交/包并正常推送。包仍六文件，不附百科数据。
+
+3页缓存研究（土豆140334、河豚134108、铁锭139413）仅留work：铁锭数量冲突/土豆脚本日历缺口保留；完整与可分发条目均0。1892只是候选标题，不是抓取数。BWIKI许可未确认，帮助页无CC证据，rightsinfo空非授权；英文Wiki CC不得套用。HTTP567两次请求已停止，不能换代理/参数绕过。合成许可夹具不是实际授权。
+
+下面alpha.3历史状态可保留作为证据，不能覆盖本段：
 
 1. alpha.3已从干净6d56511源码完成fresh验证/ZIP白名单/哈希/独立目录解压验证，sourceTreeDirty=false。下一步优先隔离游戏与百科，不再重新做协议/根实验或反复打同一包。旧alpha.2不含当前功能，不可混淆。
 2. 在隔离环境验证原生UI/基本取放/生成；后续真实双端验证SMAPI原生队列顺序、拾取保护、最后一堆并发、回包前断线/退出、保存/睡觉/重连。保持默认实验关闭直到证据齐全，不把这个默认开关当永久缩小目标。
@@ -59,8 +65,10 @@
 
 英文Wiki通用许可CC BY-NC-SA3.0及revision139502证据在docs/evidence/wiki-license-review.json和THIRD-PARTY-NOTICES。不自动涵盖BWIKI缓存/游戏图像；BWIKI分发许可未厘清。普通英文API请求曾403，已停，无绕过；不能把缓存可读当许可。
 
-Git main/origin正确，SHA-256对象格式（远端实际通告），不要重建SHA-1。上一轮已推并回读2c076aee15b41b34d4ce19ca451987845a7584bfa720d6be09c23c66d97ade3a；新提交以实际git log为准。旧元数据备份、反编译片段、研究缓存都在ignored work/research。
+Git main/origin正确，SHA-256对象格式（远端实际通告），不要重建SHA-1。接续本轮前HEAD为0b67716；alpha.3生产提交6d56511。后续提交/推送状态以实际git log与ls-remote为准。旧元数据备份、反编译片段、研究缓存都在ignored work/research。
 
 alpha.2历史包来自干净5a4d610，不含后续NativeSync/协议。alpha.3包严格六文件白名单，不带游戏/Harmony依赖或Wiki原文，不自动Release。最终用户下载物复制到 `C:/Users/Lenovo/Documents/Codex/2026-12-05/w-m/outputs`，聊天只链接此outputs交付物；源码始终在D盘。目标仍active，不因包/编译通过标完成。
 
 alpha.3测试包：artifacts/alpha3-clean/ValleyLedger-0.1.0-alpha.3-test.zip；SHA-256 `18bea444ae6d8dd6dc67d72e85fbd1a99283f593f28d7c256270524cf4614011`。已复制同名ZIP与.sha256到Codex outputs；包里默认关闭实验客机写入，仍无完整百科。
+
+alpha.4新增源码：scripts/knowledge/{capture_mediawiki,wiki_document,compile_book}.py、source_reviews.json、Core/Knowledge.cs；桥接脚本Test-KnowledgeBridge.ps1。未许可研究book仅work，C#拒绝；最新管线说明见docs/10-knowledge-pipeline.md。

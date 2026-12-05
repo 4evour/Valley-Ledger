@@ -181,12 +181,15 @@ internal sealed class LedgerMenu : IClickableMenu
     }
     private string InfoText()
     {
-        if (selected is null) return "点击一个物品查看。此构建尚未导入完整 Wiki 内容。";
-        if (tab == 0) return selected.Description + "\n\n物品 ID：" + selected.ItemId + "\n内部名称：" + selected.InternalName
-            + "\n品质：" + QualityName(selected.Quality) + (catalogMode && selectedPackSlot < 0 ? "\n目录项不是实际库存。" : "\n选中快照数量：" + selected.Count)
-            + "\n\n当前仅显示运行时基础信息；详细百科尚未完成。";
-        if (tab == 7) return "基础信息：当前已生效的游戏物品注册表。\n库存：房主普通箱子/本人背包的只读快照。\n\n百科管线仍处研究阶段，未将未核准许可的 Wiki 缓存打包。\n其他栏目显示未导入，不代表物品没有相关用途。\n\n本界面是原生 SMAPI 菜单，不使用浏览器。";
-        return "“" + Tabs[tab] + "”栏目尚未接入可分发百科数据。\n\n这是开发缺口，不代表没有获取途径、配方、送礼、任务或专属用途。\n\n全部八个栏目仍属于最终需求，不能以当前基础目录当作完整百科。";
+        if (selected is null) return "点击一个物品查看；百科只列资料，不判断当前任务完成情况。";
+        string text = session.Knowledge.Render(selected.ItemId, ValleyLedger.Core.KnowledgeBook.Fields[tab]);
+        if (session.KnowledgeLoadWarning.Length > 0) text = session.KnowledgeLoadWarning + "\n\n" + text;
+        if (tab == 0) return selected.Description + "\n\n当前游戏物品 ID：" + selected.ItemId
+            + "\n内部名称：" + selected.InternalName + "\n品质：" + QualityName(selected.Quality)
+            + (catalogMode && selectedPackSlot < 0 ? "\n目录项不是实际库存。" : "\n选中快照数量：" + selected.Count)
+            + "\n\n" + text;
+        if (tab == 7) return "基础信息：当前已生效的游戏注册表。\n库存：房主箱子/本人背包的展示快照，不是预留承诺。\n百科与当前生效游戏内容分层展示。\n\n" + text;
+        return text;
     }
     private string[] InfoLines() => Game1.parseText(InfoText(), Game1.smallFont, Math.Max(1, infoRect.Width)).Replace("\r", "").Split('\n');
     private int InfoLineCount => Math.Max(1, infoRect.Height / Game1.smallFont.LineSpacing);

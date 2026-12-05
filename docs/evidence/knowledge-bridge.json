@@ -1,0 +1,33 @@
+{
+  "suite": "ValleyLedger.KnowledgeBridge",
+  "passed": true,
+  "total": 4,
+  "failures": 0,
+  "checks": [
+    {
+      "passed": true,
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "name": "valid"
+    },
+    {
+      "passed": true,
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "name": "conflict"
+    },
+    {
+      "passed": true,
+      "expectedExitCode": 2,
+      "actualExitCode": 2,
+      "name": "unreviewed"
+    },
+    {
+      "passed": true,
+      "expectedExitCode": 2,
+      "actualExitCode": 2,
+      "name": "missing-column"
+    }
+  ],
+  "evidenceScope": "Same Python DOM compiler and C# offline book reader, original synthetic fixtures only. Not Wiki fact truth, source license permission, native menu rendering, game or transport validation."
+}

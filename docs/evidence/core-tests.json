@@ -1,10 +1,10 @@
 {
   "suite": "ValleyLedger.CoreTests",
   "evidenceScope": "game-independent core only; not game adapter or multiplayer validation",
-  "total": 84,
+  "total": 101,
   "failures": 0,
   "randomMoves": 640000,
-  "durationMilliseconds": 14775,
+  "durationMilliseconds": 14731,
   "checks": [
     {
       "name": "empty source and null slot are no-ops",
@@ -423,6 +423,91 @@
     },
     {
       "name": "peer expired unused prepare permits a higher sequence",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "knowledge validates all columns and renders source text without a game",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "knowledge absent data and missing IDs never imply no uses",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "knowledge license attribution changes and release gates cannot be omitted",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "knowledge unsupported schema empty versions and empty books reject",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "knowledge duplicate JSON keys including case variants reject",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "knowledge exact eight-column schema rejects omission and extra unknown fields",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "knowledge every field and block source reference must resolve",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "knowledge source revision query is exact not a substring or duplicate parameter",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "knowledge source sites timestamps hashes and dependency honesty are validated",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "knowledge invalid field state verification and coverage claims reject",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "knowledge conflict and parse errors require explanations while retaining known facts",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "knowledge unknown is distinct from explicit negative and nonapplicability",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "knowledge oversized and empty fact blocks reject without accepting partial data",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "knowledge exact qualified IDs never merge variants or use display-name fallback",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "knowledge source panel retains revision hash license attribution and template caveat",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "knowledge null and malformed documents reject rather than becoming an empty success",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "knowledge covered state cannot contain unclassified unknown blocks",
       "passed": true,
       "error": null
     }

@@ -1,0 +1,76 @@
+{
+  "recordedDate": "2026-12-05",
+  "report": "docs/evidence/knowledge-bridge.json",
+  "scope": "Python DOM compiler to C# book reader with original synthetic data only; not Wiki truth, source rights or native UI proof",
+  "files": [
+    {
+      "path": "scripts/knowledge/capture_mediawiki.py",
+      "sha256": "ed64de1835c96179f20722d173cc02947d36d2d0bb4b84f6bec0872897dbf312"
+    },
+    {
+      "path": "scripts/knowledge/compile_book.py",
+      "sha256": "f6ed531c9927ebb7dadbc1747bb14beb89f42853c1166b053cb051c551ea5914"
+    },
+    {
+      "path": "scripts/knowledge/lua_literal.py",
+      "sha256": "7f0dd1f7681be85cd66af12203d0765e5b7cef064df8c4cf57802c02dc7bc184"
+    },
+    {
+      "path": "scripts/knowledge/normalize_snapshot.py",
+      "sha256": "ddc0cc37c84ce2cd31e3b0e2cf9619b0a50921ef41f7c2dfccf6d9e56fb565a9"
+    },
+    {
+      "path": "scripts/knowledge/source_reviews.json",
+      "sha256": "217711180f817330836e41d8c6f88944f9d1f834b9c2fa4e0f4705643564d0cd"
+    },
+    {
+      "path": "scripts/knowledge/wiki_document.py",
+      "sha256": "9807de9306432e3e4d24c540d222026b4386c952ef6f51723f30a18acf4a4930"
+    },
+    {
+      "path": "scripts/Test-KnowledgeBridge.ps1",
+      "sha256": "7e37a4809be9a699a2feb89206828c507e176de58173d89f10eebd12f223be82"
+    },
+    {
+      "path": "src/ValleyLedger/Core/Knowledge.cs",
+      "sha256": "6ed55dc012bf1a02a48b5f4c99004a6ac275918bcdfd9007ab750499801b2085"
+    },
+    {
+      "path": "tests/knowledge/test_knowledge.py",
+      "sha256": "a77dfdc58101488b98de4a4a29b40a4deeb871d5ace9184436dfe1f5b1f3b845"
+    },
+    {
+      "path": "tests/knowledge/test_rendered_book.py",
+      "sha256": "0bbe0f94f445d6c73bb2a286f6be9bb23146813dab82322aea5b11b8dbbddbcb"
+    },
+    {
+      "path": "tests/knowledge/write_bridge_fixture.py",
+      "sha256": "87257bba81b1816e096d9a1240ae93769256d68e6b2f51f916f8392d61130f58"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/BatchChecks.cs",
+      "sha256": "f54ad3e623cfe21556855ee77d87a0293cd856ce6d675d06f4cf0badd73fc48f"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/KnowledgeChecks.cs",
+      "sha256": "6a044db2d97abee29bd08d592ac9e02d07204b830eb3433fab6c6a8872b815e0"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/PeerTransferChecks.cs",
+      "sha256": "b18253c87250fca1cd7bd430982e222d998f24f77252874a5e644040bfe1fe9b"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/Program.cs",
+      "sha256": "2165b45e93b5dda2c6e1bdc93ea1e3d6c776c148d0a36ae97e65d7021e47cc0c"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/SnapshotChecks.cs",
+      "sha256": "0b8eab7bb2838909eca4dc1dbc193ea89ee0e8744ee2cc1434cc146e675114ab"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/ValleyLedger.CoreTests.csproj",
+      "sha256": "62073f267cd28506bc3fb73693787baa50fa76e4acffcac64e22c5bbf999d29d"
+    }
+  ],
+  "normalization": "UTF-8 text without BOM; CRLF normalized to LF"
+}

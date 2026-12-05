@@ -13,6 +13,7 @@
 ./scripts/Check-Docs.ps1
 ./scripts/Test-Core.ps1
 ./scripts/Test-Knowledge.ps1 -Python python
+./scripts/Test-KnowledgeBridge.ps1 -Python python
 ```
 
 Mod 草架构建（替换成自己的安装路径）：
@@ -26,10 +27,11 @@ dotnet build ./src/ValleyLedger/ValleyLedger.csproj -c Release '-p:GamePath=C:\G
 ## 测试各自证明什么
 
 - Check-Docs：当前基线、需求映射、局部链接及已记录核心报告源码指纹一致。
-- Test-Core：84 项，含 640,000 次固定种子操作；只验证假物品适配器下搬运、批次锁生命周期、请求序号、分页快照、生成策略/边界及客机 prepare/commit/receipt/ACK 故障状态机，不证明实际生成或菜单渲染。
+- Test-Core：101 项，含 640,000 次固定种子操作；只验证假物品适配器下搬运、批次锁生命周期、请求序号、分页快照、生成策略/边界及客机 prepare/commit/receipt/ACK 故障状态机，不证明实际生成或菜单渲染。
 - Test-GameAdapter：18 项，加载本机合法游戏程序集与原创合成内容，不启动游戏；验证实际物品/库存/箱锁以及两个 Inventory 原生根的内存增量，不证明SMAPI或网络传输。
 - Test-NativeSync：30项，实际Farmer/NetFarmerRoot+四项明确的夹具初始化跳过；原生箱批次、镜像回包、原生插值收据、冻结拾取和整根广播保护。新增同一份生产协议和 NativePeerTransfer 后端的实际取出/存入、重复消息、部分容量和插值检查。没有运行游戏或 SMAPI 传输；SMAPI 适配器只有编译证据。
-- Test-Knowledge：Ruff + 26 项合成夹具；只验证受限字面量读取、离线研究规范化、诊断、来源保留及输出护栏。
+- Test-Knowledge：Ruff + 60 项合成夹具；只验证受限字面量读取、离线研究规范化、诊断、来源保留及输出护栏。
+- Test-KnowledgeBridge：4 项，实际 Python 编译器输出交给同一份生产 C# reader；接受正常/显式冲突，拒绝未审授权/缺栏目。夹具完全原创，不证明真实来源的事实或授权。
 - 游戏与双人实测：尚未执行，仍是发布前必过门槛。
 
 知识测试完全离线，不需要下载 Wiki 或读取存档。原始研究缓存、游戏反编译片段、SDK、构建结果都必须留在 Git 忽略范围内。不得将百科原文和游戏资源装进测试夹具或公开包。

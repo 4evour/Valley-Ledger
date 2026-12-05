@@ -11,7 +11,7 @@
   "gameAssemblySha256": "7f1e5b8e58d2758b78570ba771bbeb03d33522f62188bf6c32edf0cf626deaee",
   "total": 30,
   "failures": 0,
-  "durationMilliseconds": 3128,
+  "durationMilliseconds": 2967,
   "checks": [
     {
       "name": "actual Farmer connection packet preserves inventory fingerprint without a running game",
