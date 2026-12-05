@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-05",
+  "package": "ValleyLedger-0.1.0-alpha.6-zh-CN.zip",
+  "sha256": "1677336c1916ec7a60954418c9a28e9c9bcbd61e3d8843aaa5280f89e4d6678e",
+  "bytes": 1115139,
+  "version": "0.1.0-alpha.6",
+  "sourceBaseCommit": "a33692941dd0bdad845f594444c6a38c8779889a0601bae5b3a3adfba98f9c29",
+  "sourceTreeDirty": false,
+  "knowledgeItems": 1490,
+  "knowledgeVersion": "official-zh-20260811T015121Z-7206e5e0cacc-identity-v2",
+  "zipFiles": [
+    "ValleyLedger/assets/",
+    "ValleyLedger/安装与使用.md",
+    "ValleyLedger/BUILD-INFO.json",
+    "ValleyLedger/KNOWLEDGE-COVERAGE.json",
+    "ValleyLedger/KNOWLEDGE-LICENSE.md",
+    "ValleyLedger/KNOWLEDGE-SOURCE-REVIEW.json",
+    "ValleyLedger/LICENSE",
+    "ValleyLedger/manifest.json",
+    "ValleyLedger/THIRD-PARTY-NOTICES.md",
+    "ValleyLedger/ValleyLedger.dll",
+    "ValleyLedger/assets/knowledge/ledger.json"
+  ],
+  "checks": [
+    "Release build",
+    "Bundled dataset accepted by production C# reader",
+    "ZIP allowlist and file hashes"
+  ],
+  "nativeSettingsSmokeMatchesBundledDllAndKnowledge": true,
+  "nativeSettingsSmoke": "native-settings-alpha6.json",
+  "twoComputerTested": false,
+  "completeEncyclopedia": false,
+  "stableRelease": false
+}

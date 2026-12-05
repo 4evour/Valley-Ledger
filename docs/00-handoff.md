@@ -107,3 +107,6 @@ alpha.4新增源码：scripts/knowledge/{capture_mediawiki,wiki_document,compile
 
 
 alpha.5一体化分发包已完成：`artifacts/distribution-alpha5/ValleyLedger-0.1.0-alpha.5-zh-CN.zip`，1,088,144字节，SHA256 `c1790ef5184ae9005a0f580b5c0fffccf859b352b4f10273910f6581c75b1001`；来自干净af06b03源码，sourceTreeDirty=false。包内1,486百科条目、DLL/manifest、中文使用说明与署名许可，ZIP十个文件。必要Release构建0警告0错误、实际book被生产reader接受、ZIP白名单/逐项hash检查通过；不重复全矩阵、不声称双人实测。已复制ZIP/sha256/中文说明至Codex outputs。普通git push已成功将main从0b67716推进到af06b03；无需再处理旧Connection reset阻塞，也没有自动Release。详见evidence/distribution-alpha5.json。
+
+
+alpha.6一体化包已完成并保留alpha.5历史包：`artifacts/distribution-alpha6/ValleyLedger-0.1.0-alpha.6-zh-CN.zip`；SHA256 `1677336c1916ec7a60954418c9a28e9c9bcbd61e3d8843aaa5280f89e4d6678e`，源码a336929，sourceTreeDirty=false。包内DLL和百科hash均与本轮设置界面静音冒烟相同；只做必要构建/实际book读取/ZIP白名单hash。见evidence/distribution-alpha6.json；分发文件复制到Codex outputs。接续优先百科共用页/变体与栏目缺口，不重做设置、命名、SDK或重跑已通过的快速检查。双人未测不阻塞开发，Goal仍未因预览包完成而结束。
