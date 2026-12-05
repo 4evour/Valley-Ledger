@@ -42,13 +42,13 @@
 - NativeSync 30项，实际Farmer/NetFarmerRoot/Chest/原生序列化及保护；新增7项同份生产协议+NativePeerTransfer后端联动（真实取/存、重复、现有堆叠15tick等待、部分容量、丢回包、零空间）。
 - 真实Farmer夹具跳过4项初始化/外观：PlayerStatusList.AddSpriteDefinition、Farmer.farmerInit、Farmer.UpdateClothing、AnimatedSprite.LoadTexture；没有修改库存/NetField/序列化算法。测试不是运行的游戏。
 - 新断言失败已诊断：空槽新增引用可立即落地，既有堆叠可能15tick；分别验证实际指纹确认与延迟，不规定固定等待。
-- Knowledge 26项合成回归及Ruff。Mod Release构建需要fresh重跑。测试证据/打包结果看docs/evidence，不直接沿用旧报告。
+- Knowledge 26项合成回归及Ruff。Mod Release fresh构建0警告/0错误；已运行全套与打包脚本。测试证据/打包结果看docs/evidence，修改关联源码后必须重跑。
 - **PeerTransferRuntime/SMAPI适配器、模态UI、真实传输、旁观者、Disconnect/磁盘保存/睡觉/重连、两台电脑全部未实测。** 不把同份后端实验等同于适配器运行。
 - 保护不沙箱任意Mod直接写Items/Stack；原生Farmer delta也可能含背包外字段，真实队列排序和不吞正常字段仍需核对。
 
 ## 5. 下一步，不要重复研究根同步
 
-1. 全部fresh验证、审计并正常提交推送，产alpha.3干净源码测试包；旧alpha.2不含当前功能，不可混淆。检查实际git和包记录。
+1. alpha.3已从干净6d56511源码完成fresh验证/ZIP白名单/哈希/独立目录解压验证，sourceTreeDirty=false。下一步优先隔离游戏与百科，不再重新做协议/根实验或反复打同一包。旧alpha.2不含当前功能，不可混淆。
 2. 在隔离环境验证原生UI/基本取放/生成；后续真实双端验证SMAPI原生队列顺序、拾取保护、最后一堆并发、回包前断线/退出、保存/睡觉/重连。保持默认实验关闭直到证据齐全，不把这个默认开关当永久缩小目标。
 3. 并行方向（单个agent可顺序推进）：继续百科批量全栏目语义、版本条件/出处与许可及原生展示。不能只做库存就结束。
 4. 实验未决锁交互目前连阅读点击也禁用，这是保守实现的UI缺口；需求仍允许阅读，真实游戏验证后可优化。失败日志保留在work，不覆盖失败用例。
@@ -62,3 +62,5 @@
 Git main/origin正确，SHA-256对象格式（远端实际通告），不要重建SHA-1。上一轮已推并回读2c076aee15b41b34d4ce19ca451987845a7584bfa720d6be09c23c66d97ade3a；新提交以实际git log为准。旧元数据备份、反编译片段、研究缓存都在ignored work/research。
 
 alpha.2历史包来自干净5a4d610，不含后续NativeSync/协议。alpha.3包严格六文件白名单，不带游戏/Harmony依赖或Wiki原文，不自动Release。最终用户下载物复制到 `C:/Users/Lenovo/Documents/Codex/2026-12-05/w-m/outputs`，聊天只链接此outputs交付物；源码始终在D盘。目标仍active，不因包/编译通过标完成。
+
+alpha.3测试包：artifacts/alpha3-clean/ValleyLedger-0.1.0-alpha.3-test.zip；SHA-256 `18bea444ae6d8dd6dc67d72e85fbd1a99283f593f28d7c256270524cf4614011`。已复制同名ZIP与.sha256到Codex outputs；包里默认关闭实验客机写入，仍无完整百科。

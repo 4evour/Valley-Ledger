@@ -10,7 +10,7 @@
 | *-provenance.json | 对应测试的源文件SHA-256，用于发现过期证据，不是数字签名或正确性证明 |
 | verification.json | 整体构建、知识回归/Ruff和文档检查的有限自动验证结果；gameProcessTested/twoComputerTested/completeEncyclopedia均false |
 | source-state.json | 汇总执行时的源码指纹；不含游戏资源、存档或Wiki缓存 |
-| package-filecheck.json | 旧干净提交5a4d610的alpha.2包（不含新NativeSync构建块）的独立目录解压、manifest/DLL/六文件与哈希核对；不是游戏内安装/卸载实测 |
+| package-filecheck.json | 干净提交6d56511的alpha.3包，84+18+30项检查、六文件白名单/哈希/独立目录解压与manifest/DLL核对；不是游戏内安装/升级/卸载实测 |
 | wiki-license-review.json | 英文Wiki通用版权页/许可的核对记录；不等于所有页面/图像或BWIKI获得分发许可，当前未附百科数据 |
 | documentation-checks.json | 基线、映射、局部链接和报告源码一致性，不证明功能正确 |
 

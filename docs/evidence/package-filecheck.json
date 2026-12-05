@@ -1,11 +1,26 @@
 {
+  "recordedDate": "2026-12-05",
   "passed": true,
-  "scope": "Clean-directory ZIP extraction, manifest entry and six-file content inspection only; no game/SMAPI execution.",
-  "version": "0.1.0-alpha.2",
-  "sourceCommit": "5a4d6105e635f721ee9a12e1c153efe75c2a33f80407bb011c41069ac03d1202",
+  "packageVersion": "0.1.0-alpha.3",
+  "zipFile": "ValleyLedger-0.1.0-alpha.3-test.zip",
+  "sha256": "18bea444ae6d8dd6dc67d72e85fbd1a99283f593f28d7c256270524cf4614011",
+  "sourceBaseCommit": "6d565113ec66dbe7400c9ec8f8d48ecbb3c706f8cd0c0b94c1e5477301130ed0",
   "sourceTreeDirty": false,
-  "modAssemblySha256": "7902090b603d1d60e9585a1e6b1f55ba0c7781315461b2752fbca88dbf71b7c4",
-  "zipSha256": "9e74f40df17bd722d15084219162a37e60ab344f1b2359ce2802e24dcfaabb81",
+  "files": [
+    "BUILD-INFO.json",
+    "LICENSE",
+    "manifest.json",
+    "TEST-PACKAGE.md",
+    "THIRD-PARTY-NOTICES.md",
+    "ValleyLedger.dll"
+  ],
+  "coreChecks": 84,
+  "installedAssemblyChecks": 18,
+  "nativeRootChecks": 30,
+  "extractedIntoIndependentDirectory": true,
+  "manifestAndEntryDllVerified": true,
   "gameProcessTested": false,
-  "twoComputerTested": false
+  "twoComputerTested": false,
+  "completeEncyclopedia": false,
+  "scope": "Clean source automated build, strict ZIP allowlist/hash, independent extraction and manifest/DLL metadata checks. Not game installation, saves or multiplayer validation."
 }
