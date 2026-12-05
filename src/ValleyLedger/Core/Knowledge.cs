@@ -108,7 +108,7 @@ internal sealed class KnowledgeBook
     }
     private static bool Text(string? value, int maximum, bool empty = false) => value is not null && value.Length <= maximum
         && (empty || !string.IsNullOrWhiteSpace(value)) && !value.Any(c => char.IsControl(c) && c is not ('\n' or '\r' or '\t'));
-    private static bool ItemId(string value) => Text(value, 256) && Regex.IsMatch(value, @"^\((O|BC|F|W|T|H|B|P|S|TR)\)[^/\s]+$", RegexOptions.CultureInvariant);
+    private static bool ItemId(string value) => Text(value, 256) && Regex.IsMatch(value, @"^\((O|BC|F|W|T|H|B|P|S|TR|M|WP|FL)\)[^/\s]+$", RegexOptions.CultureInvariant);
     private static bool Hash(string value) => value is not null && Regex.IsMatch(value, "^[0-9a-f]{64}$", RegexOptions.CultureInvariant);
     private static bool SourceUrl(string url, string site) => Text(url, 4096) && url.StartsWith(site + "/", StringComparison.Ordinal)
         && Uri.TryCreate(url, UriKind.Absolute, out Uri? uri) && uri.Scheme == "https" && uri.UserInfo == "";

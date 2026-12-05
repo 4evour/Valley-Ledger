@@ -1,6 +1,8 @@
 # 星谷万物簿 · 安装与使用
 
-**Valley Ledger 0.1.0-alpha.6 — 开发预览版**
+**Valley Ledger 0.1.0-alpha.7 — 开发预览版**
+
+先看包内 **先读我.txt**，用 Windows 记事本即可打开。成品 ZIP 含 `ValleyLedger.dll`；GitHub 的 **Code → Download ZIP** 是源码，不能直接放进 Mods。
 
 一个包包含 Mod 与离线百科。玩家不需要 Python、Docker、编译器、百科下载器或额外服务器；游戏内不打开网页、不联网抓取资料。
 

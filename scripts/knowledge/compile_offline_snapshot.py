@@ -16,6 +16,8 @@ from pathlib import Path
 from urllib.parse import parse_qs, quote, urlparse
 
 from normalize_snapshot import FIELDS, normalize_id
+from item_identity import normalized_name
+from collection_articles import add_clothing_articles
 from wiki_document import DocumentParser, extract_document, plain, tidy
 
 SITE = "https://zh.stardewvalleywiki.com"
@@ -79,6 +81,32 @@ def text_notice(parser: DocumentParser):
     return tidy(plain(notice))
 
 
+def make_source(page, title, revision, rendered_sha, review, notice):
+    return {
+        "site": SITE,
+        "title": title,
+        "pageId": page["id"],
+        "revisionId": revision,
+        "url": SITE
+        + "/mediawiki/index.php?title="
+        + quote(title, safe="")
+        + "&oldid="
+        + str(revision),
+        "historyUrl": SITE
+        + "/mediawiki/index.php?title="
+        + quote(title, safe="")
+        + "&action=history",
+        "fetchedAt": review["snapshotPublishedAt"],
+        "timestampKind": "snapshot_published",
+        "renderedSha256": rendered_sha,
+        "license": LICENSE,
+        "licenseReviewId": review["reviewId"],
+        "dependencyStatus": "rendered_at_capture_unpinned",
+        "dependencyTitles": [],
+        "licenseNotice": notice,
+    }
+
+
 def compile_snapshot(snapshot: Path, catalog: dict, review: dict, overrides: dict):
     imported = json.loads((snapshot / "IMPORT.json").read_text(encoding="utf-8"))
     if (snapshot / "IMPORT-FAILED.txt").exists():
@@ -97,6 +125,7 @@ def compile_snapshot(snapshot: Path, catalog: dict, review: dict, overrides: dic
     policy_title, policy_revision = source_identity(sample_parser)
     text_notice(sample_parser)
     by_name = defaultdict(set)
+    by_normalized_name = defaultdict(set)
     catalog_by_id = {}
     for item in catalog["items"]:
         try:
@@ -105,10 +134,11 @@ def compile_snapshot(snapshot: Path, catalog: dict, review: dict, overrides: dic
             continue
         if not variant:
             by_name[item["name"]].add(item_id)
+            by_normalized_name[normalized_name(item["name"])].add(item_id)
             catalog_by_id[item_id] = item
     result = {
         "schemaVersion": 1,
-        "dataVersion": "official-zh-" + imported["snapshotId"] + "-identity-v2",
+        "dataVersion": "official-zh-" + imported["snapshotId"] + "-collections-v1",
         "distributionEligible": True,
         "releaseEligible": False,
         "license": LICENSE,
@@ -164,6 +194,11 @@ def compile_snapshot(snapshot: Path, catalog: dict, review: dict, overrides: dic
             names = {title, page["title"]}
             names.update(tidy(plain(n)).split("\n")[0] for n in headers)
             candidates = set().union(*(by_name[name] for name in names))
+            normalized_match = not candidates
+            if normalized_match:
+                candidates = set().union(
+                    *(by_normalized_name[normalized_name(name)] for name in names)
+                )
             type_evidence = (
                 sorted(categories & CATEGORY_TYPES.keys())
                 if len(candidates) > 1
@@ -252,29 +287,9 @@ def compile_snapshot(snapshot: Path, catalog: dict, review: dict, overrides: dic
             + "|"
             + rendered_sha[:16]
         )
-        result["sources"][source_id] = {
-            "site": SITE,
-            "title": title,
-            "pageId": page["id"],
-            "revisionId": revision,
-            "url": SITE
-            + "/mediawiki/index.php?title="
-            + quote(title, safe="")
-            + "&oldid="
-            + str(revision),
-            "historyUrl": SITE
-            + "/mediawiki/index.php?title="
-            + quote(title, safe="")
-            + "&action=history",
-            "fetchedAt": review["snapshotPublishedAt"],
-            "timestampKind": "snapshot_published",
-            "renderedSha256": rendered_sha,
-            "license": LICENSE,
-            "licenseReviewId": review["reviewId"],
-            "dependencyStatus": "rendered_at_capture_unpinned",
-            "dependencyTitles": [],
-            "licenseNotice": notice,
-        }
+        result["sources"][source_id] = make_source(
+            page, title, revision, rendered_sha, review, notice
+        )
         fields = {
             field: {
                 "state": "not_covered",
@@ -310,6 +325,10 @@ def compile_snapshot(snapshot: Path, catalog: dict, review: dict, overrides: dic
             "identityBinding": {
                 "method": "reviewed_override"
                 if override
+                else "presentation_normalized_unique_name_and_article_type"
+                if normalized_match and type_evidence
+                else "presentation_normalized_unique_name"
+                if normalized_match
                 else "exact_unique_name_and_article_type"
                 if type_evidence
                 else "exact_unique_name",
@@ -321,6 +340,17 @@ def compile_snapshot(snapshot: Path, catalog: dict, review: dict, overrides: dic
             },
             "fields": fields,
         }
+
+    def collection_source(page, raw, parser):
+        title, revision = source_identity(parser)
+        notice = text_notice(parser)
+        rendered_sha = sha256(raw)
+        source_id = f"official-zh|{page['id']}|{revision}|{rendered_sha[:16]}"
+        return source_id, make_source(
+            page, title, revision, rendered_sha, review, notice
+        )
+
+    add_clothing_articles(result, snapshot, catalog, index, collection_source)
     result["coverage"] = {
         "sourcePages": len(index),
         "items": len(result["items"]),

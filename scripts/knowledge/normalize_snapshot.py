@@ -26,7 +26,7 @@ FIELDS = (
     "specific",
     "sources",
 )
-KNOWN_PREFIXES = {"O", "BC", "F", "W", "T", "H", "B", "P", "S", "TR"}
+KNOWN_PREFIXES = {"O", "BC", "F", "W", "T", "H", "B", "P", "S", "TR", "M", "WP", "FL"}
 TASTES = {
     "最爱": "love",
     "喜欢": "like",

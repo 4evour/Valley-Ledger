@@ -30,7 +30,7 @@
 
 ## 最新开发与分发优先级
 
-用户明确：先把百科内容补齐、把包做好方便他人使用；必要构建与快速冒烟即可，暂时测不了的双人场景不阻塞开发和预览分发。alpha.5现含1,490个随包物品条目；栏目完整覆盖仍未完成。分发为一个ZIP，解压ValleyLedger到Mods，附中文说明，玩家无需Python/Docker/编译。见[安装与使用](INSTALL.zh-CN.md)、[百科许可](KNOWLEDGE-LICENSE.md)与[10](10-knowledge-pipeline.md)。
+用户明确：先把百科内容补齐、把包做好方便他人使用；必要构建与快速冒烟即可，暂时测不了的双人场景不阻塞开发和预览分发。alpha.7现含1,824个随包物品条目；栏目完整覆盖仍未完成。分发为一个ZIP，解压ValleyLedger到Mods，附记事本可读的先读我与中文说明，玩家无需Python/Docker/编译。见[安装与使用](INSTALL.zh-CN.md)、[百科许可](KNOWLEDGE-LICENSE.md)与[10](10-knowledge-pipeline.md)。
 
 ## 当前明确的执行原则
 

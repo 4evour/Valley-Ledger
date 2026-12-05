@@ -20,6 +20,9 @@ if ($LASTEXITCODE -ne 0) { throw 'Knowledge reader build failed.' }
 $readerOutput = & $Dotnet (Join-Path $root 'tests/ValleyLedger.CoreTests/bin/Release/net6.0/ValleyLedger.CoreTests.dll') --validate-book $book
 if ($LASTEXITCODE -ne 0) { throw "Bundled knowledge was rejected: $readerOutput" }
 $reader = $readerOutput | ConvertFrom-Json
+$coverage = Get-Content -LiteralPath (Join-Path $root 'docs/evidence/knowledge-coverage.json') -Raw | ConvertFrom-Json
+$bookHash = (Get-FileHash -LiteralPath $book -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($coverage.items -ne $reader.ItemCount -or $coverage.dataVersion -ne $reader.Version -or $coverage.dataSha256 -ne $bookHash) { throw 'Bundled knowledge and coverage report are out of sync.' }
 $manifest = Get-Content -LiteralPath (Join-Path $root 'src/ValleyLedger/manifest.json') -Raw | ConvertFrom-Json
 if ($manifest.EntryDll -ne 'ValleyLedger.dll' -or $manifest.Version -notmatch '-alpha[.]') { throw 'This distribution is still a clearly labeled development preview.' }
 $zip = Join-Path $OutputDirectory ("ValleyLedger-" + $manifest.Version + '-zh-CN.zip')
@@ -33,6 +36,7 @@ $files = [ordered]@{
     'assets/knowledge/ledger.json' = 'src/ValleyLedger/assets/knowledge/ledger.json'
     'LICENSE' = 'LICENSE'
     'THIRD-PARTY-NOTICES.md' = 'THIRD-PARTY-NOTICES.md'
+    '先读我.txt' = 'docs/QUICKSTART.zh-CN.txt'
     '安装与使用.md' = 'docs/INSTALL.zh-CN.md'
     'KNOWLEDGE-LICENSE.md' = 'docs/KNOWLEDGE-LICENSE.md'
     'KNOWLEDGE-COVERAGE.json' = 'docs/evidence/knowledge-coverage.json'

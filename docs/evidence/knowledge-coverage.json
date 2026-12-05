@@ -1,55 +1,69 @@
 {
   "schemaVersion": 1,
   "recordedAt": "2026-12-05",
-  "dataVersion": "official-zh-20260811T015121Z-7206e5e0cacc-identity-v2",
+  "dataVersion": "official-zh-20260811T015121Z-7206e5e0cacc-collections-v1",
   "archiveSha256": "9b7a965819651aa78639c4c8c3b83e0136ea0c976add9dea834b959ae277313f",
   "distributionEligible": true,
   "completeEncyclopedia": false,
   "sourcePages": 2301,
-  "items": 1490,
+  "items": 1824,
   "completeItems": 0,
-  "gameCatalogItems": 2207,
+  "gameCatalogItems": 2446,
   "fields": {
     "overview": {
-      "value": 1490,
+      "value": 1824,
       "not_covered": 0,
       "parse_error": 0
     },
     "acquisition": {
-      "value": 1462,
+      "value": 1796,
       "not_covered": 28,
       "parse_error": 0
     },
     "uses": {
-      "value": 523,
-      "not_covered": 967,
+      "value": 525,
+      "not_covered": 1299,
       "parse_error": 0
     },
     "processing": {
       "value": 186,
-      "not_covered": 1304,
+      "not_covered": 1638,
       "parse_error": 0
     },
     "gifts": {
-      "value": 609,
-      "not_covered": 881,
+      "value": 611,
+      "not_covered": 1213,
       "parse_error": 0
     },
     "requirements": {
-      "value": 511,
-      "not_covered": 979,
+      "value": 513,
+      "not_covered": 1311,
       "parse_error": 0
     },
     "specific": {
-      "value": 591,
-      "not_covered": 899,
+      "value": 889,
+      "not_covered": 935,
       "parse_error": 0
     },
     "sources": {
-      "value": 1490,
+      "value": 1824,
       "not_covered": 0,
       "parse_error": 0
     }
   },
-  "diagnostics": 134
+  "diagnostics": 153,
+  "collectionCompilation": {
+    "article": "裁缝",
+    "articleRenderedSha256": "e7b490f9fb5ac8e9b1ebb108ce9f3b826c29c8efc436c8e36a2edfe2e1358d52",
+    "itemsWithTableRows": 293,
+    "notCopied": [
+      "description_column",
+      "images",
+      "neighboring_item_rows"
+    ]
+  },
+  "dataSha256": "3c138e6d7c4b5ce4264f473f3a2dd418b305c4c45456b380d031a159bac2ae87",
+  "previousItemsRetained": 1490,
+  "newItems": 334,
+  "identityPolicy": "Exact name preferred; NFKC and Han-adjacent layout spaces only as fallback. Shared clothing rows require unique type/name and shirt sprite when available. No fuzzy match."
 }

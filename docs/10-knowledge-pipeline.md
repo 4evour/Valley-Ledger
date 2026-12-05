@@ -2,10 +2,12 @@
 
 更新：2026-12-05；关联 ENC-01/02/03/04、UI-01、REL-01。产品栏目与完整交付要求仍按 [03](03-encyclopedia.md)，没有因研究困难而缩小范围。
 
-## alpha.6 当前实际资料与分发
+## alpha.7 当前实际资料与分发
 
-- 已导入现成离线快照中的 2,301 个官方中文 Wiki 页面，批量编译为 **1,490 个物品条目**。随包文件是 `src/ValleyLedger/assets/knowledge/ledger.json`，不再是0条资料。
+- 已导入现成离线快照中的 2,301 个官方中文 Wiki 页面，批量编译为 **1,824 个物品条目**。随包文件是 `src/ValleyLedger/assets/knowledge/ledger.json`，不再是0条资料。
 - 以本地游戏注册目录的准确且唯一中文名称绑定 ID；木材/石头的重名通过两条有依据的身份例外处理。47项名字歧义保持未收录，不模糊猜配；86项相同原文/修订/内容的重定向副本去重。非物品建筑等类别被过滤。同名候选进一步用原文明确的“古物/帽子/家具”等分类限定物品类型，补入锚古物/家具、鸡雕像古物、???帽子；不把所有家具误当成只会使用F前缀（原版还使用BC及O）。每条记录保留identityBinding，包括游戏版本、准确名称、文章分类与少量例外依据。
+- 裁缝共用页按上衣/下装/帽子章节的具体表格行收录293件；类型内唯一名称匹配，重名上衣以页面明确Shirt编号和本地spriteIndex交叉约束。保留任选一种线轴用料、五彩随机与染色实例限制，省略游戏描述列/图片/邻行配方。名称精确优先，仅无候选时归一化NFKC和紧邻汉字的排版空白，英文单词之间的空格与所有颜色词保持；不采用模糊相似度。共补入334条且旧1490全保留。
+- 本机有效目录2446项；新增识别M/WP/FL前缀纠正覆盖分母，不代表这些类别均已收录。开发用fingerprint_decor.py只读已校验快照的明确引用图片、内存算hash，不保存图片；当前款式与游戏纹理不匹配，生产编译不使用该结果、不按编号猜配。该独立诊断额外需要Pillow，不是普通编译或玩家依赖。
 - 每页许可使用其 `footer-info-copyright` 的明确中文“文字内容”CC BY-SA 3.0声明，全部2,301页已核对。仓库通用NC-SA声明及图标与文字声明的差异已记录；不套用英文Wiki或BWIKI许可。见 `evidence/official-zh-text-review.json` 与 `KNOWLEDGE-LICENSE.md`。
 - 去除图片、网页执行内容、游戏风味描述及配方表游戏描述列；保留事实数量/条件、原始修订和贡献历史。只提取文本，不安装/运行第三方阅读器。原始675MB快照与约201MB文本输入只在ignored work。
 - 实际使用原页面原始来源页脚修订，避免冒用可能过时的搜索索引修订；快照发布日期单独标识，不假装是原站逐页抓取时间。
@@ -21,9 +23,9 @@ python scripts/knowledge/import_offline_snapshot.py <content.tar.zst> work/wiki/
 python scripts/knowledge/compile_offline_snapshot.py work/wiki/official-snapshot-v2 <local-game-catalog.json> src/ValleyLedger/assets/knowledge/ledger.json --review docs/evidence/official-zh-text-review.json --identities scripts/knowledge/official_zh_identities.json
 ```
 
-本机catalog仅含游戏版本、语言及`items: [{itemId, name, internalName}]`，从已安装游戏ItemRegistry只读导出，不上传完整游戏内容或导出工具产生的私人日志。新快照必须更新相应哈希/许可证据，不能沿用旧快照审查号冒充新数据审查。
+本机catalog包含游戏版本、语言及`items: [{itemId, name, internalName, spriteIndex, textureName}]`；仅开发用可附WP/FL iconFingerprint哈希，从已安装游戏ItemRegistry只读导出，不上传完整游戏内容或导出工具产生的私人日志。新快照必须更新相应哈希/许可证据，不能沿用旧快照审查号冒充新数据审查。
 
-以下关于BWIKI捕获的章节保留为旧管线/研究输入，不能覆盖以上alpha.5当前分发状态。
+以下关于BWIKI捕获的章节保留为旧管线/研究输入，不能覆盖以上alpha.7当前分发状态。
 
 ## 数据路径
 
