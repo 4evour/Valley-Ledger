@@ -4,6 +4,8 @@
 
 ## alpha.8 当前接续（优先于后文历史）
 
+alpha.8已从干净源码634656c构建完成：百科reader接受1,861条，Mod/reader均0警告0错误，ZIP白名单与逐文件hash通过；1,188,802字节，SHA256 `99544669c38123f520def955898da4975661bcc56671cd8bc8f2bc4fe5a1eea8`。文件在artifacts/distribution-alpha8，已复制ZIP/sha256/中文入门/安装说明/本地联机报告到聊天outputs。详见evidence/distribution-alpha8.json。当前不自动Release；推送状态以实际结果为准。
+
 用户最新要求已落地：联机真实取放新安装默认开启；旧配置显式关闭保留，生成仍默认关闭、房主开启。已更新基线、设置提示与安装说明，不再要求新安装双方手动开实验选项。
 
 **本机双进程正常联机已经通过**：两个独立游戏/SMAPI进程，原版LAN localhost加入，静音、隔离Mods与新档，无Docker、不动正式存档。箱内80木材+客机5，取7后73+12，存3后76+9，两端一致、总量85；房主明确开生成后客机新增4，箱内仍76。生产原生菜单回调和真实SMAPI prepare/commit/ack，客机绘制243次。测试进程均已退出。证据`evidence/local-multiplayer-alpha8.json`保留全部生产C#源码与测试DLL指纹。测试时是alpha.7开发程序集；alpha.8仅后续版本元数据/百科/文档变化，不能说成品ZIP重启过。不同电脑/Steam转发、并发、断线保存重连仍未测，不扩测试平台。
