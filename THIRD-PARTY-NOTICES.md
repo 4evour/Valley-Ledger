@@ -6,7 +6,7 @@ Valley Ledger original source is licensed under the repository's MIT LICENSE. Th
 
 ## Local runtime dependencies (not redistributed)
 
-Stardew Valley, StardewModdingAPI/SMAPI, MonoGame and xTile are referenced from the user's local installation. This repository and its technical test ZIP do not contain their assemblies, textures or decompiled source. Users must obtain the game and SMAPI separately under their applicable terms.
+Stardew Valley, StardewModdingAPI/SMAPI, MonoGame, xTile and Harmony (already supplied by the installed SMAPI) are referenced from the user's local installation. This repository and its technical test ZIP do not contain their assemblies, textures or decompiled source. Users must obtain the game and SMAPI separately under their applicable terms.
 
 Chests Anywhere and Lookup Anything were consulted as references; they are not required installs, and this technical package does not include their source or binaries.
 

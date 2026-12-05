@@ -1,0 +1,132 @@
+{
+  "suite": "ValleyLedger.NativeSyncTests",
+  "evidenceScope": "Installed native Farmer/NetFarmerRoot and Chest serializers in memory with four test-only content/render/default initialization suppressions. No graphics, save file, Steam, SMAPI transport, disconnect or two-computer test.",
+  "suppressedFixtureMethods": [
+    "PlayerStatusList.AddSpriteDefinition",
+    "Farmer.farmerInit",
+    "Farmer.UpdateClothing",
+    "AnimatedSprite.LoadTexture"
+  ],
+  "gameAssemblyVersion": "1.6.15.24356",
+  "gameAssemblySha256": "7f1e5b8e58d2758b78570ba771bbeb03d33522f62188bf6c32edf0cf626deaee",
+  "total": 23,
+  "failures": 0,
+  "durationMilliseconds": 3182,
+  "checks": [
+    {
+      "name": "actual Farmer connection packet preserves inventory fingerprint without a running game",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "incoming guest Farmer delta establishes a clean matching host baseline",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "host chest withdrawal into a real remote Farmer mirror reaches the original guest root",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "host partial merge into a remote Farmer preserves total and source remainder",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "host deposit moves the remote mirror\u0027s actual object into a real chest and clears the guest slot",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "native Farmer result replay is idempotent and later normal guest updates still synchronize",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "remote Farmer transfer can reverse direction across several versioned round trips",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "inventory fingerprint includes quantity quality modData and preserve base",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "inventory fingerprint distinguishes slot ordering empty slots and actual capacity",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "native Farmer delta respects a 72-slot inventory and preserves colored object attributes",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "native serialization refuses wrong identities and invalid packet lengths before reading",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "native result receipt waits for normal interpolation instead of trusting packet arrival",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "native receipt precondition rejects an unexpectedly changed backpack before reading",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "native result receipt cannot report completion for a different Farmer identity",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "native receipt rejects malformed expected fingerprints without touching inventory",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "host real chest lease and batch can target a native remote Farmer inventory",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "native Farmer fingerprints remain consistent across several modData keys and serialization round trips",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer guard prevents every vanilla add overload and both capacity prechecks",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer guard is identity-scoped and does not block an unrelated Farmer",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer guard rejects nested acquisition without losing the original owner",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer guard lease disposal is idempotent and an old lease cannot release a new operation",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer guard suppresses a native full-Farmer exit broadcast without clearing dirty state",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer guard permits authenticated native result reading but waits for the separate receipt",
+      "passed": true,
+      "error": null
+    }
+  ]
+}

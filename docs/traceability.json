@@ -101,8 +101,14 @@
         "T-MP-09"
       ],
       "implementationStatus": "incomplete",
-      "verificationStatus": "not_verified",
-      "evidence": []
+      "verificationStatus": "partial_native_farmer_root_fixture_evidence_not_SMAPI_transport",
+      "evidence": [
+        {
+          "path": "docs/evidence/native-sync-tests.json",
+          "scope": "23_native_farmer_root_and_guard_checks_with_four_initialization_suppressions",
+          "doesNotProve": "SMAPI_commit_flow_network_disconnect_save_or_two_computer_test"
+        }
+      ]
     },
     {
       "id": "MP-02",
@@ -122,7 +128,7 @@
         "T-MP-10"
       ],
       "implementationStatus": "partial_host_real_transfer_client_transfer_pending",
-      "verificationStatus": "partial_core_and_synthetic_game_assembly_evidence_only",
+      "verificationStatus": "partial_native_farmer_root_fixture_evidence_not_SMAPI_transport",
       "evidence": [
         {
           "path": "docs/evidence/core-tests.json",
@@ -133,6 +139,11 @@
           "path": "docs/evidence/game-adapter-tests.json",
           "scope": "18_installed_assembly_synthetic_fixture_checks",
           "doesNotProve": "running_game_or_transport_or_two_computer_multiplayer"
+        },
+        {
+          "path": "docs/evidence/native-sync-tests.json",
+          "scope": "23_native_farmer_root_and_guard_checks_with_four_initialization_suppressions",
+          "doesNotProve": "SMAPI_commit_flow_network_disconnect_save_or_two_computer_test"
         }
       ]
     },

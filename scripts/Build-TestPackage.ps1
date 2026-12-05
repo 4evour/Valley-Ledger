@@ -15,7 +15,7 @@ $job = Join-Path $root ('work\package-' + [Guid]::NewGuid().ToString('N'))
 $evidence = Join-Path $job 'evidence'
 & (Join-Path $PSScriptRoot 'Test-All.ps1') -Dotnet $Dotnet -GamePath $GamePath -Python $Python -OutputDirectory $evidence
 $verification = Get-Content -LiteralPath (Join-Path $evidence 'verification.json') -Raw | ConvertFrom-Json
-if ($verification.passed -ne $true -or $verification.coreFailures -ne 0 -or $verification.installedAssemblyFailures -ne 0) { throw 'Fresh verification did not pass.' }
+if ($verification.passed -ne $true -or $verification.coreFailures -ne 0 -or $verification.installedAssemblyFailures -ne 0 -or $verification.nativeRootFailures -ne 0) { throw 'Fresh verification did not pass.' }
 $recorded = (Get-Content -LiteralPath (Join-Path $evidence 'source-state.json') -Raw | ConvertFrom-Json).files
 $current = @(Get-TextFingerprint -Root $root -Paths @(Get-VerificationSourcePaths -Root $root))
 if (($recorded | ConvertTo-Json -Depth 4 -Compress) -ne ($current | ConvertTo-Json -Depth 4 -Compress)) { throw 'Sources changed after verification.' }
@@ -37,7 +37,7 @@ $dirty = @(& git -C $root status --porcelain --untracked-files=normal).Count -gt
 Write-VerificationJson (Join-Path $package 'BUILD-INFO.json') ([ordered]@{
     version = $manifest.Version; createdAtUtc = [DateTime]::UtcNow.ToString('o'); sourceBaseCommit = $commit; sourceTreeDirty = $dirty
     modAssemblySha256 = $verification.modAssemblySha256; coreChecks = $verification.coreChecks
-    installedAssemblyChecks = $verification.installedAssemblyChecks; knowledgeChecksPassed = $verification.knowledgeChecksPassed
+    installedAssemblyChecks = $verification.installedAssemblyChecks; nativeRootChecks = $verification.nativeRootChecks; knowledgeChecksPassed = $verification.knowledgeChecksPassed
     gameAssemblyVersion = (Get-Content -LiteralPath (Join-Path $evidence 'game-adapter-tests.json') -Raw | ConvertFrom-Json).gameAssemblyVersion
     gameProcessTested = $false; twoComputerTested = $false; completeEncyclopedia = $false; stableReleaseEligible = $false
     limitations = @('Client full-world snapshot path has not been transport-tested.', 'Client real transfers are not enabled.', 'Native rendering/input and creative spawning have not been tested in a running game.', 'No distributable Wiki knowledge dataset is bundled.')

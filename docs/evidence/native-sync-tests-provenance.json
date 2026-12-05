@@ -1,0 +1,60 @@
+{
+  "recordedDate": "2026-12-05",
+  "report": "docs/evidence/native-sync-tests.json",
+  "scope": "native Farmer roots and guard patch checks in memory; four fixture-only initialization suppressions; no game process or transport",
+  "files": [
+    {
+      "path": "scripts/Test-NativeSync.ps1",
+      "sha256": "37ad09f0f7d0f05f2616cdeb0a3c7598c1a7cb070c51fe289a78f3bf0b342006"
+    },
+    {
+      "path": "src/ValleyLedger/Core/Transfer.cs",
+      "sha256": "2f36c0550da517d2472b054d6268e18e80c9885c5b2643822a7d4de3f5b40548"
+    },
+    {
+      "path": "src/ValleyLedger/Core/TransferBatch.cs",
+      "sha256": "fbe93289a0df8405c4a7ff475fc4aa1aa9d7fa6859a263bd1b6553ccd53f94c3"
+    },
+    {
+      "path": "src/ValleyLedger/Runtime/PeerInventoryGuard.cs",
+      "sha256": "1315f081ff563ce0f6514ebd0d5a353f381918ffab7fb585276fc17fc37db5c0"
+    },
+    {
+      "path": "src/ValleyLedger/Storage/GameStacks.cs",
+      "sha256": "b147b8f978c50bb967acd82d9560e254d3686ac11d6ca6214c7b36c9ee30ea8c"
+    },
+    {
+      "path": "src/ValleyLedger/Storage/NativeChestContainer.cs",
+      "sha256": "7beed9f21fd670a1c4211c7e4c6fdc67cb26170ea05febca35b5d30252c6e3cc"
+    },
+    {
+      "path": "src/ValleyLedger/Storage/NativeInventorySync.cs",
+      "sha256": "201c7a8240e1d2871d06747671964a35343f4b7a15cb3a2a010ee40b133f71ce"
+    },
+    {
+      "path": "tests/ValleyLedger.NativeSyncTests/FarmerPair.cs",
+      "sha256": "a40d6c05fbcaf335b6eb3a7304db8d30b66a3bfe88a4a85809f4ff96d3a6dd3a"
+    },
+    {
+      "path": "tests/ValleyLedger.NativeSyncTests/GuardChecks.cs",
+      "sha256": "b1f36277ef2aa2972726c2312f079b60d5366d758d389bdce5cbde5cab657261"
+    },
+    {
+      "path": "tests/ValleyLedger.NativeSyncTests/HeadlessFarmerFixture.cs",
+      "sha256": "b6b795bef5c2ab3836f4d7c17c95cf9a01cd823df68855479f71662972a2ff95"
+    },
+    {
+      "path": "tests/ValleyLedger.NativeSyncTests/NativeSyncChecks.cs",
+      "sha256": "a71b5f39377bf06e10a8e33a14550192d037716f5a1725bca539d5e845dd9095"
+    },
+    {
+      "path": "tests/ValleyLedger.NativeSyncTests/Program.cs",
+      "sha256": "74d4abd925350c9c5486b0258f6852003e8b1cca6fc65e62a929383abcae5cd4"
+    },
+    {
+      "path": "tests/ValleyLedger.NativeSyncTests/ValleyLedger.NativeSyncTests.csproj",
+      "sha256": "5ac8ba7146931bd5176e730a56fab7f44cdd029065039623a9933ba857375bce"
+    }
+  ],
+  "normalization": "UTF-8 text without BOM; CRLF normalized to LF"
+}

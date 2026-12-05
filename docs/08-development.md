@@ -28,6 +28,7 @@ dotnet build ./src/ValleyLedger/ValleyLedger.csproj -c Release '-p:GamePath=C:\G
 - Check-Docs：当前基线、需求映射、局部链接及已记录核心报告源码指纹一致。
 - Test-Core：61 项，含 640,000 次固定种子操作；只验证假物品适配器下搬运、批次锁生命周期、请求序号、分页快照和生成策略/边界，不证明实际生成或菜单渲染。
 - Test-GameAdapter：18 项，加载本机合法游戏程序集与原创合成内容，不启动游戏；验证实际物品/库存/箱锁以及两个 Inventory 原生根的内存增量，不证明SMAPI或网络传输。
+- Test-NativeSync：23项，实际Farmer/NetFarmerRoot+四项明确的夹具初始化跳过；原生箱批次、镜像回包、原生插值收据、冻结拾取和整根广播保护。无运行游戏或SMAPI传输，尚未接到取放事务入口。
 - Test-Knowledge：Ruff + 26 项合成夹具；只验证受限字面量读取、离线研究规范化、诊断、来源保留及输出护栏。
 - 游戏与双人实测：尚未执行，仍是发布前必过门槛。
 
@@ -55,6 +56,6 @@ dotnet build ./src/ValleyLedger/ValleyLedger.csproj -c Release '-p:GamePath=C:\G
 ./scripts/Build-TestPackage.ps1 -Python python -GamePath 'C:\Games\Stardew Valley'
 ```
 
-Test-All先记录源代码指纹，全部完成后确认没有并发源码变化，再写有限通过结果。旧成功标记在运行前失效。纯核心和程序集适配分别记录provenance；Check-Docs会检查两者不是失败/过期报告。默认证据在work，打包输出在忽略的artifacts，不复制现有Mods或存档。
+Test-All先记录源代码指纹，全部完成后确认没有并发源码变化，再写有限通过结果。旧成功标记在运行前失效。纯核心、程序集适配、NativeSync分别记录provenance；Check-Docs会检查三者不是失败/过期报告。默认证据在work，打包输出在忽略的artifacts，不复制现有Mods或存档。
 
 Build-TestPackage只产出明确的alpha测试包，拒绝覆盖同名ZIP；严格白名单并逐条校验压缩后内容哈希。详见测试包说明。**此命令不代表通过T-RELEASE-01的游戏内安装/升级/卸载验证**，也不自动发布GitHub Release。

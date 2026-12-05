@@ -25,11 +25,24 @@
 
 **以上未涉及完整Farmer/GameLocation联合提交、SMAPI消息队列、真实transport、保存重载、真实断线或两台电脑。**
 
+## 2026-12-05补充：实际Farmer根的受控实验
+
+新增`NativeInventorySync`与`PeerInventoryGuard`，23项NativeSyncTests已通过。它们目前是**尚未接入SMAPI联机事务的构建块**；入口没有安装运行时保护补丁，也没有开放客机取放按钮。
+
+- 不再只测两个独立Inventory根：使用实际Farmer构造函数、NetFarmerRoot完整连接包和原生增量。测试夹具明确跳过四项内容/外观/默认初始化：PlayerStatusList.AddSpriteDefinition、Farmer.farmerInit、Farmer.UpdateClothing、AnimatedSprite.LoadTexture；没有修改库存、序列化、NetField或移动算法。
+- 实验验证：客机原生增量先更新房主的Farmer镜像；房主真实箱子/原版箱锁/TransferBatch可把实物移到该镜像；显式写出该Farmer根增量再在客机根读取，可保留数量、品质、modData、加工基底、颜色、72格容量。随后客机普通原生增量仍能正常往返；重复包不增加物品。
+- **原先“读完增量即可解锁”假设已被失败测试推翻**：正常15 tick插值时物品仍可能是旧值。已改为Read只排入原生更新，NativeInventoryReceipt逐次核对实际背包指纹后才完成，不篡改全局插值、不靠固定睡眠，也不自动重读包。
+- 冻结保护的六项实际补丁检查验证：阻止原版拾取/容量预检、单次且按玩家身份持有、幂等释放、不释放新请求的保护、原生回包可照常排入并待确认。保护期间不会序列化正常Farmer广播，因此也能阻止sendFarmhand标记的旧背包整根包被广播。
+- 源码调查另发现Multiplayer.Disconnect会sendFarmhand+强制UpdateLate，Game1退出标题前已切换gameMode。因此保护不能依赖Context.IsWorldReady，也不能在仅关菜单或单纯超时时释放。**真实Disconnect保存/传输路径尚未实验**，不能把录制广播的夹具当作断线验证。
+- 指纹直接对真实Inventory原版XML与MaxItems计算哈希，不含物品展示ID重造步骤。解析恶意/损坏原生包不具备原子回滚；只有经会话/发送者/完整性验证的房主包才可送入Read，出错必须保留不确定状态并停止操作。
+
+证据：`docs/evidence/native-sync-tests.json`及对应源码指纹；复现`scripts/Test-NativeSync.ps1`。无图形、磁盘存档、Steam或SMAPI实际传输。已有alpha.2二进制仍对应5a4d610，不包含这些新构建块。
+
 ## 下一步需要的小范围实证
 
-- 在不warp的条件下安装一个远程地点root，证明完整包/增量顺序和客机原生广播可用；订阅生命周期不能无界增长。
+- 优先推进更窄的房主处理候选：房主读真实箱子、写正常Farmer镜像，显式回传其原生增量，不必给客机安装全世界地点root。先做prepare/commit/receipt/ACK、客机输入与原生广播隔离、会话去重与不确定结果查询。若失败，再回到地点订阅备选，不重复已经通过的Farmer根实验。
 - 验证远程箱锁不会被地图过滤误释放，不抢占其他菜单/玩家的锁。
 - 若由客机移动，研究Farmer与地点两端增量的交付/去重/断线窗口；若由房主移动，必须证明本机权威Farmer根的受控提交与反馈。任何路径先保护已有物品，不用额外生成补偿。
 - 不为方便实验直接接回旧StorageService。持久化中转未选定/批准；真正必要时才说明新增存档/恢复/卸载影响。
 
-候选技术包括窄范围的原生地点订阅与成对根提交；仍需实验，尚未安装Harmony补丁或开放客机写入。不得只增加模型测试便宣称这些时序已经安全。
+房主权威Farmer回传与地点订阅仍是需验证的联机候选。当前保护补丁只在测试进程安装，未对游戏入口启用；未开放客机写入。不得只增加模型/内存实验便宣称SMAPI时序、断线保存已经安全。
