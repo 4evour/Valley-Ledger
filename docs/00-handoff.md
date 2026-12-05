@@ -4,6 +4,8 @@
 
 ## alpha.8 当前接续（优先于后文历史）
 
+GitHub同步待重试：本轮两次普通push均因20秒低速超时失败；本地alpha.8源码634656c和分发记录1d3c2cd已提交，不声称远端已有alpha.8，不更改代理、不强推。包及报告在聊天outputs可直接使用。
+
 alpha.8已从干净源码634656c构建完成：百科reader接受1,861条，Mod/reader均0警告0错误，ZIP白名单与逐文件hash通过；1,188,802字节，SHA256 `99544669c38123f520def955898da4975661bcc56671cd8bc8f2bc4fe5a1eea8`。文件在artifacts/distribution-alpha8，已复制ZIP/sha256/中文入门/安装说明/本地联机报告到聊天outputs。详见evidence/distribution-alpha8.json。当前不自动Release；推送状态以实际结果为准。
 
 用户最新要求已落地：联机真实取放新安装默认开启；旧配置显式关闭保留，生成仍默认关闭、房主开启。已更新基线、设置提示与安装说明，不再要求新安装双方手动开实验选项。

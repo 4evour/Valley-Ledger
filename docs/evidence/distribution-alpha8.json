@@ -44,5 +44,10 @@
     "ValleyLedger/assets/knowledge/ledger.json"
   ],
   "completeEncyclopedia": false,
-  "stableRelease": false
+  "stableRelease": false,
+  "githubSync": {
+    "confirmedPushed": false,
+    "attempts": 2,
+    "failure": "GitHub HTTPS low-speed timeout; source and evidence committed locally, no force push or Release"
+  }
 }
