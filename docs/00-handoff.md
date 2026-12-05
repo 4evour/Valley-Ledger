@@ -10,7 +10,7 @@
 
 安装包新增Windows记事本可读的`先读我.txt`，保留完整中文说明和游戏内设置/帮助。分发入口增加随包百科与覆盖报告的版本/数量/SHA256一致性检查。房主与队友同一包；百科本地只读，玩家不用开发环境；GitHub Code Download ZIP仍为源码，不能冒充成品包。
 
-版本0.1.0-alpha.7已从干净b7462b4源码构建：Mod和reader均0警告0错误，生产reader读取1824条成功，ZIP白名单/逐文件哈希及覆盖报告一致性检查通过；Ruff和两项针对性身份/表格条件检查通过。包为artifacts/distribution-alpha7/ValleyLedger-0.1.0-alpha.7-zh-CN.zip，1,161,384字节，SHA256 0122936f715fb03737648b03d021d47e892af0124f0af6bd879e60c12689656c。ZIP/校验文件/两份说明已复制到聊天outputs。证据见evidence/distribution-alpha7.json。不重新跑全套矩阵/启动游戏。最新隔离目录导出进程已自动退出，未加载农场。alpha.6之前两次push均失败，最后已确认远端仍a4fc4c9；本轮普通push结果须重新记录。
+版本0.1.0-alpha.7已从干净b7462b4源码构建：Mod和reader均0警告0错误，生产reader读取1824条成功，ZIP白名单/逐文件哈希及覆盖报告一致性检查通过；Ruff和两项针对性身份/表格条件检查通过。包为artifacts/distribution-alpha7/ValleyLedger-0.1.0-alpha.7-zh-CN.zip，1,161,384字节，SHA256 0122936f715fb03737648b03d021d47e892af0124f0af6bd879e60c12689656c。ZIP/校验文件/两份说明已复制到聊天outputs。证据见evidence/distribution-alpha7.json。不重新跑全套矩阵/启动游戏。最新隔离目录导出进程已自动退出，未加载农场。此前alpha.6两次push失败已恢复：本轮普通push成功，远端main从a4fc4c9更新到0749d2f，含alpha.6及alpha.7全部源码和分发证据。不自动发布GitHub Release，成品ZIP在聊天outputs；GitHub Code Download ZIP仍只是源码。
 
 下一步仍是百科实际覆盖/缺少栏目和可用性，完整百科未完成、双人实测未做；不要因交出预览包标goal完成，不要求用户为未测场景搭环境。
 
