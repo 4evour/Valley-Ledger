@@ -9,7 +9,8 @@
     "repository": "4evour/Valley-Ledger",
     "namespace": "ValleyLedger",
     "modId": "ValleyLedger.Core",
-    "localRoot": "D:/StardewItemAssistant"
+    "localRoot": "D:/StardewItemAssistant",
+    "gitObjectFormat": "sha256"
   },
   "delivery": {
     "target": "complete_final_version",

@@ -108,7 +108,7 @@
       "evidence": [
         {
           "path": "docs/evidence/core-tests.json",
-          "scope": "partial_core_only_17_checks_640000_fake_adapter_moves",
+          "scope": "partial_core_only_25_checks_640000_fake_adapter_moves",
           "doesNotProve": "game_adapter_or_multiplayer"
         }
       ]
@@ -170,7 +170,7 @@
         "T-UI-01",
         "T-UI-02"
       ],
-      "implementationStatus": "incomplete",
+      "implementationStatus": "partial_native_menu",
       "verificationStatus": "not_verified",
       "evidence": []
     },
@@ -195,9 +195,15 @@
         "T-GEN-02",
         "T-GEN-03"
       ],
-      "implementationStatus": "incomplete",
-      "verificationStatus": "not_verified",
-      "evidence": []
+      "implementationStatus": "partial_native_path_not_game_verified",
+      "verificationStatus": "partial_policy_core_evidence_only",
+      "evidence": [
+        {
+          "path": "docs/evidence/core-tests.json",
+          "scope": "creative_gate_and_request_bounds_only",
+          "doesNotProve": "actual_game_generation_or_multiplayer_policy_delivery"
+        }
+      ]
     }
   ]
 }

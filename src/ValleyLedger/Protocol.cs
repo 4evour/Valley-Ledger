@@ -33,4 +33,5 @@ internal sealed class Reply
 internal sealed class ModConfig
 {
     public StardewModdingAPI.SButton OpenKey { get; set; } = StardewModdingAPI.SButton.B;
+    public bool EnableCreativeMode { get; set; } = false;
 }

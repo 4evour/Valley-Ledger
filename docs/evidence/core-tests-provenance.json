@@ -9,15 +9,19 @@
     },
     {
       "path": "tests/ValleyLedger.CoreTests/Program.cs",
-      "sha256": "25095ab9adf4d5a4d9a6aa78ad69301da842a870ce8ac5202cbcdb5c6cc91535"
+      "sha256": "0b3b0e2e0936d25be406b4f4e2c83ca9fef90cc415c779d85a8a34e6afd15c37"
     },
     {
       "path": "tests/ValleyLedger.CoreTests/ValleyLedger.CoreTests.csproj",
-      "sha256": "7db8e134f63a3e23800fbabb2af470727a7f28bf9f9ed1d7c79abb6275e2f89a"
+      "sha256": "77847e5fbd127aec3afdafdd2dd154ec7e656b003f7f5da774fe7eef0a1898ee"
     },
     {
       "path": "scripts/Test-Core.ps1",
       "sha256": "acb02f900fbe297c4f23b709a61b65627e1234e6e8d94a8f74f7158f0fe4459c"
+    },
+    {
+      "path": "src/ValleyLedger/Core/CreativeGate.cs",
+      "sha256": "994fed6e79a9f345fe09f57eafd227962506d9a9ab8d13aad3a4026369b2cfd0"
     }
   ],
   "normalization": "UTF-8 text without BOM; CRLF normalized to LF"

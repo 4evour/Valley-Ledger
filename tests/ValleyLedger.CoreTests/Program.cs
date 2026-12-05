@@ -134,6 +134,49 @@ Test("640000 seeded legal moves conserve every variant and preserve unique owner
         }
     }
 });
+Test("creative gate defaults disabled and requires a begun join", () =>
+{
+    var gate = new CreativeGate();
+    Check(!gate.Enabled && !gate.Apply(1, "", "session", true), "uninitialized policy enabled creative");
+});
+Test("creative gate accepts current host and current join nonce", () =>
+{
+    var gate = new CreativeGate(); gate.Begin(12);
+    Check(gate.Apply(12, gate.Nonce, "session-one", true) && gate.Enabled, "valid host policy rejected");
+});
+Test("creative gate rejects policy forged by another peer", () =>
+{
+    var gate = new CreativeGate(); gate.Begin(12);
+    Check(!gate.Apply(13, gate.Nonce, "session-one", true) && !gate.Enabled, "other peer enabled creative");
+});
+Test("creative gate rejects stale join nonce and empty session", () =>
+{
+    var gate = new CreativeGate(); gate.Begin(12); string old = gate.Nonce; gate.Begin(12);
+    Check(old != gate.Nonce && !gate.Apply(12, old, "session-one", true), "old join accepted");
+    Check(!gate.Apply(12, gate.Nonce, " ", true) && !gate.Enabled, "empty host session accepted");
+});
+Test("creative gate pins host session until a new join", () =>
+{
+    var gate = new CreativeGate(); gate.Begin(12); gate.Apply(12, gate.Nonce, "one", true);
+    Check(!gate.Apply(12, gate.Nonce, "two", false) && gate.Enabled, "different session changed current policy");
+    gate.Begin(12); Check(!gate.Enabled && gate.Apply(12, gate.Nonce, "two", true), "new join did not reset host session");
+});
+Test("creative gate host can disable and reset invalidates all old messages", () =>
+{
+    var gate = new CreativeGate(); gate.Begin(12); string nonce = gate.Nonce; gate.Apply(12, nonce, "one", true);
+    Check(gate.Apply(12, nonce, "one", false) && !gate.Enabled, "disable not applied");
+    gate.Reset(); Check(!gate.Apply(12, nonce, "one", true) && !gate.Enabled, "reset gate accepted old message");
+});
+Test("creative amount bounds reject zero negative overflow-sized requests", () =>
+{
+    Check(CreativeGate.ValidAmount(1) && CreativeGate.ValidAmount(9999), "valid amount rejected");
+    foreach (int value in new[] { int.MinValue, -1, 0, 10000, int.MaxValue }) Check(!CreativeGate.ValidAmount(value), "invalid amount accepted");
+});
+Test("creative quality enum rejects unsupported values", () =>
+{
+    foreach (int value in new[] { 0, 1, 2, 4 }) Check(CreativeGate.ValidQuality(value), "valid quality rejected");
+    foreach (int value in new[] { -1, 3, 5, int.MaxValue }) Check(!CreativeGate.ValidQuality(value), "invalid quality accepted");
+});
 var report = new { suite = "ValleyLedger.CoreTests", evidenceScope = "game-independent core only; not game adapter or multiplayer validation", total = checks.Count, failures, randomMoves, durationMilliseconds = started.ElapsedMilliseconds, checks };
 string reportJson = JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true });
 if (args.Length == 2 && args[0] == "--report")

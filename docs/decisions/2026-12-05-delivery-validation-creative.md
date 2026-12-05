@@ -38,3 +38,9 @@ Pathoschild/StardewMods，固定 commit f804f7135d3f7c3aa663be9f78187cee0fe2f997
 用户要求把最新需求落地到文件，避免上下文压缩遗忘，随后提供 GitHub 仓库 `https://github.com/4evour/Valley-Ledger`。本地继续使用 D:/StardewItemAssistant；仓库名以 Valley-Ledger 为准，代码命名空间和 Mod 标识不加连字符。
 
 主文档统一为 v0.2，而非只追加一份可能被忽视的补充。新增恢复入口和机器基线；明确代码仍有旧候选，不能把编译/研究索引当可用成品。提交推送前排除本地工具、游戏文件、存档、秘密和未授权数据；不自动发 Release。
+
+## D-012 仓库对象格式（工程处理）
+
+远端连接恢复后的 receive-pack 实际通告 `object-format=sha256`。本地初始 SHA-1 推送失败，普通权限检查不是这次错误原因。保留旧 Git 元数据和 bundle 后，使用 fast-export/import 转换到 SHA-256；逐文件验证已提交的 38 个文件内容及当时 43 个工作文件不变。正常 push dry-run 已通过，不强推、不改远端已有内容、不修改用户全局 Git 设置。
+
+这只是版本控制格式适配，不改变产品需求。实际上传成功仍需真实 push 与远端 SHA 核对；不能用 dry-run 当已上传证据。

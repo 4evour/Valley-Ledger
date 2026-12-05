@@ -1,10 +1,10 @@
 {
   "suite": "ValleyLedger.CoreTests",
   "evidenceScope": "game-independent core only; not game adapter or multiplayer validation",
-  "total": 17,
+  "total": 25,
   "failures": 0,
   "randomMoves": 640000,
-  "durationMilliseconds": 15143,
+  "durationMilliseconds": 17209,
   "checks": [
     {
       "name": "empty source and null slot are no-ops",
@@ -88,6 +88,46 @@
     },
     {
       "name": "640000 seeded legal moves conserve every variant and preserve unique ownership",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "creative gate defaults disabled and requires a begun join",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "creative gate accepts current host and current join nonce",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "creative gate rejects policy forged by another peer",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "creative gate rejects stale join nonce and empty session",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "creative gate pins host session until a new join",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "creative gate host can disable and reset invalidates all old messages",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "creative amount bounds reject zero negative overflow-sized requests",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "creative quality enum rejects unsupported values",
       "passed": true,
       "error": null
     }

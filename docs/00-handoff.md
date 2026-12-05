@@ -20,8 +20,8 @@
 ## 3. 已有工作（不等于目标完成）
 
 - `src/ValleyLedger/`：csproj、manifest、Protocol、Core/Transfer、GameStacks、WorldStorage、旧 StorageService；可编译草架。
-- **尚无 Mod Entry / 原生 UI / 创造生成实现，不是可加载成品。**
-- `tests/ValleyLedger.CoreTests/` + `scripts/Test-Core.ps1`：17 项，含 640,000 次种子随机移动；仅无游戏核心证据；可随仓库查看的报告为 docs/evidence/core-tests.json。
+- 已新增 ModEntry、Catalog/ItemCatalog、Runtime/LedgerSession、UI/LedgerMenu 与 Core/CreativeGate；原生界面/目录/生成路径已通过编译，**尚未游戏内验证，更不是完整成品**。新入口不创建旧 StorageService，不保存中转库存。
+- `tests/ValleyLedger.CoreTests/` + `scripts/Test-Core.ps1`：25 项，含 8 项创造策略/数量/品质边界检查与 640,000 次种子随机移动；仅无游戏核心证据；可随仓库查看的报告为 docs/evidence/core-tests.json。
 - `scripts/knowledge/lua_literal.py`：不执行 Lua 的受限字面量读取；`normalize_snapshot.py`：离线研究规范化，输出强制留 work、releaseEligible=false。已有 26 项纯合成夹具回归；仍缺完整语义适配。
 - `work/wiki/normalized-research.json`：一次输出 2,150 目录项/486 变体/642 送礼源记录/36 鱼塘源记录，572 诊断；completeEncyclopediaItems=0，不等于完成百科。
 - work/sdk/dotnet.exe：SDK 6.0.428 已下载并校验；work/tools/ilspycmd.exe：8.2.0.7535；不用重装全局 SDK 或要求 Docker。
@@ -31,7 +31,7 @@
 ## 4. 立即可继续的工作
 
 - 用现有 26 项知识管线回归保护后续语义适配；已修正重复模块第三次重新接受和非法送礼名称崩溃。仍需更多真实来源结构/冲突验证；研究输出不进分发数据。
-- 原生菜单、Mod 入口、目录与生成路径；数据层和库存层解耦，正常一次点击取放。
+- 原生菜单/目录/生成已有第一条代码链路；先在隔离测试环境验证渲染、输入、容量与 host/peer 策略。当前只读房主库存，取放按钮明确未接入、没有用生成替代；客机全图仍未接入。
 - 核查原版地点完整/增量同步与远程锁，优先简化机制。旧 StorageService 不直接启用；先做受控验证，不宣称全局客机已支持。
 - 批量百科全栏目与授权核验继续，不从零逆向全部关系，不手填所有物品。
 - 完成后更新证据和状态，最后才打可用包；编译/核心通过不等于已游戏验证。
@@ -46,4 +46,4 @@ ChestsAnywhere/ChestContainer 直接对真实库存与原版回调操作；Range
 
 没有修改正式存档、没有覆盖现有 Mod。没有可用成品可宣称。GitHub 只提交经过审计的原创源码/测试/文档；work、research、游戏 DLL/贴图、存档、账号信息、未经许可 Wiki 数据不推送。当前公开仓库名已确定为带连字符的 Valley-Ledger，不再提拟用 ValleyLedger。
 
-本地 Git 已初始化 main 并配置 origin。2026-12-05 HTTPS 远端核验出现连接重置和 443 超时；尚未成功推送。不要声称仓库已有代码。网络恢复后先 fetch/核验远端，再正常推送，禁止强推。提交记录以 git log 为准。
+本地 main 已配置 origin。2026-12-05 网络重试已恢复，远端初始为空且 receive-pack 通告 SHA-256；本地旧 SHA-1 初推被拒。已保留 work/git-sha1-metadata-20261205 与 bundle，字节核验后转换为 SHA-256，43 个工作文件未改；原始基线的转换后提交为 2a6bff7。正常推送 dry-run 已通过；实际推送与同步状态以 git log、upstream 和 ls-remote 为准，不强推。

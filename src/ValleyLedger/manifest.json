@@ -2,9 +2,9 @@
   "Name": "Valley Ledger · 星谷万物簿",
   "Author": "ValleyLedger contributors",
   "Version": "0.1.0-alpha.1",
-  "Description": "Shared chest access and a source-backed item reference. Experimental multiplayer transfers with recoverable transit storage.",
+  "Description": "Development build: native item catalog and explicit creative mode. Global multiplayer transfers and the complete encyclopedia are not yet implemented.",
   "UniqueID": "ValleyLedger.Core",
   "EntryDll": "ValleyLedger.dll",
-  "MinimumApiVersion": "4.1.0",
+  "MinimumApiVersion": "4.5.2",
   "UpdateKeys": []
 }
