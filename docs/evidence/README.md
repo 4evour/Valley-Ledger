@@ -1,5 +1,7 @@
 # 已执行验证的有限证据
 
+alpha.5新增 `knowledge-coverage.json`（1,486个随包物品条目，完整覆盖仍未完成）与 `official-zh-text-review.json`（本次中文文字声明、来源与精确快照哈希审查）。最新单人实际游戏冒烟在本地work/runtime-solo-alpha4；旧表中的gameProcessTested=false只对应旧自动报告，不覆盖后来真实运行。双人未测。
+
 2026-12-05更新。所有报告只证明其标注的范围，**不证明运行中的游戏、SMAPI消息传输、双人取放或百科完整**。
 
 | 文件 | 证据边界 |

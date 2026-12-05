@@ -1,0 +1,80 @@
+[CmdletBinding()]
+param(
+    [string]$Dotnet,
+    [string]$GamePath = 'D:\Steam\steamapps\common\Stardew Valley',
+    [string]$OutputDirectory
+)
+$ErrorActionPreference = 'Stop'
+$root = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
+if (-not $Dotnet) { $Dotnet = Join-Path $root 'work/sdk/dotnet.exe' }
+if (-not $OutputDirectory) { $OutputDirectory = Join-Path $root 'artifacts/distribution' }
+$OutputDirectory = [IO.Path]::GetFullPath($OutputDirectory)
+[IO.Directory]::CreateDirectory($OutputDirectory) | Out-Null
+$book = Join-Path $root 'src/ValleyLedger/assets/knowledge/ledger.json'
+if (-not (Test-Path -LiteralPath $book)) { throw 'The one-piece distribution requires bundled offline knowledge.' }
+# A build and one actual dataset-reader smoke check; no repeated full test matrix.
+& $Dotnet build (Join-Path $root 'src/ValleyLedger/ValleyLedger.csproj') -c Release --nologo "-p:GamePath=$GamePath" '-p:TreatWarningsAsErrors=true'
+if ($LASTEXITCODE -ne 0) { throw 'Mod build failed.' }
+& $Dotnet build (Join-Path $root 'tests/ValleyLedger.CoreTests/ValleyLedger.CoreTests.csproj') -c Release --nologo '-p:TreatWarningsAsErrors=true'
+if ($LASTEXITCODE -ne 0) { throw 'Knowledge reader build failed.' }
+$readerOutput = & $Dotnet (Join-Path $root 'tests/ValleyLedger.CoreTests/bin/Release/net6.0/ValleyLedger.CoreTests.dll') --validate-book $book
+if ($LASTEXITCODE -ne 0) { throw "Bundled knowledge was rejected: $readerOutput" }
+$reader = $readerOutput | ConvertFrom-Json
+$manifest = Get-Content -LiteralPath (Join-Path $root 'src/ValleyLedger/manifest.json') -Raw | ConvertFrom-Json
+if ($manifest.EntryDll -ne 'ValleyLedger.dll' -or $manifest.Version -notmatch '-alpha[.]') { throw 'This distribution is still a clearly labeled development preview.' }
+$zip = Join-Path $OutputDirectory ("ValleyLedger-" + $manifest.Version + '-zh-CN.zip')
+if (Test-Path -LiteralPath $zip) { throw "Refusing to overwrite: $zip" }
+$stage = Join-Path $root ('work/distribution-' + [Guid]::NewGuid().ToString('N'))
+$package = Join-Path $stage 'ValleyLedger'
+[IO.Directory]::CreateDirectory($package) | Out-Null
+$files = [ordered]@{
+    'ValleyLedger.dll' = 'src/ValleyLedger/bin/Release/net6.0/ValleyLedger.dll'
+    'manifest.json' = 'src/ValleyLedger/manifest.json'
+    'assets/knowledge/ledger.json' = 'src/ValleyLedger/assets/knowledge/ledger.json'
+    'LICENSE' = 'LICENSE'
+    'THIRD-PARTY-NOTICES.md' = 'THIRD-PARTY-NOTICES.md'
+    '安装与使用.md' = 'docs/INSTALL.zh-CN.md'
+    'KNOWLEDGE-LICENSE.md' = 'docs/KNOWLEDGE-LICENSE.md'
+    'KNOWLEDGE-COVERAGE.json' = 'docs/evidence/knowledge-coverage.json'
+    'KNOWLEDGE-SOURCE-REVIEW.json' = 'docs/evidence/official-zh-text-review.json'
+}
+foreach ($pair in $files.GetEnumerator()) {
+    $destination = Join-Path $package $pair.Key
+    [IO.Directory]::CreateDirectory((Split-Path -Parent $destination)) | Out-Null
+    Copy-Item -LiteralPath (Join-Path $root $pair.Value) -Destination $destination
+}
+$commit = & git -C $root rev-parse HEAD
+if ($LASTEXITCODE -ne 0) { throw 'Cannot identify source commit.' }
+$dirty = @(& git -C $root status --porcelain --untracked-files=normal).Count -gt 0
+$hashes = [ordered]@{}
+foreach ($name in $files.Keys) { $hashes[$name] = (Get-FileHash -LiteralPath (Join-Path $package $name) -Algorithm SHA256).Hash.ToLowerInvariant() }
+[ordered]@{
+    version=$manifest.Version; sourceBaseCommit=$commit; sourceTreeDirty=$dirty
+    builtAtUtc=[DateTime]::UtcNow.ToString('o'); knowledgeItems=$reader.ItemCount; knowledgeVersion=$reader.Version
+    stableRelease=$false; completeEncyclopedia=$false; twoComputerTested=$false
+    checks=@('Release build', 'Bundled dataset accepted by production C# reader', 'ZIP allowlist and file hashes')
+    knownLimits=@('Peer real transfers are experimental/default off and require both users to opt in.', 'Two-computer concurrency, disconnect/save/reconnect are untested.', 'Missing encyclopedia articles/columns remain explicitly marked.')
+    files=$hashes
+} | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $package 'BUILD-INFO.json') -Encoding utf8
+Compress-Archive -LiteralPath $package -DestinationPath $zip
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$archive = [IO.Compression.ZipFile]::OpenRead($zip)
+try {
+    $entries = @($archive.Entries | Where-Object { $_.Name.Length -gt 0 })
+    $allowed = @($files.Keys) + @('BUILD-INFO.json')
+    $expected = @($allowed | ForEach-Object { 'ValleyLedger/' + $_ })
+    $actual = @($entries | ForEach-Object { $_.FullName.Replace('\', '/') })
+    if ($entries.Count -ne $expected.Count -or @(Compare-Object $expected $actual).Count) { throw 'Unexpected ZIP content.' }
+    foreach ($entry in $entries) {
+        $relative = $entry.FullName.Replace('\', '/').Substring('ValleyLedger/'.Length)
+        $stream = $entry.Open(); $hasher = [Security.Cryptography.SHA256]::Create()
+        try { $hash = [BitConverter]::ToString($hasher.ComputeHash($stream)).Replace('-', '').ToLowerInvariant() }
+        finally { $stream.Dispose(); $hasher.Dispose() }
+        $sourceHash = (Get-FileHash -LiteralPath (Join-Path $package $relative) -Algorithm SHA256).Hash.ToLowerInvariant()
+        if ($hash -ne $sourceHash) { throw "ZIP hash mismatch: $relative" }
+    }
+} finally { $archive.Dispose() }
+$zipHash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+[IO.File]::WriteAllText($zip + '.sha256', $zipHash + '  ' + [IO.Path]::GetFileName($zip) + [Environment]::NewLine)
+Write-Output "Distribution preview: $zip"
+Write-Output "Offline encyclopedia: $($reader.ItemCount) items; SHA-256: $zipHash"

@@ -2,13 +2,28 @@
 
 更新：2026-12-05；关联 ENC-01/02/03/04、UI-01、REL-01。产品栏目与完整交付要求仍按 [03](03-encyclopedia.md)，没有因研究困难而缩小范围。
 
-## 当前事实，不是完成声明
+## alpha.5 当前实际资料与分发
 
-- 捕获、通用正文/表格编译、严格离线读取与原生八栏目接线已有代码。
-- 60 项 Python 原创合成回归 + Ruff；17 项 C# reader 检查包含于核心 101 项；4 项 Python→C# 桥接检查。以最新报告和源码指纹为准。
-- 本地真实缓存研究只有土豆、河豚、铁锭 3 页；覆盖矩阵不完整。**完整条目 0，可分发条目 0，包内百科条目 0。** 1,892 是候选标题数，不是已抓取数；旧模块研究索引也不是完整百科。
-- BWIKI 转载许可未确认；没有创建真实的“许可通过”政策文件。英文 Wiki 的通用许可不能套用于 BWIKI。访问限制已停止采集，没有绕过。
-- 原生阅读界面只有编译接线证据，尚未验证游戏内字体、长文本/滚动/点击；没有读任务或献祭完成状态。
+- 已导入现成离线快照中的 2,301 个官方中文 Wiki 页面，批量编译为 **1,486 个物品条目**。随包文件是 `src/ValleyLedger/assets/knowledge/ledger.json`，不再是0条资料。
+- 以本地游戏注册目录的准确且唯一中文名称绑定 ID；木材/石头的重名通过两条有依据的身份例外处理。52项名字歧义保持未收录，不模糊猜配；85项相同原文/修订/内容的重定向副本去重。非物品建筑等类别被过滤。
+- 每页许可使用其 `footer-info-copyright` 的明确中文“文字内容”CC BY-SA 3.0声明，全部2,301页已核对。仓库通用NC-SA声明及图标与文字声明的差异已记录；不套用英文Wiki或BWIKI许可。见 `evidence/official-zh-text-review.json` 与 `KNOWLEDGE-LICENSE.md`。
+- 去除图片、网页执行内容、游戏风味描述及配方表游戏描述列；保留事实数量/条件、原始修订和贡献历史。只提取文本，不安装/运行第三方阅读器。原始675MB快照与约201MB文本输入只在ignored work。
+- 实际使用原页面原始来源页脚修订，避免冒用可能过时的搜索索引修订；快照发布日期单独标识，不假装是原站逐页抓取时间。
+- 全部栏目存在，但缺少的栏目仍not_covered；`completeItems=0`表示没有穷尽/核验全部栏目，不代表条目没有可读内容。当前覆盖矩阵见 `evidence/knowledge-coverage.json`。
+- 用户明确开发/资料覆盖优先，只做必要构建、实际book读取和打包检查，不反复全矩阵测试。无法进行的双人实测不阻塞预览包。
+
+## 现成快照的批量复现
+
+开发期 Python 需 `zstandard`；玩家不需要 Python。`import_offline_snapshot.py`先核对公布内容包SHA-256，再只取中文HTML、搜索索引和元数据，不提取图片/程序。输出目录必须全新；失败没有IMPORT成功标记。输入工作目录示例：
+
+```powershell
+python scripts/knowledge/import_offline_snapshot.py <content.tar.zst> work/wiki/official-snapshot-v2 --sha256 9b7a965819651aa78639c4c8c3b83e0136ea0c976add9dea834b959ae277313f --language zh
+python scripts/knowledge/compile_offline_snapshot.py work/wiki/official-snapshot-v2 <local-game-catalog.json> src/ValleyLedger/assets/knowledge/ledger.json --review docs/evidence/official-zh-text-review.json --identities scripts/knowledge/official_zh_identities.json
+```
+
+本机catalog仅含游戏版本、语言及`items: [{itemId, name, internalName}]`，从已安装游戏ItemRegistry只读导出，不上传完整游戏内容或导出工具产生的私人日志。新快照必须更新相应哈希/许可证据，不能沿用旧快照审查号冒充新数据审查。
+
+以下关于BWIKI捕获的章节保留为旧管线/研究输入，不能覆盖以上alpha.5当前分发状态。
 
 ## 数据路径
 
@@ -105,3 +120,7 @@ python scripts/knowledge/compile_book.py work/wiki/captures work/wiki/research-b
 ```
 
 不把上述研究产物装进游戏/ZIP。当前3页研究证据只覆盖有限提取行为；后续仍需合法可批量复用的数据来源、版本/全物品覆盖、条件/数值验收及游戏内阅读实测。既不能退回逐物品手写，也不能以只有链接、三个样例或未覆盖占位当作完整百科。
+
+## 运行方式澄清：开发时处理，游戏内只读
+
+用户确认不需要真实网页跳转。“链路”指开发期的数据处理流程，不是玩家浏览器导航。开发时批量采集、整理、核验，授权与分发审查通过后随Mod附离线资料；房主和队友各自读取同包的本地资料，在原生菜单直接展示。游戏运行时不抓Wiki、不建百科服务器、不要求房主实时转发百科、不允许客机修改资料源；来源URL是可追溯元数据，不是查看介绍的前置跳转。库存与取放的联机消息另行处理，不和百科混为一谈。目前可分发资料仍为0，这一安排是明确目标而非数据已齐全。

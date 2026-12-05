@@ -1,8 +1,8 @@
 {
   "Name": "Valley Ledger · 星谷万物簿",
   "Author": "ValleyLedger contributors",
-  "Version": "0.1.0-alpha.4",
-  "Description": "Technical alpha: native UI, shared chest access, opt-in peer transfers and a validated offline encyclopedia reader. Not game/two-computer tested. No distributable Wiki dataset bundled.",
+  "Version": "0.1.0-alpha.5",
+  "Description": "原生共享箱子库存、离线物品百科与独立生成模式。开发预览版；客机真实取放须双方启用实验开关。",
   "UniqueID": "ValleyLedger.Core",
   "EntryDll": "ValleyLedger.dll",
   "MinimumApiVersion": "4.5.2",

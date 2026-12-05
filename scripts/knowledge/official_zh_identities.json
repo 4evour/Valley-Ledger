@@ -1,0 +1,4 @@
+{
+  "木材": {"itemId": "(O)388", "expectedGameNames": ["木材"], "reason": "The material Wood, not the obsolete Lumber object 30."},
+  "石头": {"itemId": "(O)390", "expectedGameNames": ["石头"], "reason": "The inventory Stone material, not world rock/debris object IDs."}
+}

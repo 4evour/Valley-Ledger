@@ -16,7 +16,14 @@
     "target": "complete_final_version",
     "requiresUserAlphaApprovalAtEachStage": false,
     "internalMilestonesAndVerificationRequired": true,
-    "requiresDocker": false
+    "requiresDocker": false,
+    "distributionExperience": {
+      "oneZipContainsModAndReviewedOfflineKnowledge": true,
+      "installByExtractingModFolderIntoMods": true,
+      "requiresPlayerPythonDockerOrBuildTools": false,
+      "sameVersionForHostAndUsers": true,
+      "chineseQuickStartIncluded": true
+    }
   },
   "targetEnvironment": {
     "platform": "Windows Steam",
@@ -46,13 +53,29 @@
       "enabled": false,
       "hostEnablesForParticipants": true,
       "status": "implementation_default_not_complex_permissions"
+    },
+    "encyclopediaRuntime": {
+      "preprocessDuringDevelopment": true,
+      "shipReviewedOfflineDatasetWithMod": true,
+      "eachPeerReadsLocalDatasetOnly": true,
+      "requiresBrowserNavigation": false,
+      "runtimeWikiFetching": false,
+      "separateEncyclopediaServer": false,
+      "sourceUrlsAreProvenanceNotRequiredNavigation": true
+    },
+    "verificationCadence": {
+      "featureAndKnowledgeCoverageFirst": true,
+      "minimalRelevantBuildAndSmoke": true,
+      "unavailableTwoComputerTestingBlocksDevelopmentOrPreviewPackaging": false,
+      "documentUntestedBoundariesWithoutClaimingPass": true
     }
   },
   "safety": {
     "testOnRealUserSave": false,
     "overwriteInstalledMods": false,
     "generateItemsToFakeRealTransfer": false,
-    "publishUnreviewedWikiDataOrGameFiles": false
+    "publishUnreviewedWikiDataOrGameFiles": false,
+    "gameTestsMutedOnlyInTestProcess": true
   },
   "resume": "docs/00-handoff.md"
 }

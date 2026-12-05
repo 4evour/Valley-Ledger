@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "official-zh-text-footer-2026-12-05-v1",
+  "reviewedAt": "2026-12-05",
+  "status": "text_specific_notice_reviewed",
+  "sourceSite": "https://zh.stardewvalleywiki.com",
+  "license": "CC-BY-SA-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "archiveProject": "https://github.com/cristinakity/offline-stardew-valley-wiki",
+  "archiveRelease": "v2.0.0",
+  "archiveName": "wiki-content-20260811T015121Z-7206e5e0cacc.tar.zst",
+  "archiveSha256": "9b7a965819651aa78639c4c8c3b83e0136ea0c976add9dea834b959ae277313f",
+  "snapshotId": "20260811T015121Z-7206e5e0cacc",
+  "snapshotPublishedAt": "2026-08-23T23:38:46Z",
+  "snapshotGeneratedAt": "2026-08-11T01:51:21.191066+00:00",
+  "samplePageFile": "789.html",
+  "sampleTitle": "土豆",
+  "sampleRenderedRevision": 52431,
+  "sampleSourceUrl": "https://zh.stardewvalleywiki.com/mediawiki/index.php?title=%E5%9C%9F%E8%B1%86&oldid=52431",
+  "sampleRenderedSha256": "1d5854e9d6a0ef2da86f13402783cbe3a7a7af6165b03bf4393f14b2c6b68a87",
+  "noticeSelector": "#footer-info-copyright",
+  "observedNoticeLink": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "textNoticePagesChecked": 2301,
+  "textNoticePagesMatched": 2301,
+  "scope": "Only article factual text and tables whose own text-specific footer is CC BY-SA 3.0; no images, software, flavor descriptions, raw HTML or other languages.",
+  "upstreamGeneralNotice": "The snapshot repository CONTENT-LICENSE.md and footer icon state CC BY-NC-SA 3.0, but every checked Chinese page has a distinct, explicit text-specific CC BY-SA 3.0 statement. This review relies on that original text-specific grant, preserves it verbatim in each source record, and does not relicense BY-SA text to NC-SA or MIT.",
+  "doesNotCover": [
+    "BWIKI captures",
+    "game images and sprites",
+    "executables",
+    "other snapshot languages",
+    "page-specific third-party exceptions"
+  ],
+  "obligations": [
+    "Attribution to original Chinese Wiki contributors",
+    "Original page revision and contribution-history links",
+    "CC BY-SA 3.0 notice and URL",
+    "Mark extraction and reformatting changes",
+    "ShareAlike for the derived knowledge dataset; do not imply MIT covers Wiki text"
+  ],
+  "notLegalGuarantee": true,
+  "factAccuracyBoundary": "Snapshot provenance is not a guarantee of all game facts or all versions; no current-save progress evaluation."
+}

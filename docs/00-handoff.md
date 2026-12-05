@@ -1,6 +1,24 @@
 # 上下文恢复与接续入口
 
-基线 v0.2，2026-12-05。每次恢复后读取当前代码及fresh验证，不把此文件当测试。
+基线 v0.2，2026-12-05。每次恢复后先读当前代码与已有证据，不机械重复全套验证。
+
+## 当前最高优先级（覆盖下文历史接续顺序）
+
+用户明确：首先解决随包离线百科从0到实际覆盖，随后做好一体化分发包，方便他人解压到Mods使用。只做必要构建/快速冒烟；测不了的双人场景不阻塞、不要求用户搭环境，简要保留未测说明即可。所有游戏辅助进程仅本进程静音。已发现官方中文Wiki的现成离线快照，正在适配批量正文，不再逐页手写。
+
+alpha.4 后续真实隔离运行：第二次19项单人快速冒烟通过（work/runtime-solo-alpha4/runtime-report-attempt2.json），包括原生菜单实际绘制、四类箱子扫描、真实取7存3及独立生成4；测试进程已退出。没有双人实测/物理键鼠目视验收，不能把单人结果当联机验证。第一次是夹具构箱错误，仍留原失败日志；不覆盖历史包生成时记录。
+
+
+## alpha.5 当前百科与分发接续
+
+**最高优先级已取得实质结果**：`src/ValleyLedger/assets/knowledge/ledger.json`现含1,486个可离线阅读的物品条目（不是0）。原始现成快照v2.0.0已完整下载并SHA256验证，2,301页中文文本输入只在work/wiki/official-snapshot-v2；不再抓限制访问的BWIKI，不安装第三方阅读器。快照归档SHA256为9b7a965819651aa78639c4c8c3b83e0136ea0c976add9dea834b959ae277313f，之前摘要中另一个hash有误，不沿用。
+
+- import_offline_snapshot.py流式只取文字/元数据；compile_offline_snapshot.py用本机游戏注册目录的唯一准确中文名绑定，木材/石头两条例外避免废弃ID；52项名字歧义未猜配；85项真正相同的重定向文章去重；建筑类非物品过滤。不可把完整列覆盖当作已完成。
+- 授权依据是**官方中文每页footer-info-copyright明确的文字专属CC BY-SA3.0声明**；2,301页均匹配。仓库通用NC-SA声明及图标冲突明确记录，不套用它覆盖原文文字声明，不套英文Wiki许可给BWIKI；范围仅事实文字/表格，移除图像/风味描述/脚本/游戏描述列。
+- docs/evidence/official-zh-text-review.json、knowledge-coverage.json及docs/KNOWLEDGE-LICENSE.md记录来源、哈希、署名、修改与边界；代码MIT和百科BY-SA分开。实际reader已接对应站点/许可，快照发布不再冒充采集时间。
+- 分发入口scripts/Build-Distribution.ps1；旧Build-TestPackage入口改为兼容转调。只构建、读取实际book、ZIP白名单/hash，不重跑旧全套矩阵。包内ValleyLedger文件夹、DLL/manifest、百科、中文安装/更新/联机配置说明与必要许可。无需玩家Python/Docker/编译器。
+- 原始catalog仅本地work/runtime-solo-alpha4/catalog.json（游戏1.6.15、2446目录项，只含ID/名称/内部名）；只读导出使用隔离静音进程，已自动退出，没有加载/创建存档。生产生成/取放不依赖该导出工具。
+- 当前仍开发预览，双人真实取放默认实验关闭；用户说测不了就不测，不以此阻塞。下步优先补齐同名/共用页和栏目缺口、改善阅读；不要重建测试平台或反复打包同一版本。alpha.5 ZIP仅打一次，有源码改动再换版。
 
 ## 1. 目标与不可改要求
 
@@ -74,3 +92,7 @@ alpha.3测试包：artifacts/alpha3-clean/ValleyLedger-0.1.0-alpha.3-test.zip；
 alpha.4新增源码：scripts/knowledge/{capture_mediawiki,wiki_document,compile_book}.py、source_reviews.json、Core/Knowledge.cs；桥接脚本Test-KnowledgeBridge.ps1。未许可研究book仅work，C#拒绝；最新管线说明见docs/10-knowledge-pipeline.md。
 
 最新alpha.4包：artifacts/alpha4-clean/ValleyLedger-0.1.0-alpha.4-test.zip；SHA-256 `ff94c5bb5e6173ebad5df1c07f1c6d391fd8bec050b82f38a74d07fa17438a55`；干净源码17ff4c2，BUILD-INFO.sourceTreeDirty=false；已复制outputs。包与游戏实际验证严格分开，未测边界不变。
+
+用户新增明确要求：可以启动游戏测试，但必须静音，仅影响星露谷测试；不改系统或其他游戏音量。当前work/runtime-solo-alpha4是隔离运行夹具：第一次已成功启动真实1.6.15/SMAPI4.5.2并在隔离路径创建新档，但箱子夹具错误（ItemRegistry.Create<Chest>返回Object）使测试未通过；已保存attempt1报告/日志并退出。现修夹具为原生Chest构造，新增测试进程音频强制零与隔离偏好零音量；需编译再测，绝不能把这次失败写成游戏通过。
+
+百科交互已再次澄清：用户说本地处理好、远端只读；当前执行为开发期整理，随包各端本地只读，原生菜单直接展示，无网页跳转前置、无实时Wiki抓取/额外百科服务器。未授权数据仍不分发。源码无需改动，已写baseline与03/10。GitHub最近push与ls-remote都Connection reset，本地8844466尚未核实推送，不声称远端已更新。

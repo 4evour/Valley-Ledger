@@ -28,6 +28,10 @@
 | [验证证据说明](evidence/README.md) | 可随仓库查看的有限测试证据与复现方式 |
 | [CHANGELOG.md](CHANGELOG.md) | 文档基线变化 |
 
+## 最新开发与分发优先级
+
+用户明确：先把百科内容补齐、把包做好方便他人使用；必要构建与快速冒烟即可，暂时测不了的双人场景不阻塞开发和预览分发。alpha.5现含1,486个随包物品条目；栏目完整覆盖仍未完成。分发为一个ZIP，解压ValleyLedger到Mods，附中文说明，玩家无需Python/Docker/编译。见[安装与使用](INSTALL.zh-CN.md)、[百科许可](KNOWLEDGE-LICENSE.md)与[10](10-knowledge-pipeline.md)。
+
 ## 当前明确的执行原则
 
 1. 直接持续做到完整最终版本。内部测试版是工程产物，不要求用户逐阶段验收，不等同于交付最终需求。

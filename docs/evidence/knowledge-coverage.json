@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-05",
+  "dataVersion": "official-zh-20260811T015121Z-7206e5e0cacc",
+  "archiveSha256": "9b7a965819651aa78639c4c8c3b83e0136ea0c976add9dea834b959ae277313f",
+  "distributionEligible": true,
+  "completeEncyclopedia": false,
+  "sourcePages": 2301,
+  "items": 1486,
+  "completeItems": 0,
+  "gameCatalogItems": 2207,
+  "fields": {
+    "overview": {
+      "value": 1486,
+      "not_covered": 0,
+      "parse_error": 0
+    },
+    "acquisition": {
+      "value": 1458,
+      "not_covered": 28,
+      "parse_error": 0
+    },
+    "uses": {
+      "value": 521,
+      "not_covered": 965,
+      "parse_error": 0
+    },
+    "processing": {
+      "value": 186,
+      "not_covered": 1300,
+      "parse_error": 0
+    },
+    "gifts": {
+      "value": 607,
+      "not_covered": 879,
+      "parse_error": 0
+    },
+    "requirements": {
+      "value": 509,
+      "not_covered": 977,
+      "parse_error": 0
+    },
+    "specific": {
+      "value": 590,
+      "not_covered": 896,
+      "parse_error": 0
+    },
+    "sources": {
+      "value": 1486,
+      "not_covered": 0,
+      "parse_error": 0
+    }
+  },
+  "diagnostics": 138
+}

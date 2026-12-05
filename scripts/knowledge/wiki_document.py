@@ -50,7 +50,17 @@ SKIP_CLASSES = {
     "error",
     "scribunto-error",
 }
-EXCLUDED_HEADINGS = {"历史", "版本历史", "你知道吗", "提示", "小贴士", "建议", "导航"}
+EXCLUDED_HEADINGS = {
+    "历史",
+    "版本历史",
+    "你知道吗",
+    "提示",
+    "小贴士",
+    "建议",
+    "导航",
+    "笔记",
+    "注释",
+}
 HEADINGS = {
     "获取": "acquisition",
     "获取方式": "acquisition",
@@ -70,6 +80,11 @@ HEADINGS = {
     "任务": "requirements",
     "食谱": "uses",
     "打造": "uses",
+    "配方": "uses",
+    "建筑制作": "uses",
+    "捐赠": "requirements",
+    "事件": "requirements",
+    "熔炼": "processing",
     "建筑": "uses",
     "工具升级": "uses",
     "裁制": "uses",
@@ -92,6 +107,11 @@ ACQUISITION_LABELS = {
     "成熟时间",
     "成熟需",
     "配方来源",
+    "其他来源",
+    "远古斑点",
+    "怪物掉落",
+    "处理设备",
+    "所需材料",
     "所需原料",
     "季节",
     "地点",
@@ -102,7 +122,7 @@ ACQUISITION_LABELS = {
     "材料",
     "解锁条件",
 }
-PROCESSING_LABELS = {"制作时间", "加工时间", "加工用时"}
+PROCESSING_LABELS = {"制作时间", "加工时间", "加工用时", "处理用时"}
 
 
 @dataclass
@@ -242,6 +262,7 @@ def table_text(table: Node) -> str:
         raise ValueError("table row limit exceeded")
     carry: dict[int, tuple[str, int]] = {}
     output = []
+    grid = []
     caption = next(
         (c for c in table.children if isinstance(c, Node) and c.tag == "caption"), None
     )
@@ -273,9 +294,21 @@ def table_text(table: Node) -> str:
             column += colspan
         carry = following
         if any(values.values()):
-            output.append(
-                " | ".join(values.get(col, "") for col in range(max(values) + 1))
+            grid.append([values.get(col, "") for col in range(max(values) + 1)])
+    # Recipe/item tables quote the game's flavor description in a dedicated
+    # column. Keep factual ingredients/quantities, not that third-party prose.
+    omitted = set()
+    for row in grid[:5]:
+        if "名称" in row or "名字" in row:
+            omitted.update(
+                index
+                for index, value in enumerate(row)
+                if value in {"图片", "图像", "描述", "游戏描述"}
             )
+    for row in grid:
+        output.append(
+            " | ".join(value for index, value in enumerate(row) if index not in omitted)
+        )
     return tidy("\n".join(output))
 
 
@@ -314,14 +347,26 @@ def extract_document(html: str):
             ]
             if len(cells) == 1:
                 cell = cells[0]
-                if "infoboxdetail" in cell.classes:
+                if (
+                    "infoboxdetail" in cell.classes
+                    or cell.attrs.get("id") == "infoboxdetail"
+                ):
                     # Only the standalone flavor row; normal value cells use this class too.
                     continue
-                if "infoboxsection" in cell.classes:
+                if (
+                    "infoboxsection" in cell.classes
+                    or cell.attrs.get("id") == "infoboxsection"
+                ):
                     group = tidy(plain(cell))
-                elif "subtable" in cell.classes:
+                elif "subtable" in cell.classes or any(
+                    c.tag == "table" for c in cell.descendants()
+                ):
                     text = tidy(plain(cell))
-                    target = "processing" if "制成品" in text else "overview"
+                    target = (
+                        "processing"
+                        if "制成品" in text or "鱼籽" in text
+                        else "overview"
+                    )
                     append(text, "table", target, "百科信息框")
                 continue
             if len(cells) < 2:
@@ -350,7 +395,7 @@ def extract_document(html: str):
             return
         if ignored(node):
             return
-        if "infoboxborder" in node.classes:
+        if "infoboxborder" in node.classes or node.attrs.get("id") == "infoboxborder":
             try:
                 infobox(node)
             except (ValueError, RecursionError) as error:

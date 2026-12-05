@@ -54,6 +54,8 @@ internal sealed class KnowledgeSource
     public string Url { get; set; } = "";
     public string HistoryUrl { get; set; } = "";
     public string FetchedAt { get; set; } = "";
+    public string TimestampKind { get; set; } = "capture";
+    public string LicenseNotice { get; set; } = "";
     public string RenderedSha256 { get; set; } = "";
     public string License { get; set; } = "";
     public string LicenseReviewId { get; set; } = "";
@@ -127,8 +129,10 @@ internal sealed class KnowledgeBook
     private static void Validate(KnowledgeDataset book)
     {
         Require(book.SchemaVersion == 1 && Text(book.DataVersion, 128), "Unsupported knowledge schema/version.");
-        Require(book.DistributionEligible && !book.ReleaseEligible && book.License == "CC-BY-NC-SA-3.0"
-            && Text(book.LicenseReviewId, 256) && book.LicenseUrl == "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+        bool knownLicense = (book.License == "CC-BY-NC-SA-3.0" && book.LicenseUrl == "https://creativecommons.org/licenses/by-nc-sa/3.0/")
+            || (book.License == "CC-BY-SA-3.0" && book.LicenseUrl == "https://creativecommons.org/licenses/by-sa/3.0/");
+        Require(book.DistributionEligible && !book.ReleaseEligible && knownLicense
+            && Text(book.LicenseReviewId, 256)
             && Text(book.LicensePolicyTitle, 512) && book.LicensePolicyRevision > 0 && Hash(book.LicensePolicySha256)
             && Text(book.Attribution, 4096) && Text(book.Modifications, 4096), "Knowledge license/review or technical-preview gate missing.");
         Require(book.Items is not null && book.Items.Count is > 0 and <= 10000 && book.Sources is not null && book.Sources.Count is > 0 and <= 50000, "Invalid knowledge collection size.");
@@ -136,7 +140,8 @@ internal sealed class KnowledgeBook
         {
             KnowledgeSource source = pair.Value;
             Require(Text(pair.Key, 512) && source is not null, "Invalid source key/value.");
-            Require(source!.Site is "https://wiki.biligame.com/stardewvalley" or "https://stardewvalleywiki.com", "Unrecognized knowledge source site.");
+            Require(source!.Site is "https://wiki.biligame.com/stardewvalley" or "https://stardewvalleywiki.com" or "https://zh.stardewvalleywiki.com", "Unrecognized knowledge source site.");
+            Require(source.Site != "https://zh.stardewvalleywiki.com" || (source.License == "CC-BY-SA-3.0" && Text(source.LicenseNotice, 4096)), "Missing Chinese text-specific license notice.");
             Require(SourceUrl(book.LicensePolicyUrl, source.Site) && QueryMatches(book.LicensePolicyUrl, book.LicensePolicyTitle,
                 "oldid", book.LicensePolicyRevision.ToString(CultureInfo.InvariantCulture)), "Missing license policy provenance.");
             Require(Text(source.Title, 512) && source.PageId > 0 && source.RevisionId > 0 && Hash(source.RenderedSha256)
@@ -144,6 +149,7 @@ internal sealed class KnowledgeBook
                 && SourceUrl(source.HistoryUrl, source.Site) && QueryMatches(source.HistoryUrl, source.Title, "action", "history")
                 && Regex.IsMatch(source.FetchedAt ?? "", @"T.*(Z|[+-]\d{2}:\d{2})$", RegexOptions.CultureInvariant) && DateTimeOffset.TryParse(source.FetchedAt, CultureInfo.InvariantCulture, DateTimeStyles.None, out _)
                 && source.License == book.License && source.LicenseReviewId == book.LicenseReviewId
+                && source.TimestampKind is "capture" or "snapshot_published"
                 && source.DependencyStatus == "rendered_at_capture_unpinned" && source.DependencyTitles is not null
                 && source.DependencyTitles.Length <= 10000 && source.DependencyTitles.All(t => Text(t, 512)), "Missing or inconsistent source provenance.");
         }
@@ -201,12 +207,12 @@ internal sealed class KnowledgeBook
         if (column == "sources")
         {
             output.AppendLine("\n" + data.Attribution + "\n许可：" + data.License + "\n" + data.LicenseUrl
-                + "\n许可审查记录：" + data.LicenseReviewId + "\n政策来源：" + Uri.UnescapeDataString(data.LicensePolicyUrl)
+                + "\n许可审查记录：" + data.LicenseReviewId + "\n许可声明来源：" + Uri.UnescapeDataString(data.LicensePolicyUrl)
                 + "\n政策内容 SHA-256：" + data.LicensePolicySha256 + "\n修改：" + data.Modifications);
             foreach (string reference in item.Fields.Values.SelectMany(f => f.SourceRefs).Distinct(StringComparer.Ordinal))
             {
                 KnowledgeSource source = data.Sources[reference];
-                output.AppendLine($"\n{source.Title} · 修订 {source.RevisionId}\n采集：{source.FetchedAt}\n{Uri.UnescapeDataString(source.Url)}\n贡献历史：{Uri.UnescapeDataString(source.HistoryUrl)}\n渲染 SHA-256：{source.RenderedSha256}\n模板依赖 {source.DependencyTitles.Length} 项，未锁定全部修订；不是原子模板快照。");
+                output.AppendLine($"\n{source.Title} · 修订 {source.RevisionId}\n{(source.TimestampKind == "snapshot_published" ? "快照发布" : "采集")}：{source.FetchedAt}\n{Uri.UnescapeDataString(source.Url)}\n贡献历史：{Uri.UnescapeDataString(source.HistoryUrl)}\n文字许可声明：{source.LicenseNotice}\n渲染 SHA-256：{source.RenderedSha256}\n模板依赖 {source.DependencyTitles.Length} 项，未锁定全部修订；不是原子模板快照。");
             }
         }
         return output.ToString();
