@@ -23,16 +23,20 @@ internal sealed class PeerTransferRuntime
     public bool Available => config.EnableExperimentalMultiplayerTransfers && PeerInventoryGuard.Installed && client is not null && !Suspended;
     public bool Busy => client?.Busy == true;
     public string State => client?.State ?? "disabled";
-    public string Status => client is null ? "客机真实取放默认关闭；需要所有测试参与者显式开启实验配置。" : client.State switch
+    public string Status => client is null
+        ? !PeerInventoryGuard.Installed ? "联机取放组件未能加载，请查看 SMAPI 日志。"
+            : !config.EnableExperimentalMultiplayerTransfers ? "本次农场已关闭联机取放，可在设置中开启后重新进入农场。"
+            : "等待房主确认联机取放；请确认双方安装同一版本且房主未关闭该功能。"
+        : client.State switch
     {
-        "preparing" => "实验联机取放：正在核对房主背包镜像；尚未提交，背包暂时锁定。",
-        "committed" => "实验联机取放已提交：等待房主结果，不可取消或重复搬运。",
+        "preparing" => "联机取放：正在核对背包状态；尚未提交，背包暂时锁定。",
+        "committed" => "联机取放已提交：等待房主结果，不可取消或重复搬运。",
         "applying" => "正在等待原版背包更新实际落地；收到消息不代表已经完成。",
         "uncertain" => "联机结果不确定，已保留保护；不会补发或再搬。请从 SMAPI 控制台执行 valleyledger_disconnect 后重新联机。",
         "awaiting-ack" => "原版背包已确认，等待房主接收确认；不会再次搬运。",
-        "completed" => $"实验联机取放完成：实际移动 {client.Moved} 件；未装下的仍在原处。尚需真实双人验证。",
+        "completed" => $"联机取放完成：实际移动 {client.Moved} 件；未装下的仍在原处。",
         "rejected" or "cancelled" => $"未提交实物移动或已明确拒绝：{client.Detail}。可刷新库存后重试。",
-        _ => "实验客机取放已连接；仅用于隔离测试存档，尚未经过真实双人验证。"
+        _ => "已连接共享库存，可以远程取出或存入物品。"
     };
     public PeerTransferRuntime(IModHelper helper, IMonitor monitor, ModConfig config, string modId,
         Func<long, PeerTransferMessage, PeerTransferExecution> execute)

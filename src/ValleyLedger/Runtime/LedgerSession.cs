@@ -152,7 +152,7 @@ internal sealed partial class LedgerSession
                 InternalName = row.InternalName, Quality = row.Quality, Count = row.Count,
                 Description = catalog.GetValueOrDefault(row.ItemId)?.Description ?? "本机没有此物品的有效说明，可能需要安装与房主相同的内容 Mod。" }).ToArray();
             ChestCount = snapshots.Chests;
-            Status = $"房主全地图库存快照：{ChestCount} 个普通箱子，{Stock.Count} 组物品。数量可能变化；真实取放需要双方显式开启实验开关。";
+            Status = $"房主全地图库存快照：{ChestCount} 个普通箱子，{Stock.Count} 组物品。数量可能变化，取放时会重新核对。";
             Revision++;
         }
         else if (result == SnapshotResult.Rejected)
@@ -246,7 +246,7 @@ internal sealed partial class LedgerSession
     }
     public void Withdraw(LedgerItem? selected, int amount)
     {
-        if (!CanTransfer) { Status = TransferBusy ? "正在执行取放，请等待完成。" : "客机真实取放默认关闭；需房主和使用者开启实验配置，未进行搬运或生成。"; return; }
+        if (!CanTransfer) { Status = TransferBusy ? "正在执行取放，请等待完成。" : peers.Suspended ? "正在存档，请稍候再取放。" : peers.Status; return; }
         if (!Context.IsMainPlayer)
         {
             if (selected is null || !Stock.Any(row => row.Key == selected.Key) || !CreativeGate.ValidAmount(amount))
@@ -262,7 +262,7 @@ internal sealed partial class LedgerSession
     }
     public void Deposit(int slot, Item? expectedItem, int amount)
     {
-        if (!CanTransfer) { Status = TransferBusy ? "正在执行取放，请等待完成。" : "客机真实取放默认关闭；需房主和使用者开启实验配置，未进行搬运或生成。"; return; }
+        if (!CanTransfer) { Status = TransferBusy ? "正在执行取放，请等待完成。" : peers.Suspended ? "正在存档，请稍候再取放。" : peers.Status; return; }
         if (expectedItem is null || !CreativeGate.ValidAmount(amount) || slot < 0 || slot >= Game1.player.Items.Count || !ReferenceEquals(Game1.player.Items[slot], expectedItem))
         { Status = "请选择本人背包中尚未变化的物品和有效数量。"; return; }
         if (!Context.IsMainPlayer) { peers.Start("deposit", "", slot, amount); SyncPeerStatus(); return; }

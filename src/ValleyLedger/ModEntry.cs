@@ -40,7 +40,7 @@ public sealed class ModEntry : Mod
         {
             if (!Context.IsMainPlayer && Game1.client is not null) Game1.ExitToTitle();
         });
-        Monitor.Log("开发预览版：按 B 打开万物簿。离线百科随包读取；客机真实取放默认关闭，双方启用后为实验功能，尚未双人实测。", LogLevel.Warn);
+        Monitor.Log("开发预览版：按 B 打开万物簿。离线百科随包读取；联机真实取放新安装默认开启，仍需双方同版；旧配置选择保留。双人场景验证范围见包内说明。", LogLevel.Warn);
     }
     private void OnButton(object? sender, ButtonPressedEventArgs e)
     {

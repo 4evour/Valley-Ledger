@@ -1,52 +1,52 @@
 {
   "schemaVersion": 1,
   "recordedAt": "2026-12-05",
-  "dataVersion": "official-zh-20260811T015121Z-7206e5e0cacc-collections-v1",
+  "dataVersion": "official-zh-20260811T015121Z-7206e5e0cacc-subject-pixels-v1",
   "archiveSha256": "9b7a965819651aa78639c4c8c3b83e0136ea0c976add9dea834b959ae277313f",
   "distributionEligible": true,
   "completeEncyclopedia": false,
   "sourcePages": 2301,
-  "items": 1824,
+  "items": 1861,
   "completeItems": 0,
   "gameCatalogItems": 2446,
   "fields": {
     "overview": {
-      "value": 1824,
+      "value": 1861,
       "not_covered": 0,
       "parse_error": 0
     },
     "acquisition": {
-      "value": 1796,
-      "not_covered": 28,
+      "value": 1831,
+      "not_covered": 30,
       "parse_error": 0
     },
     "uses": {
-      "value": 525,
-      "not_covered": 1299,
+      "value": 538,
+      "not_covered": 1323,
       "parse_error": 0
     },
     "processing": {
-      "value": 186,
-      "not_covered": 1638,
+      "value": 191,
+      "not_covered": 1670,
       "parse_error": 0
     },
     "gifts": {
-      "value": 611,
-      "not_covered": 1213,
+      "value": 625,
+      "not_covered": 1236,
       "parse_error": 0
     },
     "requirements": {
-      "value": 513,
-      "not_covered": 1311,
+      "value": 527,
+      "not_covered": 1334,
       "parse_error": 0
     },
     "specific": {
-      "value": 889,
-      "not_covered": 935,
+      "value": 905,
+      "not_covered": 956,
       "parse_error": 0
     },
     "sources": {
-      "value": 1824,
+      "value": 1861,
       "not_covered": 0,
       "parse_error": 0
     }
@@ -62,8 +62,17 @@
       "neighboring_item_rows"
     ]
   },
-  "dataSha256": "3c138e6d7c4b5ce4264f473f3a2dd418b305c4c45456b380d031a159bac2ae87",
-  "previousItemsRetained": 1490,
-  "newItems": 334,
-  "identityPolicy": "Exact name preferred; NFKC and Han-adjacent layout spaces only as fallback. Shared clothing rows require unique type/name and shirt sprite when available. No fuzzy match."
+  "subjectCompilation": {
+    "method": "unique_primary_subject_pixels",
+    "addedItems": 37,
+    "candidateItems": 37,
+    "sourcePages": 35,
+    "imagesBundled": false,
+    "approximateMatching": false
+  },
+  "dataSha256": "ae683c2bfbff1ccd9a16002fbdcf0b081cb541c5a5f58a1e33695dac0c45ed36",
+  "previousItemsRetained": 1824,
+  "previousItemsChanged": 0,
+  "newItems": 37,
+  "identityPolicy": "Prior exact name/type and clothing-row identity is retained. Previously unmatched primary subjects additionally require pinned source-page hash and unique exact sprite pixels, dimensions, name, texture and sprite index in the local game. No fuzzy image match or filename-number guesses. Shared-page variant conditions remain explicit."
 }

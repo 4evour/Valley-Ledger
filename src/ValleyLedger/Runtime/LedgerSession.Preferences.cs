@@ -5,7 +5,7 @@ namespace ValleyLedger.Runtime;
 internal sealed partial class LedgerSession
 {
     // Saved preferences and active transport configuration are intentionally
-    // separate. Saving an opt-in must not revoke an in-flight peer receipt.
+    // separate. Saving a preference must not revoke an in-flight peer receipt.
     private ModConfig preferences;
     public SButton OpenKey => config.OpenKey;
     public bool ExperimentalTransfersNextSession => preferences.EnableExperimentalMultiplayerTransfers;
@@ -47,7 +47,7 @@ internal sealed partial class LedgerSession
         { Status = "联机取放组件未能启用，请查看 SMAPI 日志。百科和房主库存仍可使用。"; Revision++; return false; }
         ModConfig next = CopyPreferences(preferences); next.EnableExperimentalMultiplayerTransfers = enabled;
         if (!SavePreferences(next)) return false;
-        Status = "联机取放设置已保存；房主和使用者都需设置，并退出到标题重新进入农场后生效。";
+        Status = "联机取放设置已保存；退出到标题重新进入农场后生效。";
         Revision++; return true;
     }
 }

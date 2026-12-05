@@ -23,6 +23,12 @@ $reader = $readerOutput | ConvertFrom-Json
 $coverage = Get-Content -LiteralPath (Join-Path $root 'docs/evidence/knowledge-coverage.json') -Raw | ConvertFrom-Json
 $bookHash = (Get-FileHash -LiteralPath $book -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($coverage.items -ne $reader.ItemCount -or $coverage.dataVersion -ne $reader.Version -or $coverage.dataSha256 -ne $bookHash) { throw 'Bundled knowledge and coverage report are out of sync.' }
+$runtimeEvidence = Get-Content -LiteralPath (Join-Path $root 'docs/evidence/local-multiplayer-alpha8.json') -Raw | ConvertFrom-Json
+$runtimeSourcesMatch = $true
+foreach ($source in $runtimeEvidence.sourceSha256.PSObject.Properties) {
+    $path = Join-Path $root $source.Name
+    if (-not (Test-Path -LiteralPath $path) -or (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $source.Value) { $runtimeSourcesMatch = $false; break }
+}
 $manifest = Get-Content -LiteralPath (Join-Path $root 'src/ValleyLedger/manifest.json') -Raw | ConvertFrom-Json
 if ($manifest.EntryDll -ne 'ValleyLedger.dll' -or $manifest.Version -notmatch '-alpha[.]') { throw 'This distribution is still a clearly labeled development preview.' }
 $zip = Join-Path $OutputDirectory ("ValleyLedger-" + $manifest.Version + '-zh-CN.zip')
@@ -41,6 +47,7 @@ $files = [ordered]@{
     'KNOWLEDGE-LICENSE.md' = 'docs/KNOWLEDGE-LICENSE.md'
     'KNOWLEDGE-COVERAGE.json' = 'docs/evidence/knowledge-coverage.json'
     'KNOWLEDGE-SOURCE-REVIEW.json' = 'docs/evidence/official-zh-text-review.json'
+    'LOCAL-MULTIPLAYER-SMOKE.json' = 'docs/evidence/local-multiplayer-alpha8.json'
 }
 foreach ($pair in $files.GetEnumerator()) {
     $destination = Join-Path $package $pair.Key
@@ -57,7 +64,10 @@ foreach ($name in $files.Keys) { $hashes[$name] = (Get-FileHash -LiteralPath (Jo
     builtAtUtc=[DateTime]::UtcNow.ToString('o'); knowledgeItems=$reader.ItemCount; knowledgeVersion=$reader.Version
     stableRelease=$false; completeEncyclopedia=$false; twoComputerTested=$false
     checks=@('Release build', 'Bundled dataset accepted by production C# reader', 'ZIP allowlist and file hashes')
-    knownLimits=@('Peer real transfers are experimental/default off and require both users to opt in.', 'Two-computer concurrency, disconnect/save/reconnect are untested.', 'Missing encyclopedia articles/columns remain explicitly marked.')
+    localMultiplayerEvidence='LOCAL-MULTIPLAYER-SMOKE.json'
+    localMultiplayerSourcesMatch=$runtimeSourcesMatch
+    localMultiplayerEvidenceScope=if ($runtimeSourcesMatch) { 'Two-process localhost smoke of matching production C# source before metadata-only version bump; this ZIP binary was not relaunched.' } else { 'Historical two-process localhost source evidence; current C# source differs and was not relaunched.' }
+    knownLimits=@('New installs enable peer real transfers; explicit existing configuration is retained.', 'Two-computer concurrency, disconnect/save/reconnect are untested.', 'Missing encyclopedia articles/columns remain explicitly marked.')
     files=$hashes
 } | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $package 'BUILD-INFO.json') -Encoding utf8
 Compress-Archive -LiteralPath $package -DestinationPath $zip

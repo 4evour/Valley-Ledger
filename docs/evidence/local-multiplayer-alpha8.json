@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-05",
+  "state": "passed",
+  "scope": "Two separate actual game/SMAPI processes connected through native LAN at localhost. Programmatic production menu callbacks and native rendering; synthetic starting quantities in isolated test saves.",
+  "gameVersion": "1.6.15",
+  "smapiVersion": "4.5.2",
+  "gameProcessTested": true,
+  "twoProcessLocalhostTested": true,
+  "twoComputerTested": false,
+  "mutedTestProcessOnly": true,
+  "isolatedSavesAndMods": true,
+  "newInstallTransfersEnabledWithoutConfig": true,
+  "creativeDisabledUntilHostEnabled": true,
+  "stockLocations": [
+    "Farm",
+    "Forest"
+  ],
+  "startingStock": 80,
+  "startingClientBackpack": 5,
+  "operations": [
+    {
+      "action": "client_withdraw",
+      "quantity": 7,
+      "hostStockAfter": 73,
+      "clientBackpackAfter": 12,
+      "combinedAfter": 85,
+      "hostAndClientAgreed": true
+    },
+    {
+      "action": "client_deposit",
+      "quantity": 3,
+      "hostStockAfter": 76,
+      "clientBackpackAfter": 9,
+      "combinedAfter": 85,
+      "hostAndClientAgreed": true
+    },
+    {
+      "action": "explicit_client_generate_after_host_enable",
+      "quantity": 4,
+      "hostStockAfter": 76,
+      "clientBackpackAfter": 13,
+      "combinedAfter": 89,
+      "hostAndClientAgreed": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "isolated saves",
+      "passed": true
+    },
+    {
+      "name": "host synthetic stock starts at 80 across Farm and Forest",
+      "passed": true
+    },
+    {
+      "name": "host remote transfers enabled by default without config",
+      "passed": true
+    },
+    {
+      "name": "host observes client withdraw seven real items; total 85",
+      "passed": true
+    },
+    {
+      "name": "host observes client deposit three real items; total 85",
+      "passed": true
+    },
+    {
+      "name": "explicit client generation adds four; chest count unchanged",
+      "passed": true
+    },
+    {
+      "name": "isolated saves",
+      "passed": true
+    },
+    {
+      "name": "separate game process joined as native LAN farmhand",
+      "passed": true
+    },
+    {
+      "name": "client remote transfers enabled by default without config",
+      "passed": true
+    },
+    {
+      "name": "generation remains disabled by default",
+      "passed": true
+    },
+    {
+      "name": "client opens production native menu",
+      "passed": true
+    },
+    {
+      "name": "client received host inventory snapshot",
+      "passed": true
+    },
+    {
+      "name": "client rendered production ledger",
+      "passed": true
+    },
+    {
+      "name": "client receives exactly seven real wood",
+      "passed": true
+    },
+    {
+      "name": "client received host inventory snapshot",
+      "passed": true
+    },
+    {
+      "name": "client generates four only after host enabled creative",
+      "passed": true
+    }
+  ],
+  "clientNativeMenuDraws": 243,
+  "transportEvidence": {
+    "withdraw": [
+      "prepare->prepared",
+      "commit->result moved=7",
+      "ack->acked moved=7"
+    ],
+    "deposit": [
+      "prepare->prepared",
+      "commit->result moved=3",
+      "ack->acked moved=3"
+    ]
+  },
+  "sourceSha256": {
+    "src/ValleyLedger/Catalog/ItemCatalog.cs": "7d8c8c6d7122a0ec149820c873bf04101050972cc62b5da8311a3dae01895684",
+    "src/ValleyLedger/Core/CreativeGate.cs": "61fb49d803c0e64a9486157927fc4e93c29067eb34569bfd38386304ceb1c6e8",
+    "src/ValleyLedger/Core/Knowledge.cs": "4ed677f0d75be0a3ab1cf3242ca3b35284dd14fdbef159a07b614126c0a11a7a",
+    "src/ValleyLedger/Core/PeerTransferClient.cs": "b9880103d22f49f70915bbf2e1659abe3d64fff5044251ac3f5b11a5d0530801",
+    "src/ValleyLedger/Core/PeerTransferProtocol.cs": "82f77f075d8213354d41796f45c1fa1fb0a31a6aaf39adb70667b57b5a3d0009",
+    "src/ValleyLedger/Core/StockSnapshot.cs": "acf9ab513ca66c2cd677b02f15b57bbbed37ee013721ebd09268d46578101b5c",
+    "src/ValleyLedger/Core/Transfer.cs": "ea71a5f7dcd4ff7961a78f438d28aacfd9daa290cc64bde036b2bf617e24e706",
+    "src/ValleyLedger/Core/TransferBatch.cs": "04ce4cf1a9c7ffac881a0c403697e19bf766ff4a3b576a03db3303eabd76c3e8",
+    "src/ValleyLedger/ModEntry.cs": "adfe037789a112a1b351e4d0148e3c33a012da8a6001230c181bee7306842752",
+    "src/ValleyLedger/Protocol.cs": "3b87cecf42782caacef8b819743160d7b44b825273165db0c738969eb3c45fca",
+    "src/ValleyLedger/Runtime/LedgerSession.cs": "e5eed57b49dc70cdda44c287da52c964d97d7aa20a0bb4fac2ae383bf7aca9c3",
+    "src/ValleyLedger/Runtime/LedgerSession.Preferences.cs": "d1660a1f02e63087b616b414152dce7008787ae18c0ccc0f7bcb3e570eae071d",
+    "src/ValleyLedger/Runtime/PeerInventoryGuard.cs": "5aff90965533596055aa182b538f0712e90dad50b070b740d8d6a79afb825fa7",
+    "src/ValleyLedger/Runtime/PeerTransferRuntime.cs": "7842191c1914b8c87edcf646b4ec7fed1e950d701d7526f763ea61e5b44cfc8e",
+    "src/ValleyLedger/Storage/GameStacks.cs": "3551871957ede70caaa2211f2b5da88e390a3ac34b297bd74c94622dff7bbbd4",
+    "src/ValleyLedger/Storage/NativeChestContainer.cs": "a367c56f77bc7fb5eb045bb6368e9bd6afd01842c6003ff6c99cade4033e9cc2",
+    "src/ValleyLedger/Storage/NativeInventorySync.cs": "3712fccb3f04f00aafc67ac13eec758e6ff6c3963800789c9a9a87e84995e92a",
+    "src/ValleyLedger/Storage/NativePeerTransfer.cs": "fe717dbcf309853a6fe111acccef56dd19c556018be2050526b2e091c62a0f00",
+    "src/ValleyLedger/Storage/StorageService.cs": "f5c2d53d3e7b725ccb24c86d91f33edd6865d835e3f572db6b2060c3171fcdef",
+    "src/ValleyLedger/Storage/WorldStorage.cs": "45aeb3a4c14d2cf0570ff015678711e819d707d8e809072891589932825a6ce7",
+    "src/ValleyLedger/UI/LedgerMenu.cs": "60041f3ca5d7908605f6ccdf77f85b43ed6c912bb8a625ffee631b426b584bf1",
+    "src/ValleyLedger/UI/LedgerMenu.Options.cs": "9669d35a8deea849d20dad322f491ac4e1a767a0a9afb68500ad7733087b07c2"
+  },
+  "testedModDllSha256": "dc75486792637f84b0190527bce2446b9002efdb4241305f7b0425852006b4c1",
+  "harnessSourceSha256": "63c4cfc3716bf85be068f73697422566977bf8c6a5c5eb19fd6c41a5f68d4d49",
+  "bundledKnowledgeItemsDuringSmoke": 1824,
+  "startupIssueResolved": "Simultaneous launch raced for SMAPI log filename; staggered retry succeeded. First startup failure retained locally.",
+  "localEvidenceDirectory": "work/runtime-multiplayer-alpha8 (ignored; no raw saves/logs/game assets published)",
+  "notTested": [
+    "two separate computers/Steam relay",
+    "simultaneous conflicting transfers",
+    "disconnect/reconnect during transfer",
+    "save/reload during transfer",
+    "physical keyboard/IME/visual layout acceptance",
+    "large payloads or non-stackable instance variants"
+  ],
+  "testedAssemblyLabel": "0.1.0-alpha.7 development build with default-on source changes, before alpha.8 metadata bump",
+  "testProcessesExited": true
+}

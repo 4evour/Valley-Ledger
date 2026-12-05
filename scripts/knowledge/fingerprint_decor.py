@@ -33,9 +33,9 @@ def rgba_bytes(image):
 
 def pixel_hashes(raw):
     with Image.open(io.BytesIO(raw)) as opened:
+        if opened.width > 1024 or opened.height > 1024:
+            raise ValueError("Source icon exceeds size budget")
         image = opened.convert("RGBA")
-    if image.width > 1024 or image.height > 1024:
-        raise ValueError("Decoration icon exceeds size budget")
     bounds = image.getchannel("A").getbbox()
     if not bounds:
         return []

@@ -69,9 +69,16 @@
       "featureAndKnowledgeCoverageFirst": true,
       "minimalRelevantBuildAndSmoke": true,
       "unavailableTwoComputerTestingBlocksDevelopmentOrPreviewPackaging": false,
-      "documentUntestedBoundariesWithoutClaimingPass": true
+      "documentUntestedBoundariesWithoutClaimingPass": true,
+      "simpleLocalhostTwoProcessSmokeAvailable": true
     },
-    "experimentalPreferenceApplication": "persist_then_apply_on_next_farm_load"
+    "experimentalPreferenceApplication": "persist_then_apply_on_next_farm_load",
+    "multiplayerTransferDefaults": {
+      "enabledForNewInstall": true,
+      "retainExplicitExistingConfig": true,
+      "hostAndParticipantsSameVersion": true,
+      "userDirectedDefaultOn": true
+    }
   },
   "safety": {
     "testOnRealUserSave": false,

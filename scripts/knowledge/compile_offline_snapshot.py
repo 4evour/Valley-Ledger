@@ -18,6 +18,7 @@ from urllib.parse import parse_qs, quote, urlparse
 from normalize_snapshot import FIELDS, normalize_id
 from item_identity import normalized_name
 from collection_articles import add_clothing_articles
+from subject_articles import add_subject_articles
 from wiki_document import DocumentParser, extract_document, plain, tidy
 
 SITE = "https://zh.stardewvalleywiki.com"
@@ -107,7 +108,13 @@ def make_source(page, title, revision, rendered_sha, review, notice):
     }
 
 
-def compile_snapshot(snapshot: Path, catalog: dict, review: dict, overrides: dict):
+def compile_snapshot(
+    snapshot: Path,
+    catalog: dict,
+    review: dict,
+    overrides: dict,
+    subject_bindings: dict | None = None,
+):
     imported = json.loads((snapshot / "IMPORT.json").read_text(encoding="utf-8"))
     if (snapshot / "IMPORT-FAILED.txt").exists():
         raise ValueError("Snapshot import is incomplete")
@@ -138,7 +145,9 @@ def compile_snapshot(snapshot: Path, catalog: dict, review: dict, overrides: dic
             catalog_by_id[item_id] = item
     result = {
         "schemaVersion": 1,
-        "dataVersion": "official-zh-" + imported["snapshotId"] + "-collections-v1",
+        "dataVersion": "official-zh-"
+        + imported["snapshotId"]
+        + ("-subject-pixels-v1" if subject_bindings else "-collections-v1"),
         "distributionEligible": True,
         "releaseEligible": False,
         "license": LICENSE,
@@ -351,6 +360,9 @@ def compile_snapshot(snapshot: Path, catalog: dict, review: dict, overrides: dic
         )
 
     add_clothing_articles(result, snapshot, catalog, index, collection_source)
+    add_subject_articles(
+        result, snapshot, catalog, index, collection_source, subject_bindings
+    )
     result["coverage"] = {
         "sourcePages": len(index),
         "items": len(result["items"]),
@@ -378,12 +390,20 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--review", type=Path, required=True)
     parser.add_argument("--identities", type=Path, required=True)
+    parser.add_argument(
+        "--subject-bindings",
+        type=Path,
+        default=Path(__file__).with_name("official_zh_subject_bindings.json"),
+    )
     args = parser.parse_args()
     book = compile_snapshot(
         args.snapshot,
         json.loads(args.catalog.read_text(encoding="utf-8-sig")),
         json.loads(args.review.read_text(encoding="utf-8-sig")),
         json.loads(args.identities.read_text(encoding="utf-8-sig")),
+        json.loads(args.subject_bindings.read_text(encoding="utf-8-sig"))
+        if args.subject_bindings.exists()
+        else None,
     )
     if not book["items"]:
         parser.error("No item articles were accepted")

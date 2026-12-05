@@ -1,0 +1,1457 @@
+{
+  "schemaVersion": 1,
+  "format": "trimmed-rgba-dimensions-v1",
+  "archiveSha256": "9b7a965819651aa78639c4c8c3b83e0136ea0c976add9dea834b959ae277313f",
+  "snapshotId": "20260811T015121Z-7206e5e0cacc",
+  "catalogSha256": "7abf83ee7f939e83f2f802f7cb068b8b7be8b2d987590e4c0987926d3a74e1d4",
+  "gameVersion": "1.6.15",
+  "requestedImages": 1790,
+  "foundImages": 1790,
+  "pages": {
+    "1597": {
+      "title": "《热带鱼 173》",
+      "renderedSha256": "09801d08db20e0b0d784f9563290f3bdab6cb96a43e015f11b0167c1cd27ef48",
+      "subjects": [
+        {
+          "label": "'Tropical Fish 173'.png",
+          "src": "../../assets/b6/b66c64e15d12faa59f9b82e0cbd0e2c49a584823066585d19d9208ce0c21d623.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)1852",
+          "gameName": "《热带鱼 #173》",
+          "gameSpriteIndex": 1852,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "8d3e9c8a36146938d8556db638efea4800f565b1826273e4a27c25c72c5a7fd4",
+          "assetSha256": "b66c64e15d12faa59f9b82e0cbd0e2c49a584823066585d19d9208ce0c21d623",
+          "wikiScale": 3,
+          "width": 32,
+          "height": 20,
+          "subject": {
+            "label": "'Tropical Fish 173'.png",
+            "src": "../../assets/b6/b66c64e15d12faa59f9b82e0cbd0e2c49a584823066585d19d9208ce0c21d623.png"
+          }
+        }
+      ]
+    },
+    "2001": {
+      "title": "丛林贴纸",
+      "renderedSha256": "9b38ffe650dca7e59c4bae2d23b7b1be55fb58d065aae3095355972c927c9a7d",
+      "subjects": [
+        {
+          "label": "Jungle Decal 1.png",
+          "src": "../../assets/ba/baedb150a730b9f536a1186a79de56b0971bbbebcead8376d9793e947b3a743c.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)2627",
+          "gameName": "丛林贴纸",
+          "gameSpriteIndex": 2627,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "0c8c3402f75461f9394de711de993eb8e45d9d1e205a1a4d77fc6bafd161f249",
+          "assetSha256": "baedb150a730b9f536a1186a79de56b0971bbbebcead8376d9793e947b3a743c",
+          "wikiScale": 3,
+          "width": 14,
+          "height": 35,
+          "subject": {
+            "label": "Jungle Decal 1.png",
+            "src": "../../assets/ba/baedb150a730b9f536a1186a79de56b0971bbbebcead8376d9793e947b3a743c.png"
+          }
+        }
+      ]
+    },
+    "1741": {
+      "title": "中树懒骨头",
+      "renderedSha256": "d64cd52dcf95d0e3c7aeb907ef8863169a96407c96046906eedae37928c34b63",
+      "subjects": [
+        {
+          "label": "Sloth Skeleton L.png",
+          "src": "../../assets/9e/9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034.png"
+        },
+        {
+          "label": "Sloth Skeleton M.png",
+          "src": "../../assets/7f/7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126.png"
+        },
+        {
+          "label": "Sloth Skeleton R.png",
+          "src": "../../assets/29/29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)1301",
+          "gameName": "树懒骨架（左）",
+          "gameSpriteIndex": 1301,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "c0f21d33bd9f8f26eb1e1f417c98d284b8a725bced5623dd32332b97b1cf3e97",
+          "assetSha256": "9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 30,
+          "subject": {
+            "label": "Sloth Skeleton L.png",
+            "src": "../../assets/9e/9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034.png"
+          }
+        },
+        {
+          "itemId": "(F)1302",
+          "gameName": "树懒骨架（中）",
+          "gameSpriteIndex": 1302,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "9006de7de1cd3641fffeb87949e73239642f6370de8631d81b75e76319c85151",
+          "assetSha256": "7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 30,
+          "subject": {
+            "label": "Sloth Skeleton M.png",
+            "src": "../../assets/7f/7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126.png"
+          }
+        },
+        {
+          "itemId": "(F)1303",
+          "gameName": "树懒骨架（右）",
+          "gameSpriteIndex": 1303,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "a68e91f53cd0b2ad342bcda4eb5ac0cdad91b9011cc99d0569fb7015cd4e5fe7",
+          "assetSha256": "29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 28,
+          "subject": {
+            "label": "Sloth Skeleton R.png",
+            "src": "../../assets/29/29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a.png"
+          }
+        }
+      ]
+    },
+    "2007": {
+      "title": "云朵贴纸",
+      "renderedSha256": "1c9055d6950c2c4120b7683631a5b6c9ad6c87373471840d7f423728135be263",
+      "subjects": [
+        {
+          "label": "Cloud Decal 1.png",
+          "src": "../../assets/22/22d1cff072e1d93da460525f3184170e1b3f980631769a676f7a9f23e03bc544.png"
+        },
+        {
+          "label": "Cloud Decal 2.png",
+          "src": "../../assets/3e/3ea866e23569dd1dbd6fff3a0677863e35a4cd1303e143eeecaab538ae738464.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)1687",
+          "gameName": "云朵贴纸",
+          "gameSpriteIndex": 1687,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "a153cebf559d2303e0fb33c163e4ded39e6463acfe8d326b32744379ba9e1981",
+          "assetSha256": "22d1cff072e1d93da460525f3184170e1b3f980631769a676f7a9f23e03bc544",
+          "wikiScale": 3,
+          "width": 30,
+          "height": 21,
+          "subject": {
+            "label": "Cloud Decal 1.png",
+            "src": "../../assets/22/22d1cff072e1d93da460525f3184170e1b3f980631769a676f7a9f23e03bc544.png"
+          }
+        },
+        {
+          "itemId": "(F)1692",
+          "gameName": "云朵贴纸",
+          "gameSpriteIndex": 1692,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "1bff186335ef7381f09d7c823e56aa2481b5384fb43504a4409ebfb1bf19cedc",
+          "assetSha256": "3ea866e23569dd1dbd6fff3a0677863e35a4cd1303e143eeecaab538ae738464",
+          "wikiScale": 3,
+          "width": 31,
+          "height": 23,
+          "subject": {
+            "label": "Cloud Decal 2.png",
+            "src": "../../assets/3e/3ea866e23569dd1dbd6fff3a0677863e35a4cd1303e143eeecaab538ae738464.png"
+          }
+        }
+      ]
+    },
+    "2165": {
+      "title": "双人床",
+      "renderedSha256": "421267c21a27243298426ae25585f28e19624dad593971893346c1262f9e0c21",
+      "subjects": [
+        {
+          "label": "Double Bed.png",
+          "src": "../../assets/e8/e81a798500a94bc8b7a76dcefc7f324da55a6caed8d1912bd19d7a25d7b0533e.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)2052",
+          "gameName": "双人床",
+          "gameSpriteIndex": 2052,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "abd4b7c24f1a3d7d26829deb8fb4e1a2c365d47323d9d09449a4a09cf4155636",
+          "assetSha256": "e81a798500a94bc8b7a76dcefc7f324da55a6caed8d1912bd19d7a25d7b0533e",
+          "wikiScale": 2,
+          "width": 48,
+          "height": 55,
+          "subject": {
+            "label": "Double Bed.png",
+            "src": "../../assets/e8/e81a798500a94bc8b7a76dcefc7f324da55a6caed8d1912bd19d7a25d7b0533e.png"
+          }
+        }
+      ]
+    },
+    "1320": {
+      "title": "史莱姆蛋",
+      "renderedSha256": "fa00fb13b45005b9ccfc49ccd97bfd13a929eee2ef18bfbfbf3b6b3cb060d781",
+      "subjects": [
+        {
+          "label": "Green Slime Egg.png",
+          "src": "../../assets/3f/3f48fe646b65962c44e7a417ca8b3eabbd9418b87384d79b65cf128c69caa8fb.png"
+        },
+        {
+          "label": "Blue Slime Egg.png",
+          "src": "../../assets/f6/f6abec0709244f9b5e7df5b88a567202d435848baad8964a2cb46094469aaece.png"
+        },
+        {
+          "label": "Red Slime Egg.png",
+          "src": "../../assets/f5/f590bd7fdb1a4d485d60d293e8fe6703be6b1f5bafab1341af2a8bc8410b361d.png"
+        },
+        {
+          "label": "Purple Slime Egg.png",
+          "src": "../../assets/b2/b244cbba6fbfd3d61a0888016286777ee8375d752499b485456a3f311376ddfd.png"
+        },
+        {
+          "label": "Tiger Slime Egg.png",
+          "src": "../../assets/cc/cc6922d4dbc2fcb514c191cd1aa6e86afd13259411e6eb06acae7083293d7c22.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(O)680",
+          "gameName": "绿色史莱姆蛋",
+          "gameSpriteIndex": 680,
+          "gameTextureName": "Maps\\springobjects",
+          "pixelSha256": "2ac9ed32cac4e2f41101ce69bfe0c300f6dbf2a64370aaa33435e26bccf5aa81",
+          "assetSha256": "3f48fe646b65962c44e7a417ca8b3eabbd9418b87384d79b65cf128c69caa8fb",
+          "wikiScale": 3,
+          "width": 14,
+          "height": 13,
+          "subject": {
+            "label": "Green Slime Egg.png",
+            "src": "../../assets/3f/3f48fe646b65962c44e7a417ca8b3eabbd9418b87384d79b65cf128c69caa8fb.png"
+          }
+        },
+        {
+          "itemId": "(O)413",
+          "gameName": "蓝色史莱姆蛋",
+          "gameSpriteIndex": 413,
+          "gameTextureName": "Maps\\springobjects",
+          "pixelSha256": "b2d9bc38071fc895e454b98dcaebce6e45bdf2387aa7513bb9d17e7a063ddd54",
+          "assetSha256": "f6abec0709244f9b5e7df5b88a567202d435848baad8964a2cb46094469aaece",
+          "wikiScale": 3,
+          "width": 14,
+          "height": 13,
+          "subject": {
+            "label": "Blue Slime Egg.png",
+            "src": "../../assets/f6/f6abec0709244f9b5e7df5b88a567202d435848baad8964a2cb46094469aaece.png"
+          }
+        },
+        {
+          "itemId": "(O)437",
+          "gameName": "红色史莱姆蛋",
+          "gameSpriteIndex": 437,
+          "gameTextureName": "Maps\\springobjects",
+          "pixelSha256": "0fee0448eb7b40f69429a4fb2468159f869e153860ccba0406903b2789149b4a",
+          "assetSha256": "f590bd7fdb1a4d485d60d293e8fe6703be6b1f5bafab1341af2a8bc8410b361d",
+          "wikiScale": 3,
+          "width": 14,
+          "height": 13,
+          "subject": {
+            "label": "Red Slime Egg.png",
+            "src": "../../assets/f5/f590bd7fdb1a4d485d60d293e8fe6703be6b1f5bafab1341af2a8bc8410b361d.png"
+          }
+        },
+        {
+          "itemId": "(O)439",
+          "gameName": "紫色史莱姆蛋",
+          "gameSpriteIndex": 439,
+          "gameTextureName": "Maps\\springobjects",
+          "pixelSha256": "83f586716626ed4801c9f26454d7d41251d6af4ae26ffcbe5837e81ba2dd9ceb",
+          "assetSha256": "b244cbba6fbfd3d61a0888016286777ee8375d752499b485456a3f311376ddfd",
+          "wikiScale": 3,
+          "width": 14,
+          "height": 13,
+          "subject": {
+            "label": "Purple Slime Egg.png",
+            "src": "../../assets/b2/b244cbba6fbfd3d61a0888016286777ee8375d752499b485456a3f311376ddfd.png"
+          }
+        }
+      ]
+    },
+    "1742": {
+      "title": "右树懒骨头",
+      "renderedSha256": "3ecf550a896bb46d27c0c2a8c3a2a73699588bd18eb25e6f42d235c60ef1670b",
+      "subjects": [
+        {
+          "label": "Sloth Skeleton L.png",
+          "src": "../../assets/9e/9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034.png"
+        },
+        {
+          "label": "Sloth Skeleton M.png",
+          "src": "../../assets/7f/7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126.png"
+        },
+        {
+          "label": "Sloth Skeleton R.png",
+          "src": "../../assets/29/29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)1301",
+          "gameName": "树懒骨架（左）",
+          "gameSpriteIndex": 1301,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "c0f21d33bd9f8f26eb1e1f417c98d284b8a725bced5623dd32332b97b1cf3e97",
+          "assetSha256": "9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 30,
+          "subject": {
+            "label": "Sloth Skeleton L.png",
+            "src": "../../assets/9e/9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034.png"
+          }
+        },
+        {
+          "itemId": "(F)1302",
+          "gameName": "树懒骨架（中）",
+          "gameSpriteIndex": 1302,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "9006de7de1cd3641fffeb87949e73239642f6370de8631d81b75e76319c85151",
+          "assetSha256": "7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 30,
+          "subject": {
+            "label": "Sloth Skeleton M.png",
+            "src": "../../assets/7f/7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126.png"
+          }
+        },
+        {
+          "itemId": "(F)1303",
+          "gameName": "树懒骨架（右）",
+          "gameSpriteIndex": 1303,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "a68e91f53cd0b2ad342bcda4eb5ac0cdad91b9011cc99d0569fb7015cd4e5fe7",
+          "assetSha256": "29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 28,
+          "subject": {
+            "label": "Sloth Skeleton R.png",
+            "src": "../../assets/29/29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a.png"
+          }
+        }
+      ]
+    },
+    "2058": {
+      "title": "圆木镶板",
+      "renderedSha256": "8b33db92a71b21ff87f53b5ceff49cf9ccbef0ef330b04cce4025aecda41f006",
+      "subjects": [
+        {
+          "label": "Log Panel 1.png",
+          "src": "../../assets/e9/e9e95bcaa5444b123e86b345112b0b4a1ba2379380a8d12abd9b03af1e54cef4.png"
+        },
+        {
+          "label": "Log Panel 2.png",
+          "src": "../../assets/66/6618d664d88975b0f9779799d2a0c021eb09612617af52e5159b80142615ec15.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)2635",
+          "gameName": "圆木镶板",
+          "gameSpriteIndex": 2635,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "72a76f90bba6a3a671386c90372e0747e00b78f5f06739ee47132122c5a2de4a",
+          "assetSha256": "e9e95bcaa5444b123e86b345112b0b4a1ba2379380a8d12abd9b03af1e54cef4",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 48,
+          "subject": {
+            "label": "Log Panel 1.png",
+            "src": "../../assets/e9/e9e95bcaa5444b123e86b345112b0b4a1ba2379380a8d12abd9b03af1e54cef4.png"
+          }
+        },
+        {
+          "itemId": "(F)2636",
+          "gameName": "圆木镶板",
+          "gameSpriteIndex": 2636,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "9405617a5af119ccb9405e8af48164a7bb4f8f16c12763b938e1a4fe5263271e",
+          "assetSha256": "6618d664d88975b0f9779799d2a0c021eb09612617af52e5159b80142615ec15",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 48,
+          "subject": {
+            "label": "Log Panel 2.png",
+            "src": "../../assets/66/6618d664d88975b0f9779799d2a0c021eb09612617af52e5159b80142615ec15.png"
+          }
+        }
+      ]
+    },
+    "2136": {
+      "title": "地板分隔条",
+      "renderedSha256": "ce2ecdf816c773fd518b57aee5b925a84f199569e4f8275b5fae75185dc2a791",
+      "subjects": [
+        {
+          "label": "Floor Divider R 1.png",
+          "src": "../../assets/39/39905e21101bb0fcad4be1c8489eaf293f58d8aac82c6fe485428002e23f97a0.png"
+        },
+        {
+          "label": "Floor Divider L 1.png",
+          "src": "../../assets/93/93f8ed40e396da32ecdfbfebdf4e9711e4d4c76401ad83b9d4faf099e17c21ec.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)2637",
+          "gameName": "地板分隔条（右）",
+          "gameSpriteIndex": 2637,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "a56ac9e6ed21a80443c5d43c0e02494d788a66b247fa60b12fdb0856bb24db10",
+          "assetSha256": "39905e21101bb0fcad4be1c8489eaf293f58d8aac82c6fe485428002e23f97a0",
+          "wikiScale": 3,
+          "width": 6,
+          "height": 20,
+          "subject": {
+            "label": "Floor Divider R 1.png",
+            "src": "../../assets/39/39905e21101bb0fcad4be1c8489eaf293f58d8aac82c6fe485428002e23f97a0.png"
+          }
+        },
+        {
+          "itemId": "(F)2638",
+          "gameName": "地板分隔条（左）",
+          "gameSpriteIndex": 2638,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "fb565ffd91ba4d3a0dd66440aef48ff5480c1b71edb99f5173b84f389da3d3a3",
+          "assetSha256": "93f8ed40e396da32ecdfbfebdf4e9711e4d4c76401ad83b9d4faf099e17c21ec",
+          "wikiScale": 3,
+          "width": 6,
+          "height": 20,
+          "subject": {
+            "label": "Floor Divider L 1.png",
+            "src": "../../assets/93/93f8ed40e396da32ecdfbfebdf4e9711e4d4c76401ad83b9d4faf099e17c21ec.png"
+          }
+        }
+      ]
+    },
+    "785": {
+      "title": "大鸡蛋",
+      "renderedSha256": "f1cec8926b47251ce1b9bf017fa3f4ad5293caf59c26177e911a11793c644c89",
+      "subjects": [
+        {
+          "label": "Large Egg.png",
+          "src": "../../assets/f7/f711d8a933c2b18dbcecdb83511e240b7e6c85c5b7824f9e9c23bf86bbedbb28.png"
+        },
+        {
+          "label": "Large Brown Egg.png",
+          "src": "../../assets/ec/ecc50838dd76d6ea838128fb7b7c32809efcef7f0e3ca7ce6bd9178e029459d4.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(O)174",
+          "gameName": "大鸡蛋",
+          "gameSpriteIndex": 174,
+          "gameTextureName": "Maps\\springobjects",
+          "pixelSha256": "4876a1d6feed90a7815dfceed7fb0bd8f74f826b9d7c64ca82773355a60c6064",
+          "assetSha256": "f711d8a933c2b18dbcecdb83511e240b7e6c85c5b7824f9e9c23bf86bbedbb28",
+          "wikiScale": 3,
+          "width": 8,
+          "height": 10,
+          "subject": {
+            "label": "Large Egg.png",
+            "src": "../../assets/f7/f711d8a933c2b18dbcecdb83511e240b7e6c85c5b7824f9e9c23bf86bbedbb28.png"
+          }
+        },
+        {
+          "itemId": "(O)182",
+          "gameName": "大鸡蛋",
+          "gameSpriteIndex": 182,
+          "gameTextureName": "Maps\\springobjects",
+          "pixelSha256": "bba2c905090b5b658908a1a631a55b8bb175e68f2c589c18ebff26aef169a8f0",
+          "assetSha256": "ecc50838dd76d6ea838128fb7b7c32809efcef7f0e3ca7ce6bd9178e029459d4",
+          "wikiScale": 3,
+          "width": 8,
+          "height": 10,
+          "subject": {
+            "label": "Large Brown Egg.png",
+            "src": "../../assets/ec/ecc50838dd76d6ea838128fb7b7c32809efcef7f0e3ca7ce6bd9178e029459d4.png"
+          }
+        }
+      ]
+    },
+    "1865": {
+      "title": "天花板垂叶",
+      "renderedSha256": "7c464382f0e41c2b4e421a0f5d563830ad062ffdcfbc18b7347731aa5af2ef99",
+      "subjects": [
+        {
+          "label": "Ceiling Leaves 1.png",
+          "src": "../../assets/f0/f0b81cf44e39f8f133a32d818d3dd423f301f2d125bd0a87b028c8fdfe55d5dd.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)1817",
+          "gameName": "天花板垂叶",
+          "gameSpriteIndex": 1817,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "8417785d30f519e9caadbd6bff7c33d54164219051697baaf92e27a32727d825",
+          "assetSha256": "f0b81cf44e39f8f133a32d818d3dd423f301f2d125bd0a87b028c8fdfe55d5dd",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 16,
+          "subject": {
+            "label": "Ceiling Leaves 1.png",
+            "src": "../../assets/f0/f0b81cf44e39f8f133a32d818d3dd423f301f2d125bd0a87b028c8fdfe55d5dd.png"
+          }
+        }
+      ]
+    },
+    "2054": {
+      "title": "家居植物",
+      "renderedSha256": "c17a23152ba4485be93e646e9bfe8074063c9aae7bd6407d645e2c96f15694f1",
+      "subjects": [
+        {
+          "label": "House Plant.png",
+          "src": "../../assets/91/916637e2236736d733a974ae6147e5dd73e006a21d0f227ffd9911492983f486.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)1376",
+          "gameName": "家居植物",
+          "gameSpriteIndex": 1376,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "3d049c4c0de2dd21fc0d205040fb86e34a2274cf02797ab4982b03a87b59ce6d",
+          "assetSha256": "916637e2236736d733a974ae6147e5dd73e006a21d0f227ffd9911492983f486",
+          "wikiScale": 3,
+          "width": 15,
+          "height": 32,
+          "subject": {
+            "label": "House Plant.png",
+            "src": "../../assets/91/916637e2236736d733a974ae6147e5dd73e006a21d0f227ffd9911492983f486.png"
+          }
+        }
+      ]
+    },
+    "1740": {
+      "title": "左倾树懒骨头",
+      "renderedSha256": "8c6dc3ea498b00bb43d8d4d5e41de4f732c9ff4c268f3dee12fb0d965cb5f941",
+      "subjects": [
+        {
+          "label": "Sloth Skeleton L.png",
+          "src": "../../assets/9e/9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034.png"
+        },
+        {
+          "label": "Sloth Skeleton M.png",
+          "src": "../../assets/7f/7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126.png"
+        },
+        {
+          "label": "Sloth Skeleton R.png",
+          "src": "../../assets/29/29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)1301",
+          "gameName": "树懒骨架（左）",
+          "gameSpriteIndex": 1301,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "c0f21d33bd9f8f26eb1e1f417c98d284b8a725bced5623dd32332b97b1cf3e97",
+          "assetSha256": "9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 30,
+          "subject": {
+            "label": "Sloth Skeleton L.png",
+            "src": "../../assets/9e/9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034.png"
+          }
+        },
+        {
+          "itemId": "(F)1302",
+          "gameName": "树懒骨架（中）",
+          "gameSpriteIndex": 1302,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "9006de7de1cd3641fffeb87949e73239642f6370de8631d81b75e76319c85151",
+          "assetSha256": "7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 30,
+          "subject": {
+            "label": "Sloth Skeleton M.png",
+            "src": "../../assets/7f/7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126.png"
+          }
+        },
+        {
+          "itemId": "(F)1303",
+          "gameName": "树懒骨架（右）",
+          "gameSpriteIndex": 1303,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "a68e91f53cd0b2ad342bcda4eb5ac0cdad91b9011cc99d0569fb7015cd4e5fe7",
+          "assetSha256": "29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 28,
+          "subject": {
+            "label": "Sloth Skeleton R.png",
+            "src": "../../assets/29/29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a.png"
+          }
+        }
+      ]
+    },
+    "1551": {
+      "title": "树懒骨架",
+      "renderedSha256": "581b3c5de460ba59df8f4ce4edc7ba9bc07d0d9c6878630c8dcbf925f399bca7",
+      "subjects": [
+        {
+          "label": "Sloth Skeleton L.png",
+          "src": "../../assets/9e/9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034.png"
+        },
+        {
+          "label": "Sloth Skeleton M.png",
+          "src": "../../assets/7f/7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126.png"
+        },
+        {
+          "label": "Sloth Skeleton R.png",
+          "src": "../../assets/29/29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)1301",
+          "gameName": "树懒骨架（左）",
+          "gameSpriteIndex": 1301,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "c0f21d33bd9f8f26eb1e1f417c98d284b8a725bced5623dd32332b97b1cf3e97",
+          "assetSha256": "9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 30,
+          "subject": {
+            "label": "Sloth Skeleton L.png",
+            "src": "../../assets/9e/9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034.png"
+          }
+        },
+        {
+          "itemId": "(F)1302",
+          "gameName": "树懒骨架（中）",
+          "gameSpriteIndex": 1302,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "9006de7de1cd3641fffeb87949e73239642f6370de8631d81b75e76319c85151",
+          "assetSha256": "7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 30,
+          "subject": {
+            "label": "Sloth Skeleton M.png",
+            "src": "../../assets/7f/7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126.png"
+          }
+        },
+        {
+          "itemId": "(F)1303",
+          "gameName": "树懒骨架（右）",
+          "gameSpriteIndex": 1303,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "a68e91f53cd0b2ad342bcda4eb5ac0cdad91b9011cc99d0569fb7015cd4e5fe7",
+          "assetSha256": "29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 28,
+          "subject": {
+            "label": "Sloth Skeleton R.png",
+            "src": "../../assets/29/29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a.png"
+          }
+        }
+      ]
+    },
+    "1912": {
+      "title": "树懒骨架（中）",
+      "renderedSha256": "8a144579a44d6e57d0ee2684e81450e346ccf551e22a514ddedbf7fd248a5092",
+      "subjects": [
+        {
+          "label": "Sloth Skeleton L.png",
+          "src": "../../assets/9e/9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034.png"
+        },
+        {
+          "label": "Sloth Skeleton M.png",
+          "src": "../../assets/7f/7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126.png"
+        },
+        {
+          "label": "Sloth Skeleton R.png",
+          "src": "../../assets/29/29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)1301",
+          "gameName": "树懒骨架（左）",
+          "gameSpriteIndex": 1301,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "c0f21d33bd9f8f26eb1e1f417c98d284b8a725bced5623dd32332b97b1cf3e97",
+          "assetSha256": "9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 30,
+          "subject": {
+            "label": "Sloth Skeleton L.png",
+            "src": "../../assets/9e/9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034.png"
+          }
+        },
+        {
+          "itemId": "(F)1302",
+          "gameName": "树懒骨架（中）",
+          "gameSpriteIndex": 1302,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "9006de7de1cd3641fffeb87949e73239642f6370de8631d81b75e76319c85151",
+          "assetSha256": "7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 30,
+          "subject": {
+            "label": "Sloth Skeleton M.png",
+            "src": "../../assets/7f/7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126.png"
+          }
+        },
+        {
+          "itemId": "(F)1303",
+          "gameName": "树懒骨架（右）",
+          "gameSpriteIndex": 1303,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "a68e91f53cd0b2ad342bcda4eb5ac0cdad91b9011cc99d0569fb7015cd4e5fe7",
+          "assetSha256": "29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 28,
+          "subject": {
+            "label": "Sloth Skeleton R.png",
+            "src": "../../assets/29/29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a.png"
+          }
+        }
+      ]
+    },
+    "1911": {
+      "title": "树懒骨架（右）",
+      "renderedSha256": "8ea1f9b99115aff24287e584bebd97d8ab45a043b3e575922c2bab92f68a77a3",
+      "subjects": [
+        {
+          "label": "Sloth Skeleton L.png",
+          "src": "../../assets/9e/9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034.png"
+        },
+        {
+          "label": "Sloth Skeleton M.png",
+          "src": "../../assets/7f/7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126.png"
+        },
+        {
+          "label": "Sloth Skeleton R.png",
+          "src": "../../assets/29/29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)1301",
+          "gameName": "树懒骨架（左）",
+          "gameSpriteIndex": 1301,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "c0f21d33bd9f8f26eb1e1f417c98d284b8a725bced5623dd32332b97b1cf3e97",
+          "assetSha256": "9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 30,
+          "subject": {
+            "label": "Sloth Skeleton L.png",
+            "src": "../../assets/9e/9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034.png"
+          }
+        },
+        {
+          "itemId": "(F)1302",
+          "gameName": "树懒骨架（中）",
+          "gameSpriteIndex": 1302,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "9006de7de1cd3641fffeb87949e73239642f6370de8631d81b75e76319c85151",
+          "assetSha256": "7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 30,
+          "subject": {
+            "label": "Sloth Skeleton M.png",
+            "src": "../../assets/7f/7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126.png"
+          }
+        },
+        {
+          "itemId": "(F)1303",
+          "gameName": "树懒骨架（右）",
+          "gameSpriteIndex": 1303,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "a68e91f53cd0b2ad342bcda4eb5ac0cdad91b9011cc99d0569fb7015cd4e5fe7",
+          "assetSha256": "29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 28,
+          "subject": {
+            "label": "Sloth Skeleton R.png",
+            "src": "../../assets/29/29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a.png"
+          }
+        }
+      ]
+    },
+    "1910": {
+      "title": "树懒骨架（左）",
+      "renderedSha256": "3d7cc61bd9b0aaf1fcb7c5d68bce21daf93ab566f1fb14cb9d5cf045e1922611",
+      "subjects": [
+        {
+          "label": "Sloth Skeleton L.png",
+          "src": "../../assets/9e/9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034.png"
+        },
+        {
+          "label": "Sloth Skeleton M.png",
+          "src": "../../assets/7f/7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126.png"
+        },
+        {
+          "label": "Sloth Skeleton R.png",
+          "src": "../../assets/29/29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)1301",
+          "gameName": "树懒骨架（左）",
+          "gameSpriteIndex": 1301,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "c0f21d33bd9f8f26eb1e1f417c98d284b8a725bced5623dd32332b97b1cf3e97",
+          "assetSha256": "9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 30,
+          "subject": {
+            "label": "Sloth Skeleton L.png",
+            "src": "../../assets/9e/9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034.png"
+          }
+        },
+        {
+          "itemId": "(F)1302",
+          "gameName": "树懒骨架（中）",
+          "gameSpriteIndex": 1302,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "9006de7de1cd3641fffeb87949e73239642f6370de8631d81b75e76319c85151",
+          "assetSha256": "7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 30,
+          "subject": {
+            "label": "Sloth Skeleton M.png",
+            "src": "../../assets/7f/7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126.png"
+          }
+        },
+        {
+          "itemId": "(F)1303",
+          "gameName": "树懒骨架（右）",
+          "gameSpriteIndex": 1303,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "a68e91f53cd0b2ad342bcda4eb5ac0cdad91b9011cc99d0569fb7015cd4e5fe7",
+          "assetSha256": "29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 28,
+          "subject": {
+            "label": "Sloth Skeleton R.png",
+            "src": "../../assets/29/29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a.png"
+          }
+        }
+      ]
+    },
+    "949": {
+      "title": "树懒骷髅",
+      "renderedSha256": "b0b96f58249041d1afda11237910884e26f4dedac536f3d0a655d18eed0a7f35",
+      "subjects": [
+        {
+          "label": "Sloth Skeleton L.png",
+          "src": "../../assets/9e/9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034.png"
+        },
+        {
+          "label": "Sloth Skeleton M.png",
+          "src": "../../assets/7f/7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126.png"
+        },
+        {
+          "label": "Sloth Skeleton R.png",
+          "src": "../../assets/29/29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)1301",
+          "gameName": "树懒骨架（左）",
+          "gameSpriteIndex": 1301,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "c0f21d33bd9f8f26eb1e1f417c98d284b8a725bced5623dd32332b97b1cf3e97",
+          "assetSha256": "9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 30,
+          "subject": {
+            "label": "Sloth Skeleton L.png",
+            "src": "../../assets/9e/9e24252658ca51c8dc1b683cb029cb57c8e112ab2090204fa0f402238b29d034.png"
+          }
+        },
+        {
+          "itemId": "(F)1302",
+          "gameName": "树懒骨架（中）",
+          "gameSpriteIndex": 1302,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "9006de7de1cd3641fffeb87949e73239642f6370de8631d81b75e76319c85151",
+          "assetSha256": "7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 30,
+          "subject": {
+            "label": "Sloth Skeleton M.png",
+            "src": "../../assets/7f/7f944d06c2ebc8d60623ca9814cffee03b7b594f72d8d33ae8c8c93151746126.png"
+          }
+        },
+        {
+          "itemId": "(F)1303",
+          "gameName": "树懒骨架（右）",
+          "gameSpriteIndex": 1303,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "a68e91f53cd0b2ad342bcda4eb5ac0cdad91b9011cc99d0569fb7015cd4e5fe7",
+          "assetSha256": "29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 28,
+          "subject": {
+            "label": "Sloth Skeleton R.png",
+            "src": "../../assets/29/29ce34854749ecbb04fbeba5461e6c62822600e450efc21bd23c810a1543584a.png"
+          }
+        }
+      ]
+    },
+    "3216": {
+      "title": "树桩火炬（装饰）",
+      "renderedSha256": "cf3e00613495192596637fd6fc666e395df5025d665f8d73a30bbca9b63c08e9",
+      "subjects": [
+        {
+          "label": "Stump Torch.png",
+          "src": "../../assets/7c/7c731dae5592029cb904f71c243630277a9fa004b065ce43f4b19554b37c26eb.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)2398",
+          "gameName": "树桩火炬",
+          "gameSpriteIndex": 2398,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "7bd5305479058e6cfe48fba4e3b7dcfb81bf80a43461c33d56e7e9b22ab1391e",
+          "assetSha256": "7c731dae5592029cb904f71c243630277a9fa004b065ce43f4b19554b37c26eb",
+          "wikiScale": 3,
+          "width": 15,
+          "height": 31,
+          "subject": {
+            "label": "Stump Torch.png",
+            "src": "../../assets/7c/7c731dae5592029cb904f71c243630277a9fa004b065ce43f4b19554b37c26eb.png"
+          }
+        }
+      ]
+    },
+    "2603": {
+      "title": "棕色蛋",
+      "renderedSha256": "7ed143472354a4bab00c0212d9f08c488e7c049b89493378f17690af2d094fb0",
+      "subjects": [
+        {
+          "label": "Egg.png",
+          "src": "../../assets/dc/dc6e1f986e32446f3ad8eaef62e852d9308ec0ace0dfcfd231f4e53e61d78110.png"
+        },
+        {
+          "label": "Brown Egg.png",
+          "src": "../../assets/d9/d94d5df95a7a80c429f968a1eb2dff02cb0292347b319908105e7126b80d4307.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(O)176",
+          "gameName": "蛋",
+          "gameSpriteIndex": 176,
+          "gameTextureName": "Maps\\springobjects",
+          "pixelSha256": "81e31b5cb9f52abc23e804d4b41cfe04164a971b1d2dfe739d36369bd134edba",
+          "assetSha256": "dc6e1f986e32446f3ad8eaef62e852d9308ec0ace0dfcfd231f4e53e61d78110",
+          "wikiScale": 3,
+          "width": 6,
+          "height": 8,
+          "subject": {
+            "label": "Egg.png",
+            "src": "../../assets/dc/dc6e1f986e32446f3ad8eaef62e852d9308ec0ace0dfcfd231f4e53e61d78110.png"
+          }
+        },
+        {
+          "itemId": "(O)180",
+          "gameName": "蛋",
+          "gameSpriteIndex": 180,
+          "gameTextureName": "Maps\\springobjects",
+          "pixelSha256": "6dda7b55b6c71cff98e62c802f973a1fbb79f233ef5b7231d675cb1b04b2d15b",
+          "assetSha256": "d94d5df95a7a80c429f968a1eb2dff02cb0292347b319908105e7126b80d4307",
+          "wikiScale": 3,
+          "width": 6,
+          "height": 8,
+          "subject": {
+            "label": "Brown Egg.png",
+            "src": "../../assets/d9/d94d5df95a7a80c429f968a1eb2dff02cb0292347b319908105e7126b80d4307.png"
+          }
+        }
+      ]
+    },
+    "862": {
+      "title": "热带鱼 173",
+      "renderedSha256": "ac59a599def41cffe7358b0266ddcae30d95676775da4658788389e5f156fc58",
+      "subjects": [
+        {
+          "label": "'Tropical Fish 173'.png",
+          "src": "../../assets/b6/b66c64e15d12faa59f9b82e0cbd0e2c49a584823066585d19d9208ce0c21d623.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)1852",
+          "gameName": "《热带鱼 #173》",
+          "gameSpriteIndex": 1852,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "8d3e9c8a36146938d8556db638efea4800f565b1826273e4a27c25c72c5a7fd4",
+          "assetSha256": "b66c64e15d12faa59f9b82e0cbd0e2c49a584823066585d19d9208ce0c21d623",
+          "wikiScale": 3,
+          "width": 32,
+          "height": 20,
+          "subject": {
+            "label": "'Tropical Fish 173'.png",
+            "src": "../../assets/b6/b66c64e15d12faa59f9b82e0cbd0e2c49a584823066585d19d9208ce0c21d623.png"
+          }
+        }
+      ]
+    },
+    "2763": {
+      "title": "熏鱼",
+      "renderedSha256": "33122b1a95b578e88c28fa2ec0b1045793521e359df57e4fad732fc91070f53a",
+      "subjects": [
+        {
+          "label": "Smoked Fish.png",
+          "src": "../../assets/ac/ac23018256156d69cc0b8cfc3d5714640e316724c8bf9065cafde73eaea6c96b.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(O)SmokedFish",
+          "gameName": "Smoked",
+          "gameSpriteIndex": 15,
+          "gameTextureName": "TileSheets\\Objects_2",
+          "pixelSha256": "e4f5b515591b787ef243810a0d8e9c8080efd14d2be4c2d361864ca02c6fd0ad",
+          "assetSha256": "ac23018256156d69cc0b8cfc3d5714640e316724c8bf9065cafde73eaea6c96b",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 16,
+          "subject": {
+            "label": "Smoked Fish.png",
+            "src": "../../assets/ac/ac23018256156d69cc0b8cfc3d5714640e316724c8bf9065cafde73eaea6c96b.png"
+          }
+        }
+      ]
+    },
+    "1242": {
+      "title": "直立的晶洞",
+      "renderedSha256": "b95b036d8b91fdf147048729585439271066380f04d9a4c98c2258906cfef38d",
+      "subjects": [
+        {
+          "label": "Standing Geode.png",
+          "src": "../../assets/d8/d874c6313ce2cd6052f07c8db9479b0574baf48ad0f063160e8283e2064e40a8.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)1298",
+          "gameName": "直立的晶洞",
+          "gameSpriteIndex": 1298,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "5ddaa64e6c44b3b6c46173e91772eec61e0e38b849fe68905532086b384dc0ee",
+          "assetSha256": "d874c6313ce2cd6052f07c8db9479b0574baf48ad0f063160e8283e2064e40a8",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 32,
+          "subject": {
+            "label": "Standing Geode.png",
+            "src": "../../assets/d8/d874c6313ce2cd6052f07c8db9479b0574baf48ad0f063160e8283e2064e40a8.png"
+          }
+        }
+      ]
+    },
+    "1253": {
+      "title": "腐烂的植物",
+      "renderedSha256": "fa53e880b9fbc6bf4675f8900a0d35b1ff8fc30eb0375091259a7cbda9306c8e",
+      "subjects": [
+        {
+          "label": "Rotten Plant.png",
+          "src": "../../assets/84/84cd08093858b358ce7aa3123e804d673d418f5fb45179172692c4010e1ef0e2.png"
+        },
+        {
+          "label": "Rotten Plant 2.png",
+          "src": "../../assets/14/145fd7f70fdaa88bac73327e40c15674ac0209cf0528db8826a8304cdc62fe4a.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(O)748",
+          "gameName": "腐烂的植物",
+          "gameSpriteIndex": 748,
+          "gameTextureName": "Maps\\springobjects",
+          "pixelSha256": "761a102b106deb9becb08616f59fbdd39a42405f99b2cfb722f26ab2dafc2fce",
+          "assetSha256": "84cd08093858b358ce7aa3123e804d673d418f5fb45179172692c4010e1ef0e2",
+          "wikiScale": 3,
+          "width": 15,
+          "height": 13,
+          "subject": {
+            "label": "Rotten Plant.png",
+            "src": "../../assets/84/84cd08093858b358ce7aa3123e804d673d418f5fb45179172692c4010e1ef0e2.png"
+          }
+        },
+        {
+          "itemId": "(O)747",
+          "gameName": "腐烂的植物",
+          "gameSpriteIndex": 747,
+          "gameTextureName": "Maps\\springobjects",
+          "pixelSha256": "fdb1b1605c9237bc55694d74b309b5e9be92cb54e71b9b58f9bf447cfd96b21c",
+          "assetSha256": "145fd7f70fdaa88bac73327e40c15674ac0209cf0528db8826a8304cdc62fe4a",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 15,
+          "subject": {
+            "label": "Rotten Plant 2.png",
+            "src": "../../assets/14/145fd7f70fdaa88bac73327e40c15674ac0209cf0528db8826a8304cdc62fe4a.png"
+          }
+        }
+      ]
+    },
+    "319": {
+      "title": "蛋",
+      "renderedSha256": "58dee4e9dea7453682e01701402c423b8d998ff8b3e41f5e8ecf1c39bc2a2d8c",
+      "subjects": [
+        {
+          "label": "Egg.png",
+          "src": "../../assets/dc/dc6e1f986e32446f3ad8eaef62e852d9308ec0ace0dfcfd231f4e53e61d78110.png"
+        },
+        {
+          "label": "Brown Egg.png",
+          "src": "../../assets/d9/d94d5df95a7a80c429f968a1eb2dff02cb0292347b319908105e7126b80d4307.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(O)176",
+          "gameName": "蛋",
+          "gameSpriteIndex": 176,
+          "gameTextureName": "Maps\\springobjects",
+          "pixelSha256": "81e31b5cb9f52abc23e804d4b41cfe04164a971b1d2dfe739d36369bd134edba",
+          "assetSha256": "dc6e1f986e32446f3ad8eaef62e852d9308ec0ace0dfcfd231f4e53e61d78110",
+          "wikiScale": 3,
+          "width": 6,
+          "height": 8,
+          "subject": {
+            "label": "Egg.png",
+            "src": "../../assets/dc/dc6e1f986e32446f3ad8eaef62e852d9308ec0ace0dfcfd231f4e53e61d78110.png"
+          }
+        },
+        {
+          "itemId": "(O)180",
+          "gameName": "蛋",
+          "gameSpriteIndex": 180,
+          "gameTextureName": "Maps\\springobjects",
+          "pixelSha256": "6dda7b55b6c71cff98e62c802f973a1fbb79f233ef5b7231d675cb1b04b2d15b",
+          "assetSha256": "d94d5df95a7a80c429f968a1eb2dff02cb0292347b319908105e7126b80d4307",
+          "wikiScale": 3,
+          "width": 6,
+          "height": 8,
+          "subject": {
+            "label": "Brown Egg.png",
+            "src": "../../assets/d9/d94d5df95a7a80c429f968a1eb2dff02cb0292347b319908105e7126b80d4307.png"
+          }
+        }
+      ]
+    },
+    "3166": {
+      "title": "装饰门",
+      "renderedSha256": "b2fb9f5734109e9a642d7b9c70c93b2faf80224ea219de8a82cd8e3b5559d378",
+      "subjects": [
+        {
+          "label": "Decorative Door 1.png",
+          "src": "../../assets/e9/e959b0c4e88de0ab5de64efc870f323cb9adc1a31bda3ea9633459cfea304bf1.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)DecorativeDoor1",
+          "gameName": "装饰门",
+          "gameSpriteIndex": 0,
+          "gameTextureName": "TileSheets\\furniture_3",
+          "pixelSha256": "781d986208eed60510b33160dbafc943796eb4af9d45bfd2ada8a7a03c96ccc5",
+          "assetSha256": "e959b0c4e88de0ab5de64efc870f323cb9adc1a31bda3ea9633459cfea304bf1",
+          "wikiScale": 3,
+          "width": 27,
+          "height": 36,
+          "subject": {
+            "label": "Decorative Door 1.png",
+            "src": "../../assets/e9/e959b0c4e88de0ab5de64efc870f323cb9adc1a31bda3ea9633459cfea304bf1.png"
+          }
+        }
+      ]
+    },
+    "590": {
+      "title": "诡异玩偶（绿）",
+      "renderedSha256": "eeab0c39f789cc4efe2922f09854cbc127a91b5c2c59e6622e5d7be678029f09",
+      "subjects": [
+        {
+          "label": "Strange Doll (green).png",
+          "src": "../../assets/4a/4a2d2769137ee772b3508956a6b121c6a5bdfa65c8321dfc031e3b1c3fb712dc.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(O)126",
+          "gameName": "诡异玩偶",
+          "gameSpriteIndex": 126,
+          "gameTextureName": "Maps\\springobjects",
+          "pixelSha256": "02ac406c3563f13b4b9f1152c816ebd5ef0fb269d170b5c64b6059103d8b1ac6",
+          "assetSha256": "4a2d2769137ee772b3508956a6b121c6a5bdfa65c8321dfc031e3b1c3fb712dc",
+          "wikiScale": 3,
+          "width": 12,
+          "height": 16,
+          "subject": {
+            "label": "Strange Doll (green).png",
+            "src": "../../assets/4a/4a2d2769137ee772b3508956a6b121c6a5bdfa65c8321dfc031e3b1c3fb712dc.png"
+          }
+        }
+      ]
+    },
+    "591": {
+      "title": "诡异玩偶（黄）",
+      "renderedSha256": "9729e725183a59df4c48846ee3bbb75b845e14895442e0ebe2e0a1ba2fed742d",
+      "subjects": [
+        {
+          "label": "Strange Doll (yellow).png",
+          "src": "../../assets/49/49980e1eb1f5beb7ba8e2173a68fdb6cccb8b837253d251af947ae233a9a002c.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(O)127",
+          "gameName": "诡异玩偶",
+          "gameSpriteIndex": 127,
+          "gameTextureName": "Maps\\springobjects",
+          "pixelSha256": "89f47101167c2e7d72ea1e106e8b797cd38731bab437fa66c45bbca80bd81e33",
+          "assetSha256": "49980e1eb1f5beb7ba8e2173a68fdb6cccb8b837253d251af947ae233a9a002c",
+          "wikiScale": 3,
+          "width": 12,
+          "height": 16,
+          "subject": {
+            "label": "Strange Doll (yellow).png",
+            "src": "../../assets/49/49980e1eb1f5beb7ba8e2173a68fdb6cccb8b837253d251af947ae233a9a002c.png"
+          }
+        }
+      ]
+    },
+    "3180": {
+      "title": "酒桌（长）",
+      "renderedSha256": "e874be8aa851eebc2d53ffb1eac46adab623e0dbe30f4c202cfd3cb8ed4b6adc",
+      "subjects": [
+        {
+          "label": "Wine Table.png",
+          "src": "../../assets/64/642b8344268dda777c470a85693bcf51dcc804eb3579e343edca6528733cb2b5.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)WineTable",
+          "gameName": "酒桌",
+          "gameSpriteIndex": 75,
+          "gameTextureName": "TileSheets\\furniture_3",
+          "pixelSha256": "1f05d5c798a1983c3db2a6f5d7e53c167e91e0b28130b6d202bffbf6b8d87bc9",
+          "assetSha256": "642b8344268dda777c470a85693bcf51dcc804eb3579e343edca6528733cb2b5",
+          "wikiScale": 1,
+          "width": 46,
+          "height": 30,
+          "subject": {
+            "label": "Wine Table.png",
+            "src": "../../assets/64/642b8344268dda777c470a85693bcf51dcc804eb3579e343edca6528733cb2b5.png"
+          }
+        }
+      ]
+    },
+    "1638": {
+      "title": "风干太阳花",
+      "renderedSha256": "9564a2254485c289731fe3eece041a5474320d1e169e97cce3febb52528af1d9",
+      "subjects": [
+        {
+          "label": "Dried Sunflowers.png",
+          "src": "../../assets/ae/ae007a257f4147560baa6e25e65313ce3aabdd07cdac0ac0437153b30dc1dfd6.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)1307",
+          "gameName": "风干太阳花",
+          "gameSpriteIndex": 1307,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "3421461b8dda9a3cc96e5f6fe9d64f899e85b8c42e7af6a68687cc86826ae72b",
+          "assetSha256": "ae007a257f4147560baa6e25e65313ce3aabdd07cdac0ac0437153b30dc1dfd6",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 32,
+          "subject": {
+            "label": "Dried Sunflowers.png",
+            "src": "../../assets/ae/ae007a257f4147560baa6e25e65313ce3aabdd07cdac0ac0437153b30dc1dfd6.png"
+          }
+        }
+      ]
+    },
+    "2019": {
+      "title": "餐椅（红）",
+      "renderedSha256": "71d32dd2e1c6bb445575f48fe6c44e3ea0847977bf15d5ea0c4ee02db45c0072",
+      "subjects": [
+        {
+          "label": "Dining Chair (red).png",
+          "src": "../../assets/99/99a02a6d99bed77bb75c7225bbcf18e1f5c60911dadcb9f2af30ea6c969963cf.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)70",
+          "gameName": "餐椅",
+          "gameSpriteIndex": 70,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "0a027bd97770eb84e3b5c9b7b155c36f16eb7507636b9082e0bb03f85b4f015f",
+          "assetSha256": "99a02a6d99bed77bb75c7225bbcf18e1f5c60911dadcb9f2af30ea6c969963cf",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 32,
+          "subject": {
+            "label": "Dining Chair (red).png",
+            "src": "../../assets/99/99a02a6d99bed77bb75c7225bbcf18e1f5c60911dadcb9f2af30ea6c969963cf.png"
+          }
+        }
+      ]
+    },
+    "2020": {
+      "title": "餐椅（黄）",
+      "renderedSha256": "119df04eff3971a17de4f0814a89bb7c98f125edee645f07a3ff5c93d1f3f739",
+      "subjects": [
+        {
+          "label": "Dining Chair (yellow).png",
+          "src": "../../assets/33/3345accbbfdd4eab48f8dc5a99c8ef3cd4ca37e204e1b95b16a95a1b54194256.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)67",
+          "gameName": "餐椅",
+          "gameSpriteIndex": 67,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "e3d4833fb980acce959256d3b0479950840949e446781c98e3d3a5bae80fe93d",
+          "assetSha256": "3345accbbfdd4eab48f8dc5a99c8ef3cd4ca37e204e1b95b16a95a1b54194256",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 32,
+          "subject": {
+            "label": "Dining Chair (yellow).png",
+            "src": "../../assets/33/3345accbbfdd4eab48f8dc5a99c8ef3cd4ca37e204e1b95b16a95a1b54194256.png"
+          }
+        }
+      ]
+    },
+    "871": {
+      "title": "鱼饵（物品）",
+      "renderedSha256": "5db4705583ddf4d986e747bfc61f52c3bf2b45620a2c50eee1b12639ba2b94a6",
+      "subjects": [
+        {
+          "label": "Bait.png",
+          "src": "../../assets/b5/b561f17ace1145ab78b06dde6db5dc2988ce375b5b14f15c3460c25677c1a54d.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(O)685",
+          "gameName": "鱼饵",
+          "gameSpriteIndex": 685,
+          "gameTextureName": "Maps\\springobjects",
+          "pixelSha256": "aee2a4e878b24f65e5276176f22aef1b516023db00ef4031eada4ca6f7018a02",
+          "assetSha256": "b561f17ace1145ab78b06dde6db5dc2988ce375b5b14f15c3460c25677c1a54d",
+          "wikiScale": 3,
+          "width": 13,
+          "height": 13,
+          "subject": {
+            "label": "Bait.png",
+            "src": "../../assets/b5/b561f17ace1145ab78b06dde6db5dc2988ce375b5b14f15c3460c25677c1a54d.png"
+          }
+        }
+      ]
+    },
+    "1241": {
+      "title": "鸡雕像（家具）",
+      "renderedSha256": "995040d5416ac080bed230f047abee051bd742951e409c0d821aed22aa42a330",
+      "subjects": [
+        {
+          "label": "Chicken Statue (furniture).png",
+          "src": "../../assets/b4/b490a9f6ee365bcb5c9b3dbd2da5b132ca841708e577d6b79ae27ae7203f6658.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)1305",
+          "gameName": "鸡雕像",
+          "gameSpriteIndex": 1305,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "8905bd975aeb82dd9840ab9ea3f605f63fcf1ef15a56a905cd40e309608c219b",
+          "assetSha256": "b490a9f6ee365bcb5c9b3dbd2da5b132ca841708e577d6b79ae27ae7203f6658",
+          "wikiScale": 3,
+          "width": 16,
+          "height": 28,
+          "subject": {
+            "label": "Chicken Statue (furniture).png",
+            "src": "../../assets/b4/b490a9f6ee365bcb5c9b3dbd2da5b132ca841708e577d6b79ae27ae7203f6658.png"
+          }
+        }
+      ]
+    },
+    "1716": {
+      "title": "黑曜石花瓶",
+      "renderedSha256": "9cda0b9243868e75170e6565b5c3170113af7e66d9d32cac840d62f09199052a",
+      "subjects": [
+        {
+          "label": "Obsidian Vase.png",
+          "src": "../../assets/f9/f995ae5aaf85f58dcf7145a099c1e116462d0d97b9482657ea561f086f066a17.png"
+        }
+      ],
+      "matches": [
+        {
+          "itemId": "(F)1299",
+          "gameName": "黑曜石花瓶",
+          "gameSpriteIndex": 1299,
+          "gameTextureName": "TileSheets\\furniture",
+          "pixelSha256": "f06fb928e9f0656c5ea3f6d0b6726326b75c5df06090115e2c1f058ab04664d7",
+          "assetSha256": "f995ae5aaf85f58dcf7145a099c1e116462d0d97b9482657ea561f086f066a17",
+          "wikiScale": 3,
+          "width": 15,
+          "height": 25,
+          "subject": {
+            "label": "Obsidian Vase.png",
+            "src": "../../assets/f9/f995ae5aaf85f58dcf7145a099c1e116462d0d97b9482657ea561f086f066a17.png"
+          }
+        }
+      ]
+    }
+  },
+  "diagnosticsCount": 744,
+  "selection": "Primary subject rows only; exact lossless nearest-neighbor pixels; unique among local game catalog; only IDs missing from alpha.7 selected."
+}

@@ -67,7 +67,7 @@ internal sealed partial class LedgerMenu
         if (helpPage && key is Keys.Up or Keys.PageUp) ScrollOptions(key == Keys.PageUp ? -6 : -1);
         return true;
     }
-    private string HelpText => $"如何使用星谷万物簿\n\n按 {session.OpenKey} 打开菜单。点击“箱子库存 / 全部目录”切换列表，按名称或 ID 搜索；点击左侧物品查看百科。\n\n真实取放\n选择箱内物品，输入数量后点“取出到背包”；点击本人背包格后点“存入箱子”。品质可筛选，数量与实例属性保留。空间不足只移动能装下的部分。\n\n独立生成\n房主在“设置”开启生成模式后，选择物品、数量及适用品质，再点“生成到背包”。生成不扣箱内库存，也不会自动补偿取放失败。\n\n联机使用\n房主和使用功能的队友安装同一版本。双方在设置里开启“联机真实取放”，再各自退出到标题重新进入农场。默认关闭，当前仍属实验功能。房主本人的取放不需要这个开关。\n\n离线百科\n本机随包资料已收录 {session.Knowledge.ItemCount:N0} 个物品条目。概览、获取、用途、加工、送礼、关联需求、专属、来源八栏均保留；“尚未覆盖”不等于没有用途。不会判断当前任务或献祭进度。鼠标移到正文上滚动，点“展开阅读”放大；背包也可滚轮翻页。\n\n更新与故障\n更新前退出游戏并保留 config.json，整体替换 ValleyLedger 文件夹。B 与其他 Mod 冲突时可在设置中换快捷键。操作结果不确定时先停止重试，退出到标题后重连核对，不用生成物品补偿。\n\n这是开发预览版；双人并发和断线保存/重连尚未实测。请先在测试农场体验。百科来源、版本与许可在物品“来源”栏目及包内说明中保留。";
+    private string HelpText => $"如何使用星谷万物簿\n\n按 {session.OpenKey} 打开菜单。点击“箱子库存 / 全部目录”切换列表，按名称或 ID 搜索；点击左侧物品查看百科。\n\n真实取放\n选择箱内物品，输入数量后点“取出到背包”；点击本人背包格后点“存入箱子”。品质可筛选，数量与实例属性保留。空间不足只移动能装下的部分。\n\n独立生成\n房主在“设置”开启生成模式后，选择物品、数量及适用品质，再点“生成到背包”。生成不扣箱内库存，也不会自动补偿取放失败。\n\n联机使用\n房主和使用功能的队友安装同一版本。新安装默认开启联机真实取放，无需额外配置。若旧配置已关闭，可在设置中开启并退出到标题重新进入农场。房主本人的取放不依赖这个开关。\n\n离线百科\n本机随包资料已收录 {session.Knowledge.ItemCount:N0} 个物品条目。概览、获取、用途、加工、送礼、关联需求、专属、来源八栏均保留；“尚未覆盖”不等于没有用途。不会判断当前任务或献祭进度。鼠标移到正文上滚动，点“展开阅读”放大；背包也可滚轮翻页。\n\n更新与故障\n更新前退出游戏并保留 config.json，整体替换 ValleyLedger 文件夹。B 与其他 Mod 冲突时可在设置中换快捷键。操作结果不确定时先停止重试，退出到标题后重连核对，不用生成物品补偿。\n\n这是开发预览版；双人并发和断线保存/重连尚未实测。请先在测试农场体验。百科来源、版本与许可在物品“来源”栏目及包内说明中保留。";
     private string[] HelpLines() => Game1.parseText(HelpText, Game1.smallFont, optionsContent.Width - 12).Replace("\r", "").Split('\n');
     private int HelpVisibleLines => Math.Max(1, optionsContent.Height / Game1.smallFont.LineSpacing);
     private void ScrollOptions(int direction)
@@ -95,9 +95,9 @@ internal sealed partial class LedgerMenu
         OptionsText(b, Context.IsMainPlayer ? "房主统一控制，立即生效并保存。" : "由房主开启，队友可查看状态。", creativeToggle.Right + 20, creativeToggle.Y + 12, optionsPanel.Width - 330);
         OptionsText(b, "允许独立生成物品到背包，不扣箱子库存。", x, creativeToggle.Bottom + 10, optionsPanel.Width - 48);
         Button(b, experimentalToggle, session.ExperimentalTransfersNextSession ? "联机真实取放：下次开启" : "联机真实取放：下次关闭", session.ExperimentalTransfersNextSession, session.ExperimentalTransfersSupported);
-        string active = session.ExperimentalTransfersActive ? "本次农场已开启实验取放。" : "本次农场未开启实验取放。";
+        string active = session.ExperimentalTransfersActive ? "本次农场已开启联机取放。" : "本次农场未开启联机取放。";
         OptionsText(b, active, experimentalToggle.Right + 20, experimentalToggle.Y + 12, optionsPanel.Width - 330);
-        OptionsText(b, "双方设置后退出到标题再进入农场生效；双人场景尚未实测。", x, experimentalToggle.Bottom + 10, optionsPanel.Width - 48);
+        OptionsText(b, "新安装默认开启；修改后退出到标题重新进入农场生效。", x, experimentalToggle.Bottom + 10, optionsPanel.Width - 48);
         Button(b, bindingButton, bindingKey ? "请按字母 / 数字 / F1–F12" : $"打开快捷键：{session.OpenKey}", bindingKey);
         OptionsText(b, bindingKey ? "Esc 取消；单按键，保存后立即生效。" : "点击后按一个新键，无需编辑配置文件。", bindingButton.Right + 20, bindingButton.Y + 12, optionsPanel.Width - 330);
         OptionsText(b, $"本地离线百科：{session.Knowledge.ItemCount:N0} 条物品资料", x, bindingButton.Bottom + 18, optionsPanel.Width - 48);
