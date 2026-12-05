@@ -44,3 +44,5 @@ Pathoschild/StardewMods，固定 commit f804f7135d3f7c3aa663be9f78187cee0fe2f997
 远端连接恢复后的 receive-pack 实际通告 `object-format=sha256`。本地初始 SHA-1 推送失败，普通权限检查不是这次错误原因。保留旧 Git 元数据和 bundle 后，使用 fast-export/import 转换到 SHA-256；逐文件验证已提交的 38 个文件内容及当时 43 个工作文件不变。正常 push dry-run 已通过，不强推、不改远端已有内容、不修改用户全局 Git 设置。
 
 这只是版本控制格式适配，不改变产品需求。实际上传成功仍需真实 push 与远端 SHA 核对；不能用 dry-run 当已上传证据。
+
+随后已正常推送基线及原生开发代码至 origin/main；功能提交 `198d13e` 的本地/远端完整 SHA 一致。未发布 Release，未安装到正式存档。

@@ -46,4 +46,4 @@ ChestsAnywhere/ChestContainer 直接对真实库存与原版回调操作；Range
 
 没有修改正式存档、没有覆盖现有 Mod。没有可用成品可宣称。GitHub 只提交经过审计的原创源码/测试/文档；work、research、游戏 DLL/贴图、存档、账号信息、未经许可 Wiki 数据不推送。当前公开仓库名已确定为带连字符的 Valley-Ledger，不再提拟用 ValleyLedger。
 
-本地 main 已配置 origin。2026-12-05 网络重试已恢复，远端初始为空且 receive-pack 通告 SHA-256；本地旧 SHA-1 初推被拒。已保留 work/git-sha1-metadata-20261205 与 bundle，字节核验后转换为 SHA-256，43 个工作文件未改；原始基线的转换后提交为 2a6bff7。正常推送 dry-run 已通过；实际推送与同步状态以 git log、upstream 和 ls-remote 为准，不强推。
+本地 main 已配置 origin。2026-12-05 网络重试已恢复，远端初始为空且 receive-pack 通告 SHA-256；本地旧 SHA-1 初推被拒。已保留 work/git-sha1-metadata-20261205 与 bundle，字节核验后转换为 SHA-256，43 个工作文件未改；原始基线的转换后提交为 2a6bff7。2026-12-05 已正常推送到 origin/main，原生开发路径提交 198d13e 的完整本地/远端 SHA 已核对一致，未强推。之后更新以 git log、upstream 和 ls-remote 为准。
