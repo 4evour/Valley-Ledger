@@ -96,3 +96,6 @@ alpha.4新增源码：scripts/knowledge/{capture_mediawiki,wiki_document,compile
 用户新增明确要求：可以启动游戏测试，但必须静音，仅影响星露谷测试；不改系统或其他游戏音量。当前work/runtime-solo-alpha4是隔离运行夹具：第一次已成功启动真实1.6.15/SMAPI4.5.2并在隔离路径创建新档，但箱子夹具错误（ItemRegistry.Create<Chest>返回Object）使测试未通过；已保存attempt1报告/日志并退出。现修夹具为原生Chest构造，新增测试进程音频强制零与隔离偏好零音量；需编译再测，绝不能把这次失败写成游戏通过。
 
 百科交互已再次澄清：用户说本地处理好、远端只读；当前执行为开发期整理，随包各端本地只读，原生菜单直接展示，无网页跳转前置、无实时Wiki抓取/额外百科服务器。未授权数据仍不分发。源码无需改动，已写baseline与03/10。GitHub最近push与ls-remote都Connection reset，本地8844466尚未核实推送，不声称远端已更新。
+
+
+alpha.5一体化分发包已完成：`artifacts/distribution-alpha5/ValleyLedger-0.1.0-alpha.5-zh-CN.zip`，1,088,144字节，SHA256 `c1790ef5184ae9005a0f580b5c0fffccf859b352b4f10273910f6581c75b1001`；来自干净af06b03源码，sourceTreeDirty=false。包内1,486百科条目、DLL/manifest、中文使用说明与署名许可，ZIP十个文件。必要Release构建0警告0错误、实际book被生产reader接受、ZIP白名单/逐项hash检查通过；不重复全矩阵、不声称双人实测。已复制ZIP/sha256/中文说明至Codex outputs。普通git push已成功将main从0b67716推进到af06b03；无需再处理旧Connection reset阻塞，也没有自动Release。详见evidence/distribution-alpha5.json。

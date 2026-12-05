@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-05",
+  "package": "ValleyLedger-0.1.0-alpha.5-zh-CN.zip",
+  "sha256": "c1790ef5184ae9005a0f580b5c0fffccf859b352b4f10273910f6581c75b1001",
+  "bytes": 1088144,
+  "version": "0.1.0-alpha.5",
+  "sourceBaseCommit": "af06b03a240f6c5d092a5c904dd9d7d011a46d99ea3f73eed4adbed53f26b192",
+  "sourceTreeDirty": false,
+  "knowledgeItems": 1486,
+  "knowledgeVersion": "official-zh-20260811T015121Z-7206e5e0cacc",
+  "zipFiles": [
+    "ValleyLedger/assets/",
+    "ValleyLedger/安装与使用.md",
+    "ValleyLedger/BUILD-INFO.json",
+    "ValleyLedger/KNOWLEDGE-COVERAGE.json",
+    "ValleyLedger/KNOWLEDGE-LICENSE.md",
+    "ValleyLedger/KNOWLEDGE-SOURCE-REVIEW.json",
+    "ValleyLedger/LICENSE",
+    "ValleyLedger/manifest.json",
+    "ValleyLedger/THIRD-PARTY-NOTICES.md",
+    "ValleyLedger/ValleyLedger.dll",
+    "ValleyLedger/assets/knowledge/ledger.json"
+  ],
+  "checks": [
+    "Release build",
+    "Bundled dataset accepted by production C# reader",
+    "ZIP allowlist and file hashes"
+  ],
+  "completeEncyclopedia": false,
+  "twoComputerTested": false,
+  "stableRelease": false,
+  "notes": "Necessary build, real bundled-book reader check, archive allowlist and hashes only. Historical solo game smoke is recorded separately, not evidence of this exact build or multiplayer."
+}
