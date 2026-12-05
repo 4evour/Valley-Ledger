@@ -1,0 +1,16 @@
+work/
+**/bin/
+**/obj/
+artifacts/
+.vs/
+.idea/
+*.user
+config.json
+.DS_Store
+
+__pycache__/
+*.py[cod]
+.ruff_cache/
+
+# Local research has not been cleared for public redistribution.
+/research/

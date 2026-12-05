@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "baselineVersion": "0.2",
+  "approval": "current_user_requirements_recorded",
+  "recordedAt": "2026-12-05",
+  "requirements": [
+    {
+      "id": "INV-01",
+      "title": "全局库存与搜索",
+      "ownerModule": "Inventory catalog",
+      "acceptanceTests": [
+        "T-GAME-01",
+        "T-MP-01"
+      ],
+      "implementationStatus": "incomplete",
+      "verificationStatus": "not_verified",
+      "evidence": []
+    },
+    {
+      "id": "INV-02",
+      "title": "首批四类箱子",
+      "ownerModule": "Container adapter",
+      "acceptanceTests": [
+        "T-GAME-01"
+      ],
+      "implementationStatus": "incomplete",
+      "verificationStatus": "not_verified",
+      "evidence": []
+    },
+    {
+      "id": "INV-03",
+      "title": "真实一键取放",
+      "ownerModule": "Transfer coordinator",
+      "acceptanceTests": [
+        "T-CORE-01",
+        "T-MP-01",
+        "T-MP-06"
+      ],
+      "implementationStatus": "incomplete",
+      "verificationStatus": "not_verified",
+      "evidence": []
+    },
+    {
+      "id": "INV-04",
+      "title": "全部默认共享",
+      "ownerModule": "Container policy",
+      "acceptanceTests": [
+        "T-GAME-01"
+      ],
+      "implementationStatus": "incomplete",
+      "verificationStatus": "not_verified",
+      "evidence": []
+    },
+    {
+      "id": "INV-05",
+      "title": "品质与实例隔离",
+      "ownerModule": "Stack identity",
+      "acceptanceTests": [
+        "T-CORE-02",
+        "T-GAME-02"
+      ],
+      "implementationStatus": "incomplete",
+      "verificationStatus": "not_verified",
+      "evidence": []
+    },
+    {
+      "id": "INV-06",
+      "title": "动态背包容量",
+      "ownerModule": "Backpack adapter",
+      "acceptanceTests": [
+        "T-UI-02"
+      ],
+      "implementationStatus": "incomplete",
+      "verificationStatus": "not_verified",
+      "evidence": []
+    },
+    {
+      "id": "MP-01",
+      "title": "房主协作联机",
+      "ownerModule": "Protocol",
+      "acceptanceTests": [
+        "T-MP-01",
+        "T-MP-09"
+      ],
+      "implementationStatus": "incomplete",
+      "verificationStatus": "not_verified",
+      "evidence": []
+    },
+    {
+      "id": "MP-02",
+      "title": "并发去重守恒恢复",
+      "ownerModule": "Transaction coordinator",
+      "acceptanceTests": [
+        "T-CORE-03",
+        "T-PROTO-01",
+        "T-PROTO-02",
+        "T-PROTO-03",
+        "T-MP-02",
+        "T-MP-03",
+        "T-MP-04",
+        "T-MP-05",
+        "T-MP-07",
+        "T-MP-08",
+        "T-MP-10"
+      ],
+      "implementationStatus": "incomplete",
+      "verificationStatus": "partial_core_evidence_only",
+      "evidence": [
+        {
+          "path": "docs/evidence/core-tests.json",
+          "scope": "partial_core_only_17_checks_640000_fake_adapter_moves",
+          "doesNotProve": "game_adapter_or_multiplayer"
+        }
+      ]
+    },
+    {
+      "id": "ENC-01",
+      "title": "百科全栏目",
+      "ownerModule": "Encyclopedia view",
+      "acceptanceTests": [
+        "T-DATA-01",
+        "T-DATA-03"
+      ],
+      "implementationStatus": "incomplete",
+      "verificationStatus": "not_verified",
+      "evidence": []
+    },
+    {
+      "id": "ENC-02",
+      "title": "现成知识批量复用",
+      "ownerModule": "Import pipeline",
+      "acceptanceTests": [
+        "T-DATA-02",
+        "T-DATA-04",
+        "T-LICENSE-01"
+      ],
+      "implementationStatus": "incomplete",
+      "verificationStatus": "not_verified",
+      "evidence": []
+    },
+    {
+      "id": "ENC-03",
+      "title": "只列客观信息",
+      "ownerModule": "Knowledge contract",
+      "acceptanceTests": [
+        "T-DATA-05"
+      ],
+      "implementationStatus": "incomplete",
+      "verificationStatus": "not_verified",
+      "evidence": []
+    },
+    {
+      "id": "ENC-04",
+      "title": "离线版本与来源状态",
+      "ownerModule": "Knowledge store",
+      "acceptanceTests": [
+        "T-DATA-03",
+        "T-DATA-04",
+        "T-DATA-05"
+      ],
+      "implementationStatus": "incomplete",
+      "verificationStatus": "not_verified",
+      "evidence": []
+    },
+    {
+      "id": "UI-01",
+      "title": "原生界面与交互",
+      "ownerModule": "Native menu",
+      "acceptanceTests": [
+        "T-UI-01",
+        "T-UI-02"
+      ],
+      "implementationStatus": "incomplete",
+      "verificationStatus": "not_verified",
+      "evidence": []
+    },
+    {
+      "id": "REL-01",
+      "title": "可分发且无禁分发文件",
+      "ownerModule": "Packaging",
+      "acceptanceTests": [
+        "T-LICENSE-01",
+        "T-RELEASE-01"
+      ],
+      "implementationStatus": "incomplete",
+      "verificationStatus": "not_verified",
+      "evidence": []
+    },
+    {
+      "id": "GEN-01",
+      "title": "独立创造物品生成，不替代真实取放",
+      "ownerModule": "Creative service and native menu",
+      "acceptanceTests": [
+        "T-GEN-01",
+        "T-GEN-02",
+        "T-GEN-03"
+      ],
+      "implementationStatus": "incomplete",
+      "verificationStatus": "not_verified",
+      "evidence": []
+    }
+  ]
+}

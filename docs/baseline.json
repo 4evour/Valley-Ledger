@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "baselineVersion": "0.2",
+  "recordedAt": "2026-12-05",
+  "status": "current_user_requirements",
+  "project": {
+    "chineseName": "星谷万物簿",
+    "englishName": "Valley Ledger",
+    "repository": "4evour/Valley-Ledger",
+    "namespace": "ValleyLedger",
+    "modId": "ValleyLedger.Core",
+    "localRoot": "D:/StardewItemAssistant"
+  },
+  "delivery": {
+    "target": "complete_final_version",
+    "requiresUserAlphaApprovalAtEachStage": false,
+    "internalMilestonesAndVerificationRequired": true,
+    "requiresDocker": false
+  },
+  "targetEnvironment": {
+    "platform": "Windows Steam",
+    "language": "zh-CN",
+    "input": "keyboard_mouse",
+    "multiplayer": "online_coop_separate_computers",
+    "recordedGameVersion": "1.6.15",
+    "recordedSmapiVersion": "4.5.2",
+    "verifyInstalledVersionBeforeRuntimeTests": true,
+    "broadCompatibilityIsFirstReleaseGate": false
+  },
+  "scope": {
+    "sharedRealInventory": true,
+    "allSupportedChestsShared": true,
+    "privateOrExcludedChests": false,
+    "fullEncyclopediaColumns": true,
+    "wikiBatchReuseFirst": true,
+    "nativeUiNotWebView": true,
+    "creativeSpawningSeparateFromTransfers": true,
+    "currentQuestOrBundleProgressJudgments": false
+  },
+  "engineering": {
+    "preferVanillaAndReferenceImplementations": true,
+    "persistentTransitChosen": false,
+    "persistentTransitApproved": false,
+    "creativeDefaults": {
+      "enabled": false,
+      "hostEnablesForParticipants": true,
+      "status": "implementation_default_not_complex_permissions"
+    }
+  },
+  "safety": {
+    "testOnRealUserSave": false,
+    "overwriteInstalledMods": false,
+    "generateItemsToFakeRealTransfer": false,
+    "publishUnreviewedWikiDataOrGameFiles": false
+  },
+  "resume": "docs/00-handoff.md"
+}

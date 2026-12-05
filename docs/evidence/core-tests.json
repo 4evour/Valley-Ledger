@@ -1,0 +1,95 @@
+{
+  "suite": "ValleyLedger.CoreTests",
+  "evidenceScope": "game-independent core only; not game adapter or multiplayer validation",
+  "total": 17,
+  "failures": 0,
+  "randomMoves": 640000,
+  "durationMilliseconds": 15143,
+  "checks": [
+    {
+      "name": "empty source and null slot are no-ops",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "invalid slot quantity and capacity are no-ops",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "same inventory rejected without mutation",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "whole stack preserves original object",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "split preserves metadata but not object identity",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "merges and then uses an empty slot",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "partial space returns only actual movement",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "full destination changes nothing",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "requested quantity cannot exceed source",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "capacity excludes later slots without reordering",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "different qualities never merge",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "different bases and modData never merge",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "non-stackable objects occupy separate slots",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "fully merged source becomes null without removing slot",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "request fence rejects zero negative duplicate and stale sequences",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "request fence isolates players and has explicit session reset",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "640000 seeded legal moves conserve every variant and preserve unique ownership",
+      "passed": true,
+      "error": null
+    }
+  ]
+}

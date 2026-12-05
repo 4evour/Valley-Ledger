@@ -1,0 +1,24 @@
+{
+  "recordedDate": "2026-12-05",
+  "report": "docs/evidence/core-tests.json",
+  "scope": "game-independent core only; not game or multiplayer proof",
+  "files": [
+    {
+      "path": "src/ValleyLedger/Core/Transfer.cs",
+      "sha256": "2f36c0550da517d2472b054d6268e18e80c9885c5b2643822a7d4de3f5b40548"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/Program.cs",
+      "sha256": "25095ab9adf4d5a4d9a6aa78ad69301da842a870ce8ac5202cbcdb5c6cc91535"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/ValleyLedger.CoreTests.csproj",
+      "sha256": "7db8e134f63a3e23800fbabb2af470727a7f28bf9f9ed1d7c79abb6275e2f89a"
+    },
+    {
+      "path": "scripts/Test-Core.ps1",
+      "sha256": "acb02f900fbe297c4f23b709a61b65627e1234e6e8d94a8f74f7158f0fe4459c"
+    }
+  ],
+  "normalization": "UTF-8 text without BOM; CRLF normalized to LF"
+}
