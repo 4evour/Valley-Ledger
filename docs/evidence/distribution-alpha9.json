@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-05",
+  "version": "0.1.0-alpha.9",
+  "sourceBaseCommit": "0b2a4f85b9b66d34b0ee112a723e468d933cba327b8e6aa96d173ead79b3a408",
+  "sourceTreeDirty": false,
+  "path": "artifacts/distribution-alpha9/ValleyLedger-0.1.0-alpha.9-zh-CN.zip",
+  "bytes": 1220531,
+  "sha256": "0a5224a9cfc30e1d466ec22b41964cd573fc824589c9dcfd5e1c59cd6d0c8b23",
+  "knowledgeItems": 1863,
+  "knowledgeVersion": "official-zh-20260811T015121Z-7206e5e0cacc-subject-pixels-v1-relations-v2",
+  "modAndReaderBuild": {
+    "configuration": "Release",
+    "warnings": 0,
+    "errors": 0
+  },
+  "checks": [
+    "Production C# reader accepted bundled dataset",
+    "Coverage count/version/book hash consistent",
+    "ZIP allowlist and every-file SHA256 matched",
+    "Previous 1861 items and their original text blocks retained",
+    "Four focused identity/conditions checks and twelve related HTML checks passed",
+    "Changed Python Ruff check and format passed"
+  ],
+  "knowledgeEvidence": "knowledge-relations-v2.json",
+  "localMultiplayer": {
+    "historicalEvidence": "local-multiplayer-alpha8.json",
+    "productionCSharpSourceMatchesTestedSource": true,
+    "thisZipBinaryRelaunched": false,
+    "twoComputerTested": false
+  },
+  "entries": [
+    "ValleyLedger/assets/",
+    "ValleyLedger/安装与使用.md",
+    "ValleyLedger/先读我.txt",
+    "ValleyLedger/BUILD-INFO.json",
+    "ValleyLedger/KNOWLEDGE-COVERAGE.json",
+    "ValleyLedger/KNOWLEDGE-LICENSE.md",
+    "ValleyLedger/KNOWLEDGE-SOURCE-REVIEW.json",
+    "ValleyLedger/LICENSE",
+    "ValleyLedger/LOCAL-MULTIPLAYER-SMOKE.json",
+    "ValleyLedger/manifest.json",
+    "ValleyLedger/THIRD-PARTY-NOTICES.md",
+    "ValleyLedger/ValleyLedger.dll",
+    "ValleyLedger/assets/knowledge/ledger.json"
+  ],
+  "completeEncyclopedia": false,
+  "stableRelease": false
+}
