@@ -1,6 +1,7 @@
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
+using StardewValley.Objects;
 using ValleyLedger.Catalog;
 using ValleyLedger.Core;
 using ValleyLedger.Storage;
@@ -28,8 +29,15 @@ internal sealed class LedgerSession
     private readonly ModConfig config;
     private readonly string modId;
     private readonly CreativeGate gate = new();
+    private readonly SnapshotInbox snapshots = new();
+    private readonly Dictionary<long, long> lastSnapshotRequests = new();
     private readonly Dictionary<long, string> peerNonces = new();
     private string session = "";
+    private TransferBatch<Item>? transfer;
+    private string transferVerb = "";
+    private Dictionary<string, StockGroup> groups = new(StringComparer.Ordinal);
+    public bool TransferBusy => transfer is not null;
+    public bool CanTransfer => Context.IsWorldReady && Context.IsMainPlayer && !TransferBusy;
     public ItemCatalog Catalog { get; }
     public IReadOnlyList<LedgerItem> Stock { get; private set; } = Array.Empty<LedgerItem>();
     public int ChestCount { get; private set; }
@@ -42,32 +50,149 @@ internal sealed class LedgerSession
     public void Begin()
     {
         Reset(); session = Guid.NewGuid().ToString("N"); Catalog.Load();
-        if (!Context.IsMainPlayer) { gate.Begin(Game1.MasterPlayer.UniqueMultiplayerID); RequestPolicy(); }
+        if (!Context.IsMainPlayer) { gate.Begin(Game1.MasterPlayer.UniqueMultiplayerID); snapshots.Begin(gate.Host); RequestPolicy(); }
         Refresh();
     }
     public void Reset()
-    { gate.Reset(); peerNonces.Clear(); session = ""; Catalog.Clear(); Stock = Array.Empty<LedgerItem>(); ChestCount = 0; Revision++; }
+    { transfer?.Cancel(); transfer = null; groups.Clear(); snapshots.Reset(); lastSnapshotRequests.Clear(); gate.Reset(); peerNonces.Clear(); session = ""; Catalog.Clear(); Stock = Array.Empty<LedgerItem>(); ChestCount = 0; Revision++; }
     public void Refresh()
     {
         if (!Context.IsWorldReady) return;
         if (!Context.IsMainPlayer)
         {
-            // Never pretend the farmhand's currently synced maps are the entire world.
-            Stock = Array.Empty<LedgerItem>(); ChestCount = 0;
-            Status = "全地图客机库存同步与取放尚未接入。可浏览本地有效物品目录。";
-            RequestPolicy(); Revision++; return;
+            // The host scans its entire world. A local partial-map scan must never masquerade as global inventory.
+            RequestStockSnapshot(); RequestPolicy(); Revision++; return;
         }
         try
         {
-            var chests = WorldStorage.GetChests(); ChestCount = chests.Count;
-            Stock = WorldStorage.Group(chests).Select(g => new LedgerItem { Key = g.Token,
-                ItemId = g.Sample.QualifiedItemId, Name = g.Sample.DisplayName, InternalName = g.Sample.Name,
-                Description = g.Sample.getDescription(), Quality = g.Sample.Quality, Count = g.Count, Icon = g.Sample }).ToArray();
-            Status = $"已扫描 {ChestCount} 个普通箱子；当前为只读库存，真实取放协调器尚未接入。";
+            ScanHostStock();
+            Status = $"已扫描 {ChestCount} 个普通箱子；房主真实取放路径已接入（开发构建，尚未游戏内验证）。";
         }
         catch (Exception ex)
         { Stock = Array.Empty<LedgerItem>(); ChestCount = 0; Status = "库存读取失败；未修改任何物品。详见 SMAPI 日志。"; monitor.Log(ex.ToString(), LogLevel.Error); }
         Revision++;
+    }
+    private void ScanHostStock()
+    {
+        var chests = WorldStorage.GetChests(); ChestCount = chests.Count;
+        List<StockGroup> next = WorldStorage.Group(chests);
+        HashSet<string> reused = new(StringComparer.Ordinal);
+        foreach (StockGroup group in next)
+        {
+            StockGroup? old = groups.Values.FirstOrDefault(previous => !reused.Contains(previous.Token)
+                && (previous.Sources.Any(a => group.Sources.Any(b => ReferenceEquals(a.Item, b.Item)))
+                    || GameStacks.Instance.Compatible(previous.Sample, group.Sample)));
+            if (old is not null) { group.Token = old.Token; reused.Add(old.Token); }
+        }
+        groups = next.ToDictionary(group => group.Token, StringComparer.Ordinal);
+        Stock = next.Select(g => new LedgerItem { Key = g.Token,
+            ItemId = g.Sample.QualifiedItemId, Name = g.Sample.DisplayName, InternalName = g.Sample.Name,
+            Description = g.Sample.getDescription(), Quality = g.Sample.Quality, Count = g.Count, Icon = g.Sample }).ToArray();
+        Revision++;
+    }
+    private void RequestStockSnapshot()
+    {
+        if (!Context.IsWorldReady || Context.IsMainPlayer || snapshots.Nonce.Length == 0) return;
+        SnapshotRequest request = snapshots.Request(Environment.TickCount64);
+        helper.Multiplayer.SendMessage(request, "stock-snapshot-request-v1", new[] { modId }, new[] { snapshots.Host });
+        Status = "正在向房主请求全地图普通箱子库存；刷新前显示上次完整快照（如有）。";
+    }
+    private void SendStockSnapshot(long peer, SnapshotRequest request)
+    {
+        if (request.Protocol != 1 || !Guid.TryParseExact(request.Nonce, "N", out _) || request.Sequence <= 0
+            || !helper.Multiplayer.GetConnectedPlayers().Any(player => player.PlayerID == peer)) return;
+        long now = Environment.TickCount64;
+        string error = "";
+        SnapshotRow[] rows = Array.Empty<SnapshotRow>();
+        if (lastSnapshotRequests.TryGetValue(peer, out long last) && now - last < 1000) error = "rate-limited";
+        else
+        {
+            lastSnapshotRequests[peer] = now;
+            try
+            {
+                ScanHostStock();
+                if (Stock.Count > SnapshotPage.PageSize * SnapshotPage.MaximumPages) error = "too-many-rows";
+                else rows = Stock.Select(row => new SnapshotRow(row.Key, row.ItemId, row.Name, row.InternalName, row.Quality, row.Count)).ToArray();
+            }
+            catch (Exception ex) { error = "scan-failed"; monitor.Log(ex.ToString(), LogLevel.Error); }
+        }
+        int count = Math.Max(1, (rows.Length + SnapshotPage.PageSize - 1) / SnapshotPage.PageSize);
+        for (int index = 0; index < count; index++)
+            helper.Multiplayer.SendMessage(new SnapshotPage { Nonce = request.Nonce, Sequence = request.Sequence, Session = session,
+                Index = index, Pages = count, TotalRows = rows.Length, Chests = ChestCount, Error = error,
+                Rows = rows.Skip(index * SnapshotPage.PageSize).Take(SnapshotPage.PageSize).ToArray() },
+                "stock-snapshot-page-v1", new[] { modId }, new[] { peer });
+    }
+    private void ReceiveStockSnapshot(long peer, SnapshotPage page)
+    {
+        SnapshotResult result = snapshots.Accept(peer, page, Environment.TickCount64);
+        if (result == SnapshotResult.Completed)
+        {
+            // ID-based icons/descriptions are display-only. They never enter any transfer inventory.
+            var catalog = Catalog.Items.ToDictionary(row => row.ItemId, StringComparer.Ordinal);
+            Stock = snapshots.Rows.Select(row => new LedgerItem { Key = row.Token, ItemId = row.ItemId, Name = row.Name,
+                InternalName = row.InternalName, Quality = row.Quality, Count = row.Count,
+                Description = catalog.GetValueOrDefault(row.ItemId)?.Description ?? "本机没有此物品的有效说明，可能需要安装与房主相同的内容 Mod。" }).ToArray();
+            ChestCount = snapshots.Chests;
+            Status = $"房主全地图库存快照：{ChestCount} 个普通箱子，{Stock.Count} 组物品。数量可能变化；客机真实取放尚未接入。";
+            Revision++;
+        }
+        else if (result == SnapshotResult.Rejected)
+        { Status = $"房主库存快照未更新（{snapshots.Error}）；仅保留上次完整快照。可稍后刷新。"; Revision++; }
+    }
+    public void Tick()
+    {
+        if (snapshots.Tick(Environment.TickCount64))
+        { Status = "房主库存快照等待超时；显示上次完整快照（如有），不是实时库存。请刷新重试。"; Revision++; }
+        if (transfer is null) return;
+        if (!Context.IsWorldReady || !Context.IsMainPlayer) transfer.Cancel();
+        else transfer.Tick(Environment.TickCount64);
+        CompleteTransfer();
+    }
+    public void CancelTransfer()
+    { transfer?.Cancel(); CompleteTransfer(); }
+    private void CompleteTransfer()
+    {
+        if (transfer?.Receipt is not TransferReceipt receipt) return;
+        transfer = null;
+        Refresh();
+        if (receipt.End == TransferEnd.Faulted)
+        {
+            Status = "取放异常，可能已完成部分移动；请停止重试并保留日志。不会自动生成或补发物品。";
+            monitor.Log(receipt.Error?.ToString() ?? "Unknown transfer failure", LogLevel.Error);
+        }
+        else
+        {
+            string ending = receipt.End switch { TransferEnd.Cancelled => "已取消后续操作", TransferEnd.TimedOut => "等待箱锁超时，后续操作未执行",
+                TransferEnd.SourceChanged => "选中来源已变化，停止后续操作", _ => "操作结束" };
+            Status = $"{ending}：实际{transferVerb} {receipt.Moved}/{receipt.Requested} 件；忙碌箱 {receipt.BusyContainers}，变化来源 {receipt.StaleContainers}。未移动部分仍留原处。";
+        }
+        Revision++;
+    }
+    private NativeChestContainer Container(Chest chest)
+    {
+        string epoch = session;
+        return new NativeChestContainer(chest, Game1.MasterPlayer.UniqueMultiplayerID,
+            () => epoch == session && Context.IsWorldReady && Context.IsMainPlayer && WorldStorage.GetChests().Contains(chest),
+            mutex => mutex.Update(Game1.getOnlineFarmers()));
+    }
+    public void Withdraw(LedgerItem? selected, int amount)
+    {
+        if (!CanTransfer) { Status = TransferBusy ? "正在执行取放，请等待完成。" : "客机全地图取放尚未接入，未进行任何搬运或生成。"; return; }
+        if (selected is null || !CreativeGate.ValidAmount(amount) || !groups.TryGetValue(selected.Key, out StockGroup? group))
+        { Status = "请选择当前箱子库存中的物品和 1—9999 的数量；目录项不是实物来源。"; return; }
+        var candidates = group.Sources.GroupBy<StockSource, Chest>(source => source.Chest, ReferenceEqualityComparer.Instance)
+            .Select(sources => new TransferCandidate<Item>(Container(sources.Key), sources.Select(source => source.Item).ToArray())).ToArray();
+        transfer = TransferBatch<Item>.Withdraw(candidates, Game1.player.Items, () => Game1.player.MaxItems, amount, GameStacks.Instance);
+        transferVerb = "取出"; Status = "正在获取箱锁并移动真实物品……"; Revision++;
+    }
+    public void Deposit(int slot, Item? expectedItem, int amount)
+    {
+        if (!CanTransfer) { Status = TransferBusy ? "正在执行取放，请等待完成。" : "客机全地图取放尚未接入，未进行任何搬运或生成。"; return; }
+        if (expectedItem is null || !CreativeGate.ValidAmount(amount) || slot < 0 || slot >= Game1.player.Items.Count || !ReferenceEquals(Game1.player.Items[slot], expectedItem))
+        { Status = "请选择本人背包中尚未变化的物品和有效数量。"; return; }
+        transfer = TransferBatch<Item>.Deposit(WorldStorage.GetChests().Select(Container), Game1.player.Items, slot, expectedItem, amount, GameStacks.Instance);
+        transferVerb = "存入"; Status = "正在获取箱锁并移动真实物品……"; Revision++;
     }
     private void RequestPolicy()
     {
@@ -79,7 +204,11 @@ internal sealed class LedgerSession
         if (!Context.IsWorldReady || e.FromModID != modId) return;
         try
         {
-            if (e.Type == "creative-policy-request" && Context.IsMainPlayer)
+            if (e.Type == "stock-snapshot-request-v1" && Context.IsMainPlayer)
+                SendStockSnapshot(e.FromPlayerID, e.ReadAs<SnapshotRequest>());
+            else if (e.Type == "stock-snapshot-page-v1" && !Context.IsMainPlayer)
+                ReceiveStockSnapshot(e.FromPlayerID, e.ReadAs<SnapshotPage>());
+            else if (e.Type == "creative-policy-request" && Context.IsMainPlayer)
             {
                 PolicyRequest request = e.ReadAs<PolicyRequest>();
                 if (request.Protocol != 1 || request.Nonce.Length is not 32 || !Guid.TryParseExact(request.Nonce, "N", out _)
@@ -92,12 +221,19 @@ internal sealed class LedgerSession
                 if (reply.Protocol == 1 && gate.Apply(e.FromPlayerID, reply.Nonce, reply.Session, reply.Creative)) Revision++;
             }
         }
-        catch (Exception ex) { monitor.Log($"Rejected malformed policy message: {ex.Message}", LogLevel.Warn); }
+        catch (Exception ex) { monitor.Log($"Rejected malformed ledger message: {ex.Message}", LogLevel.Warn); }
     }
     public void Connected(long peer)
-    { if (!Context.IsMainPlayer && Context.IsWorldReady && peer == Game1.MasterPlayer.UniqueMultiplayerID) RequestPolicy(); }
+    {
+        if (!Context.IsMainPlayer && Context.IsWorldReady && peer == Game1.MasterPlayer.UniqueMultiplayerID)
+        { RequestPolicy(); if (!snapshots.Pending) RequestStockSnapshot(); }
+    }
     public void Disconnected(long peer)
-    { peerNonces.Remove(peer); if (peer == gate.Host) { gate.Reset(); Revision++; } }
+    {
+        peerNonces.Remove(peer); lastSnapshotRequests.Remove(peer);
+        if (peer == gate.Host)
+        { gate.Reset(); snapshots.Reset(); Stock = Array.Empty<LedgerItem>(); ChestCount = 0; Status = "与房主的连接已断开；已清空旧会话库存。"; Revision++; }
+    }
     private void SendPolicy(long peer, string nonce) => helper.Multiplayer.SendMessage(
         new PolicyReply { Nonce = nonce, Session = session, Creative = config.EnableCreativeMode }, "creative-policy", new[] { modId }, new[] { peer });
     public void SetCreative(bool enabled)
@@ -109,6 +245,7 @@ internal sealed class LedgerSession
     }
     public void Generate(LedgerItem? selected, int amount, int quality)
     {
+        if (TransferBusy) { Status = "取放尚未结束，请完成后再生成。"; return; }
         if (!CreativeEnabled) { Status = "生成模式未启用：由房主明确开启，默认关闭。"; return; }
         if (selected is null || !CreativeGate.ValidAmount(amount) || !CreativeGate.ValidQuality(quality))
         { Status = "请选择有效物品、1—9999 的数量和适用品质。"; return; }

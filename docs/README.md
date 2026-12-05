@@ -20,6 +20,8 @@
 | [06-delivery-plan.md](06-delivery-plan.md) | 内部里程碑与持续开发方式，不要求逐阶段用户验收 |
 | [07-decisions-status.md](07-decisions-status.md) | 最新决定、当前实现状态和风险 |
 | [08-development.md](08-development.md) | 本地构建、测试复现及各类证据边界 |
+| [09-multiplayer-notes.md](09-multiplayer-notes.md) | 原生箱锁/根同步调查、当前实现与未证明边界 |
+| [TEST-PACKAGE.md](TEST-PACKAGE.md) | 技术测试包范围、隔离安装和恢复/卸载说明 |
 | [traceability.json](traceability.json) | 需求到模块、验收定义与已有证据 |
 | [最新决策记录](decisions/2026-12-05-delivery-validation-creative.md) | 用户最新补充要求及旧提案处置 |
 | [验证证据说明](evidence/README.md) | 可随仓库查看的有限测试证据与复现方式 |

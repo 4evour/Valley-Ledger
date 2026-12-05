@@ -177,6 +177,8 @@ Test("creative quality enum rejects unsupported values", () =>
     foreach (int value in new[] { 0, 1, 2, 4 }) Check(CreativeGate.ValidQuality(value), "valid quality rejected");
     foreach (int value in new[] { -1, 3, 5, int.MaxValue }) Check(!CreativeGate.ValidQuality(value), "invalid quality accepted");
 });
+BatchChecks.Register(Test, Check);
+SnapshotChecks.Register(Test, Check);
 var report = new { suite = "ValleyLedger.CoreTests", evidenceScope = "game-independent core only; not game adapter or multiplayer validation", total = checks.Count, failures, randomMoves, durationMilliseconds = started.ElapsedMilliseconds, checks };
 string reportJson = JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true });
 if (args.Length == 2 && args[0] == "--report")

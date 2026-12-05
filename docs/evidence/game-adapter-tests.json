@@ -1,0 +1,101 @@
+{
+  "suite": "ValleyLedger.GameAdapterTests",
+  "evidenceScope": "Installed game assemblies \u002B synthetic content and minimal identity fixture only; no graphics, disk saves, SMAPI events, network transport or two-computer test.",
+  "gameAssemblyVersion": "1.6.15.24356",
+  "gameAssemblySha256": "7f1e5b8e58d2758b78570ba771bbeb03d33522f62188bf6c32edf0cf626deaee",
+  "total": 18,
+  "failures": 0,
+  "durationMilliseconds": 100,
+  "checks": [
+    {
+      "name": "real Inventory whole stack keeps CLR identity and changes native root parent",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "real getOne split retains quality modData and independent object ownership",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "real item qualities cannot merge",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "real item modData variants cannot merge",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "real matching stacks merge and clear the source without reordering slots",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "real inventory capacity beyond 36 is honored while the excluded range stays untouched",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "real preserve-base metadata survives getOne split",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "real differently colored objects do not merge",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "in-memory native root pair mirrors whole transfer and all tested instance attributes",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "in-memory native root pair mirrors partial merge and preserves total quantity",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "in-memory native roots mirror reverse deposit without item-ID reconstruction",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "native mutex can acquire using all online identities without a current-map filter",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "native mutex map-filtered update drops an owner absent from that map",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "native chest lease and batch move an original stack and release the real mutex",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "native chest deposit only moves the selected actual backpack object",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "native busy chest lock is not borrowed or released by a batch",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "native late acquisition after batch cancellation cannot mutate inventories",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "native acquisition revalidates an unavailable chest and releases without moving",
+      "passed": true,
+      "error": null
+    }
+  ]
+}

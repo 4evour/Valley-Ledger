@@ -12,9 +12,15 @@
         "T-GAME-01",
         "T-MP-01"
       ],
-      "implementationStatus": "incomplete",
-      "verificationStatus": "not_verified",
-      "evidence": []
+      "implementationStatus": "partial_host_scan_and_client_paged_display_snapshot",
+      "verificationStatus": "core_snapshot_model_only_not_transport",
+      "evidence": [
+        {
+          "path": "docs/evidence/core-tests.json",
+          "scope": "16_paged_snapshot_model_checks",
+          "doesNotProve": "SMAPI_message_transport_or_client_real_transfers"
+        }
+      ]
     },
     {
       "id": "INV-02",
@@ -36,9 +42,15 @@
         "T-MP-01",
         "T-MP-06"
       ],
-      "implementationStatus": "incomplete",
-      "verificationStatus": "not_verified",
-      "evidence": []
+      "implementationStatus": "partial_host_real_transfer_client_transfer_pending",
+      "verificationStatus": "partial_core_and_synthetic_game_assembly_evidence_only",
+      "evidence": [
+        {
+          "path": "docs/evidence/game-adapter-tests.json",
+          "scope": "18_installed_assembly_synthetic_fixture_checks",
+          "doesNotProve": "running_game_or_transport_or_two_computer_multiplayer"
+        }
+      ]
     },
     {
       "id": "INV-04",
@@ -59,9 +71,15 @@
         "T-CORE-02",
         "T-GAME-02"
       ],
-      "implementationStatus": "incomplete",
-      "verificationStatus": "not_verified",
-      "evidence": []
+      "implementationStatus": "partial_host_real_transfer_client_transfer_pending",
+      "verificationStatus": "partial_core_and_synthetic_game_assembly_evidence_only",
+      "evidence": [
+        {
+          "path": "docs/evidence/game-adapter-tests.json",
+          "scope": "18_installed_assembly_synthetic_fixture_checks",
+          "doesNotProve": "running_game_or_transport_or_two_computer_multiplayer"
+        }
+      ]
     },
     {
       "id": "INV-06",
@@ -103,13 +121,18 @@
         "T-MP-08",
         "T-MP-10"
       ],
-      "implementationStatus": "incomplete",
-      "verificationStatus": "partial_core_evidence_only",
+      "implementationStatus": "partial_host_real_transfer_client_transfer_pending",
+      "verificationStatus": "partial_core_and_synthetic_game_assembly_evidence_only",
       "evidence": [
         {
           "path": "docs/evidence/core-tests.json",
-          "scope": "partial_core_only_25_checks_640000_fake_adapter_moves",
+          "scope": "partial_core_only_61_checks_640000_fake_adapter_moves",
           "doesNotProve": "game_adapter_or_multiplayer"
+        },
+        {
+          "path": "docs/evidence/game-adapter-tests.json",
+          "scope": "18_installed_assembly_synthetic_fixture_checks",
+          "doesNotProve": "running_game_or_transport_or_two_computer_multiplayer"
         }
       ]
     },

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "recordedAtUtc": "2026-12-05T13:13:58.2630609Z",
+  "coreChecks": 61,
+  "coreFailures": 0,
+  "installedAssemblyChecks": 18,
+  "installedAssemblyFailures": 0,
+  "knowledgeChecksPassed": true,
+  "modAssemblySha256": "7902090b603d1d60e9585a1e6b1f55ba0c7781315461b2752fbca88dbf71b7c4",
+  "gameProcessTested": false,
+  "twoComputerTested": false,
+  "completeEncyclopedia": false,
+  "stableReleaseEligible": false,
+  "scope": "Build, pure-core tests, installed-assembly synthetic fixtures, knowledge regression/lint and document consistency only."
+}

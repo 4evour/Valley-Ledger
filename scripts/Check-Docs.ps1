@@ -1,7 +1,8 @@
 [CmdletBinding()]
-param([string]$Root = (Split-Path -Parent $PSScriptRoot), [string]$ReportPath)
+param([string]$Root = (Split-Path -Parent $PSScriptRoot), [string]$ReportPath, [string]$EvidenceDirectory)
 $ErrorActionPreference = 'Stop'
 $Root = [IO.Path]::GetFullPath($Root)
+if (-not $EvidenceDirectory) { $EvidenceDirectory = Join-Path $Root 'docs/evidence' }
 $problems = [Collections.Generic.List[string]]::new()
 $links = 0
 $baseline = Get-Content -LiteralPath (Join-Path $Root 'docs\baseline.json') -Raw | ConvertFrom-Json
@@ -45,7 +46,10 @@ foreach ($requirement in $trace.requirements) {
 foreach ($match in [regex]::Matches($product, '(?m)^\| ((?:INV|MP|ENC|UI|GEN|REL)-\d+) \|')) {
     if (-not $seen.Contains($match.Groups[1].Value)) { $problems.Add("Unmapped product requirement: $($match.Groups[1].Value)") }
 }
-$provenance = Get-Content -LiteralPath (Join-Path $Root 'docs\evidence\core-tests-provenance.json') -Raw | ConvertFrom-Json
+foreach ($suite in @('core-tests', 'game-adapter-tests')) {
+$testReport = Get-Content -LiteralPath (Join-Path $EvidenceDirectory ($suite + '.json')) -Raw | ConvertFrom-Json
+if ($testReport.failures -ne 0 -or $testReport.total -lt 1) { $problems.Add("Nonpassing evidence suite: $suite") }
+$provenance = Get-Content -LiteralPath (Join-Path $EvidenceDirectory ($suite + '-provenance.json')) -Raw | ConvertFrom-Json
 foreach ($entry in $provenance.files) {
     $path = Join-Path $Root $entry.path
     if (-not (Test-Path -LiteralPath $path)) { $problems.Add("Missing evidence source: $($entry.path)"); continue }
@@ -53,7 +57,8 @@ foreach ($entry in $provenance.files) {
     $hasher = [Security.Cryptography.SHA256]::Create()
     try { $hash = [BitConverter]::ToString($hasher.ComputeHash([Text.Encoding]::UTF8.GetBytes($text))).Replace('-', '').ToLowerInvariant() }
     finally { $hasher.Dispose() }
-    if ($hash -ne $entry.sha256) { $problems.Add("Core evidence source changed; rerun tests and refresh provenance: $($entry.path)") }
+    if ($hash -ne $entry.sha256) { $problems.Add("Evidence source changed; rerun tests and refresh provenance: $($entry.path)") }
+}
 }
 $report = [ordered]@{
     evidenceScope = 'documentation consistency only; not implementation correctness'

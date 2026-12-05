@@ -1,10 +1,10 @@
 {
   "suite": "ValleyLedger.CoreTests",
   "evidenceScope": "game-independent core only; not game adapter or multiplayer validation",
-  "total": 25,
+  "total": 61,
   "failures": 0,
   "randomMoves": 640000,
-  "durationMilliseconds": 17209,
+  "durationMilliseconds": 14452,
   "checks": [
     {
       "name": "empty source and null slot are no-ops",
@@ -128,6 +128,186 @@
     },
     {
       "name": "creative quality enum rejects unsupported values",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "batch withdraw spans chests with real references and exact partial quantity",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "batch can withdraw a specifically selected unstackable object",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "batch skips a busy chest without releasing another lock",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "batch ignores a container removed before requesting a lock",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "batch rechecks availability after delayed acquisition",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "batch never substitutes another same-ID object in a stale slot",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "batch locates the original object after a chest slot reorder",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "batch deposits across capacities and preserves whole remainder identity",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "batch deposit rejects a different object replacing the selected backpack slot",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "batch cancellation prevents all late-acquisition mutations",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "batch timeout is monotonic and a late callback only releases its lease",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "batch duplicate acquisition callback does not execute movement twice",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "batch old failure callback cannot change a terminal receipt",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "batch reads the current runtime backpack capacity after waiting",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "batch cancellation keeps already completed per-chest moves without hidden storage",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "batch full destination is a zero-mutation result",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "batch terminal ticks and cancellation cannot repeat a completed move",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "batch zero and negative requests never acquire locks",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "batch lock request exception faults closed without implicit retry",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "batch duplicate container handles are processed at most once",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "snapshot requires a connection before a request",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "snapshot pages assemble atomically and in index order",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "snapshot rejects wrong sender nonce sequence and replay without replacing its view",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "snapshot reconnect changes nonce and clears previous view",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "snapshot duplicate identical page is idempotent while collecting",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "snapshot conflicting duplicate discards partial view",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "snapshot inconsistent session counts and chest header are rejected",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "snapshot invalid protocol page bounds and oversized allocations fail closed",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "snapshot requires exact page length and valid metadata for every row",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "snapshot duplicate tokens across pages are rejected",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "snapshot timeout discards partial data but retains last complete display view",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "snapshot delivery itself checks timeout even if no update tick ran",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "snapshot newer request invalidates earlier partial pages",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "snapshot empty inventory is an explicit complete view",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "snapshot explicit host failure cannot be mistaken for an empty successful scan",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "snapshot copies collected page arrays rather than aliasing caller-owned slots",
       "passed": true,
       "error": null
     }

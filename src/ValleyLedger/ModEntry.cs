@@ -14,9 +14,10 @@ public sealed class ModEntry : Mod
     {
         config = helper.ReadConfig<ModConfig>();
         session = new LedgerSession(helper, Monitor, config, ModManifest.UniqueID);
+        helper.Events.GameLoop.UpdateTicked += (_, _) => session.Tick();
         helper.Events.GameLoop.SaveLoaded += (_, _) => session.Begin();
         helper.Events.GameLoop.ReturnedToTitle += (_, _) => session.Reset();
-        helper.Events.GameLoop.Saving += (_, _) => { if (Game1.activeClickableMenu is LedgerMenu menu) menu.exitThisMenuNoSound(); };
+        helper.Events.GameLoop.Saving += (_, _) => { session.CancelTransfer(); if (Game1.activeClickableMenu is LedgerMenu menu) menu.exitThisMenuNoSound(); };
         helper.Events.Input.ButtonPressed += OnButton;
         helper.Events.Multiplayer.ModMessageReceived += (_, e) => session.Receive(e);
         helper.Events.Multiplayer.PeerConnected += (_, e) => session.Connected(e.Peer.PlayerID);

@@ -24,6 +24,7 @@ internal sealed class LedgerMenu : IClickableMenu
     private Rectangle[] tabRects = Array.Empty<Rectangle>();
     private List<LedgerItem> filtered = new();
     private LedgerItem? selected;
+    private Item? selectedBackpackItem;
     private int selectedPackSlot = -1, page, packPage, tab, infoLine, qualityIndex, qualityFilter = -1;
     private int columns, rows, packColumns, packSlotsPerPage, observedRevision = -1;
     private bool catalogMode, onlyStock, reading, compact;
@@ -88,10 +89,20 @@ internal sealed class LedgerMenu : IClickableMenu
         }
         filtered = source.ToList(); page = Math.Clamp(page, 0, Pages - 1);
         observedRevision = session.Revision; lastSearch = search.Text;
+        if (selectedPackSlot >= 0)
+        {
+            if (selectedPackSlot >= Game1.player.Items.Count || !ReferenceEquals(Game1.player.Items[selectedPackSlot], selectedBackpackItem))
+            { selected = null; selectedPackSlot = -1; selectedBackpackItem = null; }
+            else if (selectedBackpackItem is not null)
+                selected = new LedgerItem { Key = "backpack:" + selectedPackSlot, ItemId = selectedBackpackItem.QualifiedItemId,
+                    Name = selectedBackpackItem.DisplayName, InternalName = selectedBackpackItem.Name, Description = selectedBackpackItem.getDescription(),
+                    Quality = selectedBackpackItem.Quality, Count = selectedBackpackItem.Stack, Icon = selectedBackpackItem.getOne() };
+        }
+        else if (selected is not null) selected = filtered.FirstOrDefault(row => row.Key == selected.Key);
         if (selected is null && filtered.Count > 0) Select(filtered[0]);
     }
-    private void Select(LedgerItem item, int packSlot = -1)
-    { selected = item; selectedPackSlot = packSlot; qualityIndex = 0; infoLine = 0; notice = ""; }
+    private void Select(LedgerItem item, int packSlot = -1, Item? backpackItem = null)
+    { selected = item; selectedPackSlot = packSlot; selectedBackpackItem = backpackItem; qualityIndex = 0; infoLine = 0; notice = ""; }
     public override void update(GameTime time)
     {
         base.update(time);
@@ -101,7 +112,7 @@ internal sealed class LedgerMenu : IClickableMenu
     }
     public override void gameWindowSizeChanged(Rectangle oldBounds, Rectangle newBounds) { Layout(); Refilter(); }
     protected override void cleanupBeforeExit()
-    { search.Selected = false; quantity.Selected = false; base.cleanupBeforeExit(); }
+    { search.Selected = false; quantity.Selected = false; session.CancelTransfer(); base.cleanupBeforeExit(); }
     public override void receiveKeyPress(Keys key)
     {
         if (key == Keys.Escape)
@@ -138,7 +149,13 @@ internal sealed class LedgerMenu : IClickableMenu
             notice = ""; session.Generate(selected, amount, Qualities[qualityIndex]); return;
         }
         if (withdrawButton.Contains(x, y) || depositButton.Contains(x, y))
-        { notice = "真实取出/存入协调器尚未接入：此按钮不会用生成替代取放。"; return; }
+        {
+            if (!int.TryParse(quantity.Text, out int amount)) amount = 0;
+            notice = "";
+            if (withdrawButton.Contains(x, y)) session.Withdraw(selected, amount);
+            else session.Deposit(selectedPackSlot, selectedBackpackItem, amount);
+            return;
+        }
         if (!reading && listRect.Contains(x, y))
         {
             int col = (x - listRect.X) / 64, row = (y - listRect.Y) / 64;
@@ -150,7 +167,7 @@ internal sealed class LedgerMenu : IClickableMenu
             int slot = packPage * packSlotsPerPage + (y - packRect.Y) / 56 * packColumns + (x - packRect.X) / 56;
             if (slot < Game1.player.Items.Count && Game1.player.Items[slot] is Item item)
                 Select(new LedgerItem { Key = "backpack:" + slot, ItemId = item.QualifiedItemId, Name = item.DisplayName,
-                    InternalName = item.Name, Description = item.getDescription(), Count = item.Stack, Quality = item.Quality, Icon = item.getOne() }, slot);
+                    InternalName = item.Name, Description = item.getDescription(), Count = item.Stack, Quality = item.Quality, Icon = item.getOne() }, slot, item);
         }
     }
     public override void receiveScrollWheelAction(int direction)
@@ -238,10 +255,10 @@ internal sealed class LedgerMenu : IClickableMenu
         for (int i = 0; i < InfoLineCount && infoLine + i < lines.Length; i++)
             Label(b, lines[infoLine + i], infoRect.X, infoRect.Y + i * Game1.smallFont.LineSpacing, Ink);
         if (lines.Length > InfoLineCount) Label(b, "滚轮阅读", infoRect.Right - 78, infoRect.Bottom - 14, Muted, .6f);
-        Button(b, withdrawButton, "取出到背包", enabled: false); Button(b, depositButton, "存入箱子", enabled: false);
-        Label(b, "取放未接入", depositButton.Right + 8, depositButton.Y + 12, Muted, .65f);
+        Button(b, withdrawButton, "取出到背包", enabled: session.CanTransfer && !catalogMode && selectedPackSlot < 0 && selected is not null); Button(b, depositButton, "存入箱子", enabled: session.CanTransfer && selectedBackpackItem is not null);
+        Label(b, session.TransferBusy ? "正在取放…" : StardewModdingAPI.Context.IsMainPlayer ? "真实搬运" : "客机取放开发中", depositButton.Right + 8, depositButton.Y + 12, Muted, .65f);
         quantity.Draw(b); Button(b, qualityPick, QualityName(Qualities[qualityIndex]));
-        Button(b, generateButton, "生成到背包", active: session.CreativeEnabled, enabled: session.CreativeEnabled && selected is not null);
+        Button(b, generateButton, "生成到背包", active: session.CreativeEnabled, enabled: session.CreativeEnabled && !session.TransferBusy && selected is not null);
         Label(b, $"本人背包  {BackpackCapacity} 格 · {packPage + 1}/{PackPages} 页（点击查看，滚轮翻页）", x, packRect.Y - 26, Muted, .8f);
         for (int i = 0; i < packSlotsPerPage; i++)
         {

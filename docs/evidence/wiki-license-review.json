@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-05",
+  "sourceSite": "https://stardewvalleywiki.com",
+  "policyTitle": "Stardew Valley Wiki:Copyrights",
+  "policyRevision": 139502,
+  "policyUrl": "https://stardewvalleywiki.com/mediawiki/index.php?title=Stardew_Valley_Wiki:Copyrights&oldid=139502",
+  "declaredGeneralLicense": "CC-BY-NC-SA-3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+  "status": "general_policy_confirmed_page_specific_scope_still_required",
+  "notLegalGuarantee": true,
+  "requires": [
+    "attribution_and_source_links",
+    "applicable_noncommercial_use",
+    "share_alike_for_derived_material",
+    "mark_modifications",
+    "check_page_specific_exceptions_and_third_party_rights"
+  ],
+  "doesNotApplyAutomaticallyTo": [
+    "BWIKI_cache",
+    "game_assets",
+    "every_image_or_embedded_third_party_work"
+  ],
+  "currentPackageContainsWikiDataset": false
+}

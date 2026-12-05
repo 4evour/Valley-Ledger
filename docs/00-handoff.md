@@ -19,31 +19,37 @@
 
 ## 3. 已有工作（不等于目标完成）
 
-- `src/ValleyLedger/`：csproj、manifest、Protocol、Core/Transfer、GameStacks、WorldStorage、旧 StorageService；可编译草架。
-- 已新增 ModEntry、Catalog/ItemCatalog、Runtime/LedgerSession、UI/LedgerMenu 与 Core/CreativeGate；原生界面/目录/生成路径已通过编译，**尚未游戏内验证，更不是完整成品**。新入口不创建旧 StorageService，不保存中转库存。
-- `tests/ValleyLedger.CoreTests/` + `scripts/Test-Core.ps1`：25 项，含 8 项创造策略/数量/品质边界检查与 640,000 次种子随机移动；仅无游戏核心证据；可随仓库查看的报告为 docs/evidence/core-tests.json。
-- `scripts/knowledge/lua_literal.py`：不执行 Lua 的受限字面量读取；`normalize_snapshot.py`：离线研究规范化，输出强制留 work、releaseEligible=false。已有 26 项纯合成夹具回归；仍缺完整语义适配。
-- `work/wiki/normalized-research.json`：一次输出 2,150 目录项/486 变体/642 送礼源记录/36 鱼塘源记录，572 诊断；completeEncyclopediaItems=0，不等于完成百科。
-- work/sdk/dotnet.exe：SDK 6.0.428 已下载并校验；work/tools/ilspycmd.exe：8.2.0.7535；不用重装全局 SDK 或要求 Docker。
-- work/reference/StardewMods：固定 commit f804f7135d3f7c3aa663be9f78187cee0fe2f997。work/decompiled 仅本地游戏只读调查，不提交。
-- 原型在 Codex 输出目录，文件名 stardew-item-assistant-preview.html；布局已讨论，正式必须原生实现。
+- `ModEntry`、`Catalog/ItemCatalog`、`Runtime/LedgerSession`、`UI/LedgerMenu` 与 `Core/CreativeGate` 已有原生路径。入口**不启用旧 StorageService**，无中转库存或新增存档字段。
+- 房主真实取放已接入：`Core/TransferBatch.cs` + `Storage/NativeChestContainer.cs`；真实物品引用/原版 NetMutex，分箱同步移动、等锁重查、取消/超时隔离迟到回调。取消保留之前已完成的移动，不承诺整批回滚。
+- 客机全地图库存只读快照已接入：`Core/StockSnapshot.cs`，由房主扫描，128行/页，连接 nonce/序号、完整后原子替换显示、10秒超时、上限32,768组。**尚未实际传输验证，客机真实取放仍明确禁用。**
+- 核心测试61项通过，640,000次种子移动。新增真实游戏程序集测试18项：合成内容/最小身份夹具，验证实际 Inventory/getOne/属性/NetRoot内存增量/箱锁；无游戏进程、存档、SMAPI事件或网络传输。报告见 docs/evidence；不能冒充游戏实测。
+- `scripts/Test-All.ps1` 汇总核心、真实程序集适配、26项知识回归/Ruff、Mod编译和文档检查，写源码指纹；`Build-TestPackage.ps1` 调用新验证再按严格白名单打技术alpha包。不自动Release，不把技术包当完成。
+- 知识管线仍有受限Lua读取/离线研究规范化与26项回归。研究索引2,150目录/486变体/642送礼源/36鱼塘源、572诊断，**完整百科条目=0，releaseEligible=false**。完整语义与分发数据仍缺。英文Wiki通用许可已于本轮实际核对为CC BY-NC-SA 3.0（版权页revision139502），具体页面例外/署名仍需管线保留；BWIKI缓存不可借用这个许可。
+- work/sdk/dotnet.exe 6.0.428、work/tools/ilspycmd.exe 8.2；不重装SDK。参考源码 work/reference/StardewMods 固定 f804f7135d3f7c3aa663be9f78187cee0fe2f997；反编译仅留 work，不提交。
+- HTML原型仍在Codex输出目录，不是正式界面实现。
 
-## 4. 立即可继续的工作
+## 4. 立即继续的工作
 
-- 用现有 26 项知识管线回归保护后续语义适配；已修正重复模块第三次重新接受和非法送礼名称崩溃。仍需更多真实来源结构/冲突验证；研究输出不进分发数据。
-- 原生菜单/目录/生成已有第一条代码链路；先在隔离测试环境验证渲染、输入、容量与 host/peer 策略。当前只读房主库存，取放按钮明确未接入、没有用生成替代；客机全图仍未接入。
-- 核查原版地点完整/增量同步与远程锁，优先简化机制。旧 StorageService 不直接启用；先做受控验证，不宣称全局客机已支持。
-- 批量百科全栏目与授权核验继续，不从零逆向全部关系，不手填所有物品。
-- 完成后更新证据和状态，最后才打可用包；编译/核心通过不等于已游戏验证。
+1. 查看git diff与最新自动化报告；任何源码变化重新验证，不只改报告数字。当前工作不得被旧25项报告覆盖。
+2. 继续客机**真实全地图取放**，不能以房主可用/客机只读当最终需求完成。原生根/远程锁调查见09笔记；候选方案尚未选定，持久化中转未获批准。
+3. 在隔离测试环境验证原生渲染、输入、房主取放与生成；不得启动正式存档或覆盖既有Mod。游戏和双人验证仍未执行。
+4. 继续批量百科全栏目、版本条件与资料许可，不能逐物品手写、只留链接、把源码研究索引当完整百科。
+5. 审计后仅提交原创源码/测试/脚本/文档，正常推送。测试包明确alpha/缺口，完整目标仍active。
 
-## 5. 已知关键边界
+## 5. 本轮问题与关键边界
 
-ChestsAnywhere/ChestContainer 直接对真实库存与原版回调操作；RangeHandler 的客机范围为 GetActiveLocations，不能原样复制成我们的全地图承诺。NetMutex 与地点同步机制已读过部分本机实现，但没有双人测试。任何新同步/补丁方案仍是候选。
-
-游戏基线记录：Windows Steam 1.6.15，SMAPI 4.5.2，运行时 net6.0；后续运行测试前核对实装版本。真实箱子/背包实例不能按展示 ID 重建；生成仅属于显式创造操作。
+- 曾有一项真实程序集测试失败，已先复现再修复：headless Farmer 无构造夹具缺 `currentLocationRef`，而 NetLocationRef 又读 Game1 当前实例。夹具补充空位置引用与未构造的最小 Game1 getter 容器后18/18通过；没有删/跳过失败检查。它不是完整游戏模拟。
+- NetMutex按地点过滤会释放不在该地图的owner；全在线农民集合可保持远程锁。当前房主每次本线程取锁/移动/释放已验证合成路径，不能据此声称客机远程锁可用。
+- 两个 Inventory NetRoot 的内存增量往返已验证属性/守恒；**没有证明完整 Farmer/GameLocation 组合、保存或断网的原子性**。房主修改客机背包不会自动成为客机本地权威根更新，不能贸然放开。
+- 游戏记录版本Windows Steam1.6.15/SMAPI4.5.2，运行时net6.0；实际启动前复核。真实物品不得按展示ID重建。
 
 ## 6. 安全与仓库
 
 没有修改正式存档、没有覆盖现有 Mod。没有可用成品可宣称。GitHub 只提交经过审计的原创源码/测试/文档；work、research、游戏 DLL/贴图、存档、账号信息、未经许可 Wiki 数据不推送。当前公开仓库名已确定为带连字符的 Valley-Ledger，不再提拟用 ValleyLedger。
 
 本地 main 已配置 origin。2026-12-05 网络重试已恢复，远端初始为空且 receive-pack 通告 SHA-256；本地旧 SHA-1 初推被拒。已保留 work/git-sha1-metadata-20261205 与 bundle，字节核验后转换为 SHA-256，43 个工作文件未改；原始基线的转换后提交为 2a6bff7。2026-12-05 已正常推送到 origin/main，原生开发路径提交 198d13e 的完整本地/远端 SHA 已核对一致，未强推。之后更新以 git log、upstream 和 ls-remote 为准。
+
+### 最新网络与包状态（2026-12-05）
+
+- 本轮新增房主真实取放、客机分页只读快照与61+18项自动检查；技术测试包脚本已实际生成并验证ZIP（仅工程包，不是游戏内验收）。当前包版本0.1.0-alpha.2。
+- 本轮GitHub直连ls-remote重试分别出现连接重置、低速超时与443连接超时，不能声称本轮新提交已推送。旧的远端同步记录不代表新代码已经同步；恢复后正常fetch/fast-forward检查再push，禁止强推。无需因此停下本地开发。
