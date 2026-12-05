@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-05",
+  "version": "0.1.0-alpha.6",
+  "scope": "Isolated actual game/SMAPI. Programmatic native menu callbacks and rendering; not physical keyboard/IME/visual layout acceptance, not two-player transport.",
+  "gameProcessTested": true,
+  "twoComputerTested": false,
+  "mutedTestProcessOnly": true,
+  "gameAssemblyVersion": "1.6.15.24356",
+  "smapiVersion": "4.5.2",
+  "state": "passed",
+  "ticks": 335,
+  "nativeMenuDraws": 94,
+  "checks": [
+    {
+      "name": "save path is isolated before world creation",
+      "passed": true
+    },
+    {
+      "name": "four ordinary chest variants scanned across Farm/FarmHouse/Town/Forest",
+      "passed": true
+    },
+    {
+      "name": "synthetic fixture quantities are exact",
+      "passed": true
+    },
+    {
+      "name": "registered mod opens its native menu",
+      "passed": true
+    },
+    {
+      "name": "native menu uses full layout at actual viewport",
+      "passed": true
+    },
+    {
+      "name": "updated native ledger draws in the actual game",
+      "passed": true
+    },
+    {
+      "name": "bundled offline item articles load in the game session",
+      "passed": true
+    },
+    {
+      "name": "settings and help opens through the actual menu callback",
+      "passed": true
+    },
+    {
+      "name": "native help page draws with bundled encyclopedia count",
+      "passed": true
+    },
+    {
+      "name": "saved multiplayer opt-in does not mutate current-session transport",
+      "passed": true
+    },
+    {
+      "name": "host enables creative from native settings without console input",
+      "passed": true
+    },
+    {
+      "name": "creative save preserves the pending multiplayer preference",
+      "passed": true
+    },
+    {
+      "name": "native key capture persists the immediate open-key change",
+      "passed": true
+    },
+    {
+      "name": "saved config preserves independent creative and next-session multiplayer settings",
+      "passed": true
+    },
+    {
+      "name": "settings page with changed options draws without a callback exception",
+      "passed": true
+    },
+    {
+      "name": "return to ledger retains the native menu instance",
+      "passed": true
+    }
+  ],
+  "modAssemblySha256": "87e4d58f6e8018aa817e94141e4e4ac03c837c2a354bcd0621f2800a82307a81",
+  "knowledgeSha256": "ea61849bdfff2a7d6075bc5a64e4fb578ea9b782f8cdde57eea91b59e4b26599",
+  "settingsApplicationBoundary": "Save-next-session behavior and preservation checked; no farm reload or peer concurrency exercised."
+}

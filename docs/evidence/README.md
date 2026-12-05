@@ -1,3 +1,5 @@
+alpha.6新增 `native-settings-alpha6.json`：隔离静音真实游戏中原生设置/帮助及配置保存快速冒烟；`knowledge-coverage.json`更新为1,490条，仍未完成全部栏目覆盖。报告不包含存档或完整原始日志。
+
 # 已执行验证的有限证据
 
 alpha.5新增 `knowledge-coverage.json`（1,486个随包物品条目，完整覆盖仍未完成）与 `official-zh-text-review.json`（本次中文文字声明、来源与精确快照哈希审查）。最新单人实际游戏冒烟在本地work/runtime-solo-alpha4；旧表中的gameProcessTested=false只对应旧自动报告，不覆盖后来真实运行。双人未测。

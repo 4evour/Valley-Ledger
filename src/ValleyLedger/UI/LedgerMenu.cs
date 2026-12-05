@@ -9,7 +9,7 @@ using ValleyLedger.Runtime;
 namespace ValleyLedger.UI;
 
 /// <summary>Native game sprites/fonts/widgets only. No WebView, downloaded artwork, or held cursor item.</summary>
-internal sealed class LedgerMenu : IClickableMenu
+internal sealed partial class LedgerMenu : IClickableMenu
 {
     private static readonly string[] Tabs = { "概览", "获取", "用途", "加工", "送礼", "关联需求", "专属", "来源" };
     private static readonly int[] Qualities = { 0, 1, 2, 4 };
@@ -71,6 +71,7 @@ internal sealed class LedgerMenu : IClickableMenu
         packRect = new(x, packY + 28, packColumns * 56, 112);
         packPrev = new(packRect.Right + 12, packRect.Y + 4, 78, 42); packNext = new(packRect.Right + 12, packRect.Y + 58, 78, 42);
         statusRect = new(x, y + height - 42, width - 48, 30);
+        LayoutOptions();
     }
     private int PageSize => columns * rows;
     private int Pages => Math.Max(1, (filtered.Count + PageSize - 1) / PageSize);
@@ -117,6 +118,7 @@ internal sealed class LedgerMenu : IClickableMenu
     public override void receiveKeyPress(Keys key)
     {
         if (session.BlockMenuExit) { search.Selected = false; quantity.Selected = false; return; }
+        if (HandleOptionsKey(key)) return;
         if (key == Keys.Escape)
         {
             if (search.Selected || quantity.Selected) { search.Selected = false; quantity.Selected = false; return; }
@@ -129,6 +131,7 @@ internal sealed class LedgerMenu : IClickableMenu
     {
         if (session.BlockMenuExit) { search.Selected = false; quantity.Selected = false; return; }
         if (upperRightCloseButton.containsPoint(x, y)) { exitThisMenu(); return; }
+        if (HandleOptionsClick(x, y)) return;
         if (compact) return;
         search.Update(); quantity.Update();
         if (modeButton.Contains(x, y)) { catalogMode = !catalogMode; page = 0; Refilter(); return; }
@@ -175,6 +178,7 @@ internal sealed class LedgerMenu : IClickableMenu
     public override void receiveScrollWheelAction(int direction)
     {
         int x = Game1.getMouseX(true), y = Game1.getMouseY(true), delta = direction > 0 ? -1 : 1;
+        if (optionsOpen) { ScrollOptions(delta); return; }
         if (infoRect.Contains(x, y)) infoLine = Math.Clamp(infoLine + delta * 2, 0, Math.Max(0, InfoLines().Length - InfoLineCount));
         else if (packRect.Contains(x, y)) packPage = Math.Clamp(packPage + delta, 0, PackPages - 1);
         else if (!reading) page = Math.Clamp(page + delta, 0, Pages - 1);
@@ -227,8 +231,10 @@ internal sealed class LedgerMenu : IClickableMenu
             Label(b, "请调大窗口或降低游戏 UI 缩放后重开。", xPositionOnScreen + 28, yPositionOnScreen + 80, Muted, .8f);
             base.draw(b); drawMouse(b); return;
         }
+        if (optionsOpen) { DrawOptions(b); base.draw(b); drawMouse(b); return; }
         int x = xPositionOnScreen + 24, y = yPositionOnScreen;
         Label(b, "星谷万物簿", x, y + 22); Label(b, "VALLEY LEDGER  /  开发构建", x + 210, y + 28, Muted, .7f);
+        Button(b, optionsButton, "设置 / 帮助");
         Button(b, modeButton, catalogMode ? "全部目录" : "箱子库存", catalogMode);
         Button(b, stockButton, onlyStock ? "仅有库存 ✓" : "仅有库存", onlyStock, true);
         Button(b, qualityButton, qualityFilter < 0 ? "全部品质" : QualityName(qualityFilter), false, !catalogMode);
@@ -261,7 +267,7 @@ internal sealed class LedgerMenu : IClickableMenu
             Label(b, lines[infoLine + i], infoRect.X, infoRect.Y + i * Game1.smallFont.LineSpacing, Ink);
         if (lines.Length > InfoLineCount) Label(b, "滚轮阅读", infoRect.Right - 78, infoRect.Bottom - 14, Muted, .6f);
         Button(b, withdrawButton, "取出到背包", enabled: session.CanTransfer && !catalogMode && selectedPackSlot < 0 && selected is not null); Button(b, depositButton, "存入箱子", enabled: session.CanTransfer && selectedBackpackItem is not null);
-        Label(b, session.TransferBusy ? "正在取放…" : StardewModdingAPI.Context.IsMainPlayer ? "真实搬运" : "客机取放开发中", depositButton.Right + 8, depositButton.Y + 12, Muted, .65f);
+        Label(b, session.TransferBusy ? "正在取放…" : StardewModdingAPI.Context.IsMainPlayer ? "真实搬运" : session.CanTransfer ? "联机真实搬运" : "设置中启用联机取放", depositButton.Right + 8, depositButton.Y + 12, Muted, .65f);
         quantity.Draw(b); Button(b, qualityPick, QualityName(Qualities[qualityIndex]));
         Button(b, generateButton, "生成到背包", active: session.CreativeEnabled, enabled: session.CreativeEnabled && !session.TransferBusy && selected is not null);
         Label(b, $"本人背包  {BackpackCapacity} 格 · {packPage + 1}/{PackPages} 页（点击查看，滚轮翻页）", x, packRect.Y - 26, Muted, .8f);

@@ -22,7 +22,9 @@
       "installByExtractingModFolderIntoMods": true,
       "requiresPlayerPythonDockerOrBuildTools": false,
       "sameVersionForHostAndUsers": true,
-      "chineseQuickStartIncluded": true
+      "chineseQuickStartIncluded": true,
+      "nativeSettingsAndHelp": true,
+      "manualConfigEditingRequiredForCommonSettings": false
     }
   },
   "targetEnvironment": {
@@ -68,7 +70,8 @@
       "minimalRelevantBuildAndSmoke": true,
       "unavailableTwoComputerTestingBlocksDevelopmentOrPreviewPackaging": false,
       "documentUntestedBoundariesWithoutClaimingPass": true
-    }
+    },
+    "experimentalPreferenceApplication": "persist_then_apply_on_next_farm_load"
   },
   "safety": {
     "testOnRealUserSave": false,

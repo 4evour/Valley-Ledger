@@ -24,7 +24,7 @@ internal sealed class PolicyReply
 }
 
 /// <summary>No transit inventories or save-data hooks. Creative actions only affect the local farmer.</summary>
-internal sealed class LedgerSession
+internal sealed partial class LedgerSession
 {
     private readonly IModHelper helper;
     private readonly IMonitor monitor;
@@ -60,14 +60,14 @@ internal sealed class LedgerSession
     public IReadOnlyList<LedgerItem> Stock { get; private set; } = Array.Empty<LedgerItem>();
     public int ChestCount { get; private set; }
     public bool CreativeEnabled => Context.IsWorldReady && (Context.IsMainPlayer ? config.EnableCreativeMode : gate.Enabled);
-    public string Status { get; private set; } = "开发构建：尚未完成游戏内与双人验证。";
+    public string Status { get; private set; } = "加载农场后可查看共享库存与离线百科。";
     public int Revision { get; private set; }
     public LedgerSession(IModHelper helper, IMonitor monitor, ModConfig config, string modId)
-    { this.helper = helper; this.monitor = monitor; this.config = config; this.modId = modId; Catalog = new(monitor); peers = new(helper, monitor, config, modId, ExecutePeerTransfer); }
+    { this.helper = helper; this.monitor = monitor; this.config = config; preferences = CopyPreferences(config); this.modId = modId; Catalog = new(monitor); peers = new(helper, monitor, config, modId, ExecutePeerTransfer); }
 
     public void Begin()
     {
-        Reset(); session = Guid.NewGuid().ToString("N"); peers.Begin(session); Catalog.Load(); LoadKnowledge();
+        Reset(); ApplySavedPreferences(); session = Guid.NewGuid().ToString("N"); peers.Begin(session); Catalog.Load(); LoadKnowledge();
         if (!Context.IsMainPlayer) { gate.Begin(Game1.MasterPlayer.UniqueMultiplayerID); snapshots.Begin(gate.Host); RequestPolicy(); }
         Refresh();
     }
@@ -84,7 +84,7 @@ internal sealed class LedgerSession
         try
         {
             ScanHostStock();
-            Status = $"已扫描 {ChestCount} 个普通箱子；房主真实取放路径已接入（开发构建，尚未游戏内验证）。";
+            Status = $"已汇总 {ChestCount} 个普通箱子。选择物品可取出，点击背包物品可存入。";
         }
         catch (Exception ex)
         { Stock = Array.Empty<LedgerItem>(); ChestCount = 0; Status = "库存读取失败；未修改任何物品。详见 SMAPI 日志。"; monitor.Log(ex.ToString(), LogLevel.Error); }
@@ -320,7 +320,10 @@ internal sealed class LedgerSession
     public void SetCreative(bool enabled)
     {
         if (!Context.IsWorldReady || !Context.IsMainPlayer) return;
-        config.EnableCreativeMode = enabled; helper.WriteConfig(config);
+        if (TransferBusy) { Status = "取放尚未结束，请完成后再修改设置。"; Revision++; return; }
+        ModConfig next = CopyPreferences(preferences); next.EnableCreativeMode = enabled;
+        if (!SavePreferences(next)) return;
+        config.EnableCreativeMode = enabled;
         foreach (var pair in peerNonces) SendPolicy(pair.Key, pair.Value);
         Status = enabled ? "房主已开启独立生成模式；生成不会扣除箱子库存。" : "房主已关闭独立生成模式。"; Revision++;
     }

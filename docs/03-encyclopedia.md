@@ -1,8 +1,8 @@
 # 03 百科数据规范与批量管线
 
-## alpha.5 资料落地更新
+## alpha.6 资料落地更新
 
-当前随包包含1,486个物品条目，由官方中文Wiki离线快照2,301页批量提取；使用其明确的文字专属CC BY-SA 3.0声明，不使用许可未明的BWIKI缓存。栏目全部保留、缺失明确标注，不宣称完整覆盖。说明与复现见[10](10-knowledge-pipeline.md)，版权见[KNOWLEDGE-LICENSE](KNOWLEDGE-LICENSE.md)。
+当前随包包含1,490个物品条目，由官方中文Wiki离线快照2,301页批量提取；使用其明确的文字专属CC BY-SA 3.0声明，不使用许可未明的BWIKI缓存。栏目全部保留、缺失明确标注，不宣称完整覆盖。说明与复现见[10](10-knowledge-pipeline.md)，版权见[KNOWLEDGE-LICENSE](KNOWLEDGE-LICENSE.md)。
 
 ## 1. 核心原则
 

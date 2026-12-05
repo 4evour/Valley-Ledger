@@ -21,6 +21,23 @@ from wiki_document import DocumentParser, extract_document, plain, tidy
 SITE = "https://zh.stardewvalleywiki.com"
 LICENSE = "CC-BY-SA-3.0"
 LICENSE_URL = "https://creativecommons.org/licenses/by-sa/3.0/"
+# Only explicit article classifications narrow an otherwise exact-name join.
+# Never assign an ID just because a page sounds like a particular item.
+CATEGORY_TYPES = {
+    "家具": {"F", "BC"},
+    "墙壁装饰": {"F", "BC"},
+    "地毯": {"F"},
+    "床": {"F"},
+    "帽子": {"H"},
+    "古物": {"O"},
+    "矿物": {"O"},
+    "动物制品": {"O"},
+    "鱼": {"O"},
+    "蔬菜": {"O"},
+    "水果": {"O"},
+    "烹饪": {"O"},
+    "种子": {"O"},
+}
 
 
 def sha256(data: bytes) -> str:
@@ -91,7 +108,7 @@ def compile_snapshot(snapshot: Path, catalog: dict, review: dict, overrides: dic
             catalog_by_id[item_id] = item
     result = {
         "schemaVersion": 1,
-        "dataVersion": "official-zh-" + imported["snapshotId"],
+        "dataVersion": "official-zh-" + imported["snapshotId"] + "-identity-v2",
         "distributionEligible": True,
         "releaseEligible": False,
         "license": LICENSE,
@@ -147,6 +164,20 @@ def compile_snapshot(snapshot: Path, catalog: dict, review: dict, overrides: dic
             names = {title, page["title"]}
             names.update(tidy(plain(n)).split("\n")[0] for n in headers)
             candidates = set().union(*(by_name[name] for name in names))
+            type_evidence = (
+                sorted(categories & CATEGORY_TYPES.keys())
+                if len(candidates) > 1
+                else []
+            )
+            allowed_types = set().union(
+                *(CATEGORY_TYPES[category] for category in type_evidence)
+            )
+            if allowed_types:
+                candidates = {
+                    candidate
+                    for candidate in candidates
+                    if candidate.split(")", 1)[0][1:] in allowed_types
+                }
             override = overrides.get(title)
             if override is not None:
                 item_id = override["itemId"]
@@ -276,6 +307,18 @@ def compile_snapshot(snapshot: Path, catalog: dict, review: dict, overrides: dic
         result["items"][item_id] = {
             "itemId": item_id,
             "name": catalog_by_id[item_id]["name"],
+            "identityBinding": {
+                "method": "reviewed_override"
+                if override
+                else "exact_unique_name_and_article_type"
+                if type_evidence
+                else "exact_unique_name",
+                "gameVersion": catalog.get("gameVersion", "unknown"),
+                "gameName": catalog_by_id[item_id]["name"],
+                "articleTitle": title,
+                "articleCategoriesUsed": type_evidence,
+                "overrideReason": override.get("reason", "") if override else "",
+            },
             "fields": fields,
         }
     result["coverage"] = {
