@@ -4,6 +4,8 @@
 
 ## alpha.9 当前接续（优先于后文历史）
 
+GitHub同步已恢复：本轮普通push成功把main从0a0c331推进到d87dc05，包含此前待推送的alpha.8与本轮alpha.9全部源码和分发记录。旧低速超时已解除，不要继续把它当当前阻塞；不强推、不自动Release。
+
 alpha.9已从干净源码0b2a4f8构建：生产reader接受1,863条，Mod/reader均0警告0错误，ZIP白名单/逐文件hash与覆盖报告一致性通过。包1,220,531字节，SHA256 `0a5224a9cfc30e1d466ec22b41964cd573fc824589c9dcfd5e1c59cd6d0c8b23`，在artifacts/distribution-alpha9；ZIP/sha256/中文先读我/安装与更新说明已复制聊天outputs。见evidence/distribution-alpha9.json，不自动Release；GitHub同步状态以实际push结果为准。
 
 本轮继续百科实际内容，没有重启游戏/扩测试平台。生产 **1,863条**，新增果酱(O344)和腌菜(O342)，通过机器明确产物链接+共用页标题完整名称分项+游戏目录唯一名称绑定，标为shared_named_output_article并保留两种制品各自条件；没有猜编号、近似图像或类别展开。

@@ -45,5 +45,12 @@
     "ValleyLedger/assets/knowledge/ledger.json"
   ],
   "completeEncyclopedia": false,
-  "stableRelease": false
+  "stableRelease": false,
+  "githubSync": {
+    "confirmedPushed": true,
+    "branch": "main",
+    "confirmedRemoteCommit": "d87dc05",
+    "includesPendingAlpha8AndAlpha9": true,
+    "releaseCreated": false
+  }
 }
