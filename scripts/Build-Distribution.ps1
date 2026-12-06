@@ -23,6 +23,9 @@ $reader = $readerOutput | ConvertFrom-Json
 $coverage = Get-Content -LiteralPath (Join-Path $root 'docs/evidence/knowledge-coverage.json') -Raw | ConvertFrom-Json
 $bookHash = (Get-FileHash -LiteralPath $book -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($coverage.items -ne $reader.ItemCount -or $coverage.dataVersion -ne $reader.Version -or $coverage.dataSha256 -ne $bookHash) { throw 'Bundled knowledge and coverage report are out of sync.' }
+$categoryAudit = Get-Content -LiteralPath (Join-Path $root 'docs/evidence/item-category-audit.json') -Raw | ConvertFrom-Json
+$classifierHash = (Get-FileHash -LiteralPath (Join-Path $root 'src/ValleyLedger/Catalog/ItemCategories.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($categoryAudit.productionClassifierSha256 -ne $classifierHash) { throw 'Item category audit is out of sync with the classifier.' }
 $runtimeEvidence = Get-Content -LiteralPath (Join-Path $root 'docs/evidence/local-multiplayer-alpha8.json') -Raw | ConvertFrom-Json
 $runtimeSourcesMatch = $true
 foreach ($source in $runtimeEvidence.sourceSha256.PSObject.Properties) {
@@ -43,6 +46,8 @@ $files = [ordered]@{
     'LICENSE' = 'LICENSE'
     'THIRD-PARTY-NOTICES.md' = 'THIRD-PARTY-NOTICES.md'
     '先读我.txt' = 'docs/QUICKSTART.zh-CN.txt'
+    '物品分类与覆盖.md' = 'docs/11-item-categories.md'
+    'evidence/item-category-audit.json' = 'docs/evidence/item-category-audit.json'
     '安装与使用.md' = 'docs/INSTALL.zh-CN.md'
     'KNOWLEDGE-LICENSE.md' = 'docs/KNOWLEDGE-LICENSE.md'
     'KNOWLEDGE-COVERAGE.json' = 'docs/evidence/knowledge-coverage.json'
@@ -67,7 +72,7 @@ foreach ($name in $files.Keys) { $hashes[$name] = (Get-FileHash -LiteralPath (Jo
     localMultiplayerEvidence='LOCAL-MULTIPLAYER-SMOKE.json'
     localMultiplayerSourcesMatch=$runtimeSourcesMatch
     localMultiplayerEvidenceScope=if ($runtimeSourcesMatch) { 'Two-process localhost smoke of matching production C# source before metadata-only version bump; this ZIP binary was not relaunched.' } else { 'Historical two-process localhost source evidence; current C# source differs and was not relaunched.' }
-    knownLimits=@('New installs enable peer real transfers; explicit existing configuration is retained.', 'Two-computer concurrency, disconnect/save/reconnect are untested.', 'Missing encyclopedia articles/columns remain explicitly marked.')
+    knownLimits=@('Real transfers are always enabled; native safety guard and same-version peer handshake are still required.', 'Two-computer concurrency, disconnect/save/reconnect are untested.', 'Empty encyclopedia columns show a short no-data label; provenance and coverage states are in Sources.')
     files=$hashes
 } | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $package 'BUILD-INFO.json') -Encoding utf8
 Compress-Archive -LiteralPath $package -DestinationPath $zip

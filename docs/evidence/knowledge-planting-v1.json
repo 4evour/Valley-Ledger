@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-06",
+  "requirementIds": [
+    "ENC-01",
+    "ENC-02",
+    "ENC-03",
+    "UI-01",
+    "INV-01",
+    "INV-03",
+    "MP-01",
+    "REL-01"
+  ],
+  "dataVersion": "official-zh-20260811T015121Z-7206e5e0cacc-subject-pixels-v1-recipes-v3-planting-v1",
+  "dataSha256": "29d8a217d94bbc8dba4378bd6758f321797b5d04bfdfff644e2a4b5a28c44a81",
+  "items": 1863,
+  "newItems": 0,
+  "plantingRouting": {
+    "items": 69,
+    "movedIntactBlocks": 311,
+    "inferredPlantingRules": false
+  },
+  "commonRouting": {
+    "items": 559,
+    "movedIntactBlocks": 815
+  },
+  "priorFactPreservation": "All alpha10 block texts match after documented known decoration/markup and whitespace normalization; column locations may differ.",
+  "unexplainedPriorBlockLoss": 0,
+  "checks": {
+    "plantingFixtures": 3,
+    "knowledgeReaderRenderingChecks": 17,
+    "focusedActualGameReport": "docs/evidence/ui-transfer-alpha11.json"
+  },
+  "completeEncyclopedia": false,
+  "notClaimed": [
+    "all item columns complete",
+    "all flavored product variants enumerated in base registry",
+    "physical mouse verification",
+    "fresh two-player test"
+  ]
+}

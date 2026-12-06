@@ -13,6 +13,7 @@ internal sealed class LedgerItem
     public string Name { get; init; } = "";
     public string InternalName { get; init; } = "";
     public string Description { get; init; } = "";
+    public string Category { get; init; } = ItemCategories.Other;
     public int Quality { get; init; }
     public int Count { get; init; }
     public Item? Icon
@@ -54,7 +55,8 @@ internal sealed class ItemCatalog
                     ParsedItemData? data = type.GetData(id);
                     if (data is null || data.IsErrorItem || !seen.Add(data.QualifiedItemId)) continue;
                     items.Add(new LedgerItem { Key = data.QualifiedItemId, ItemId = data.QualifiedItemId,
-                        Name = data.DisplayName, InternalName = data.InternalName, Description = data.Description });
+                        Name = data.DisplayName, InternalName = data.InternalName, Description = data.Description,
+                        Category = ItemCategories.For(data.QualifiedItemId, data.Category, data.ObjectType) });
                 }
                 catch (Exception ex) { Errors++; monitor.Log($"Catalog {type.Identifier}{id}: {ex.Message}", LogLevel.Trace); }
             }

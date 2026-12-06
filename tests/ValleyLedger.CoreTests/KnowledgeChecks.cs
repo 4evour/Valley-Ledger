@@ -43,12 +43,12 @@ internal static class KnowledgeChecks
         test("knowledge validates all columns and renders source text without a game", () =>
         {
             var book = Load(); string text = book.Render(Id, "overview");
-            check(book.ItemCount == 1 && text.Contains("数量 3") && text.Contains("夜间") && text.Contains("部分来源资料"), "content/condition lost");
+            check(book.ItemCount == 1 && text.Contains("数量 3") && text.Contains("夜间") && !text.Contains("部分来源资料") && !text.Contains("离线百科："), "content/condition lost");
         });
         test("knowledge absent data and missing IDs never imply no uses", () =>
         {
-            check(KnowledgeBook.Empty.Render(Id, "uses").Contains("不代表物品没有"), "empty book implies no uses");
-            check(Load().Render("(O)900002", "uses").Contains("尚未覆盖"), "unknown item substituted by name");
+            check(KnowledgeBook.Empty.Render(Id, "uses") == "暂无资料", "empty book implies no uses");
+            check(Load().Render("(O)900002", "uses") == "暂无资料", "unknown item substituted by name");
             check(Load().Render(Id, "invalid") == "未知百科栏目。", "unknown column aliased");
         });
         test("knowledge license attribution changes and release gates cannot be omitted", () =>
@@ -96,7 +96,7 @@ internal static class KnowledgeChecks
         {
             Reject(d => d.Items[Id].Fields["overview"].State = "conflict"); Reject(d => d.Items[Id].Fields["overview"].State = "parse_error");
             var book = Load(d => { var f = d.Items[Id].Fields["overview"]; f.State = "conflict"; f.Notes = new[] { "来源数量有冲突。" }; });
-            check(book.Render(Id, "overview").Contains("来源存在冲突") && book.Render(Id, "overview").Contains("数量 3"), "conflict silently erased source claims");
+            check(book.Render(Id, "sources").Contains("来源存在冲突") && !book.Render(Id, "overview").Contains("来源存在冲突") && book.Render(Id, "overview").Contains("数量 3"), "conflict silently erased source claims");
         });
         test("knowledge unknown is distinct from explicit negative and nonapplicability", () =>
         {
@@ -112,7 +112,7 @@ internal static class KnowledgeChecks
         test("knowledge exact qualified IDs never merge variants or use display-name fallback", () =>
         {
             Reject(d => d.Items[Id].ItemId = "(O)900002");
-            var book = Load(); check(book.Render("(O)900001/color", "overview").Contains("尚未覆盖") && book.Render("合成条目", "overview").Contains("尚未覆盖"), "variant/name received another item's facts");
+            var book = Load(); check(book.Render("(O)900001/color", "overview") == "暂无资料" && book.Render("合成条目", "overview") == "暂无资料", "variant/name received another item's facts");
         });
         test("knowledge source panel retains revision hash license attribution and template caveat", () =>
         {
@@ -128,7 +128,7 @@ internal static class KnowledgeChecks
         test("knowledge covered state cannot contain unclassified unknown blocks", () =>
         {
             Reject(d => d.Items[Id].Fields["overview"].State = "not_covered");
-            check(Load().Render(Id, "processing").Contains("不是已核验没有"), "unknown state inferred absence");
+            check(Load().Render(Id, "processing") == "暂无资料", "unknown state inferred absence");
         });
     }
 }

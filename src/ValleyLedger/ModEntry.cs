@@ -16,8 +16,7 @@ public sealed class ModEntry : Mod
         try { PeerInventoryGuard.Install(new HarmonyLib.Harmony(ModManifest.UniqueID)); }
         catch (Exception ex)
         {
-            config.EnableExperimentalMultiplayerTransfers = false;
-            Monitor.Log($"Native peer guard unavailable; experimental transfers disabled: {ex}", LogLevel.Error);
+            Monitor.Log($"Native peer guard unavailable; peer transfers unavailable: {ex}", LogLevel.Error);
         }
         session = new LedgerSession(helper, Monitor, config, ModManifest.UniqueID);
         helper.Events.GameLoop.UpdateTicked += (_, _) => session.Tick();
@@ -40,7 +39,7 @@ public sealed class ModEntry : Mod
         {
             if (!Context.IsMainPlayer && Game1.client is not null) Game1.ExitToTitle();
         });
-        Monitor.Log("开发预览版：按 B 打开万物簿。离线百科随包读取；联机真实取放新安装默认开启，仍需双方同版；旧配置选择保留。双人场景验证范围见包内说明。", LogLevel.Warn);
+        Monitor.Log("开发预览版：按 B 打开万物簿。离线百科随包读取；真实取放固定启用，联机仍需双方同版。双人场景验证范围见包内说明。", LogLevel.Warn);
     }
     private void OnButton(object? sender, ButtonPressedEventArgs e)
     {

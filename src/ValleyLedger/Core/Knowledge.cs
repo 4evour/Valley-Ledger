@@ -184,20 +184,29 @@ internal sealed class KnowledgeBook
     public string Render(string itemId, string column)
     {
         if (!Fields.Contains(column)) return "未知百科栏目。";
-        if (data is null) return "尚未导入具备来源许可审查记录且通过结构校验的离线百科资料。\n\n这是开发缺口，不代表物品没有获取途径、配方、送礼或其他用途。完整八栏目仍是交付要求。";
-        if (!data.Items.TryGetValue(itemId, out KnowledgeItem? item)) return $"当前离线资料集 {data.DataVersion} 尚未覆盖此物品。\n\n不根据缺失资料推断没有用途，也不把原版资料自动套用于扩展 Mod。";
+        if (data is null || !data.Items.TryGetValue(itemId, out KnowledgeItem? item)) return "暂无资料";
         KnowledgeField field = item.Fields[column];
-        StringBuilder output = new($"离线百科：{data.DataVersion}\n原版 Wiki 快照；未逐条核验当前游戏/Mod。\n");
-        output.AppendLine(field.State switch
+        StringBuilder output = new();
+        if (column == "sources")
         {
-            "conflict" => "【来源存在冲突】以下并列保留来源说法，不自动选择。",
-            "parse_error" => "【解析缺口】可显示已读取部分，但不视为完整栏目。",
-            "not_covered" => "【尚未覆盖】不是已核验没有。",
-            "verified_none" => "【来源明确记载没有】适用范围仍以来源为准。",
-            "not_applicable" => "【来源记载不适用】不从当前存档推断。",
-            _ => field.Complete ? "【来源栏目已覆盖】" : "【部分来源资料】不承诺已穷尽所有规则。"
-        });
-        foreach (string note in field.Notes) output.AppendLine("• " + note);
+            output.AppendLine($"离线百科：{data.DataVersion}\n原版 Wiki 快照；未逐条核验当前游戏/Mod。");
+            string[] labels = { "概览", "获取", "用途", "加工", "送礼", "关联需求", "专属", "来源" };
+            for (int i = 0; i < Fields.Count; i++)
+            {
+                KnowledgeField sourceField = item.Fields[Fields[i]];
+                string state = sourceField.State switch
+                {
+                    "conflict" => "来源存在冲突",
+                    "parse_error" => "解析缺口",
+                    "not_covered" => "暂无资料",
+                    "verified_none" => "来源明确记载没有",
+                    "not_applicable" => "来源记载不适用",
+                    _ => sourceField.Complete ? "来源栏目已覆盖" : "部分来源资料"
+                };
+                output.AppendLine(labels[i] + "：" + state);
+                foreach (string note in sourceField.Notes) output.AppendLine("• " + note);
+            }
+        }
         string heading = "";
         foreach (KnowledgeBlock block in field.Blocks)
         {
@@ -215,6 +224,7 @@ internal sealed class KnowledgeBook
                 output.AppendLine($"\n{source.Title} · 修订 {source.RevisionId}\n{(source.TimestampKind == "snapshot_published" ? "快照发布" : "采集")}：{source.FetchedAt}\n{Uri.UnescapeDataString(source.Url)}\n贡献历史：{Uri.UnescapeDataString(source.HistoryUrl)}\n文字许可声明：{source.LicenseNotice}\n渲染 SHA-256：{source.RenderedSha256}\n模板依赖 {source.DependencyTitles.Length} 项，未锁定全部修订；不是原子模板快照。");
             }
         }
-        return output.ToString();
+        string rendered = output.ToString().Trim();
+        return rendered.Length > 0 ? rendered : "暂无资料";
     }
 }

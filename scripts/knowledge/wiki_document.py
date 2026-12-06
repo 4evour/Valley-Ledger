@@ -191,6 +191,7 @@ class DocumentParser(HTMLParser):
 
 
 def tidy(text: str) -> str:
+    text = re.sub(r'data-sort-value="[0-9.,+-]+"', "", text)
     return "\n".join(
         line
         for raw in text.replace("\xa0", " ").splitlines()
@@ -235,6 +236,9 @@ def plain(node: Node | str) -> str:
             "Artisan",
             "Agriculturist",
             "Cooking Channel",
+            "Pierre Icon",
+            "Morris Icon",
+            "Traveling Cart Icon",
         }:
             return ""
         colored_product = re.fullmatch(
@@ -253,8 +257,14 @@ def plain(node: Node | str) -> str:
                 "Pickles": "腌菜",
                 "Roe": "鱼籽",
             }[colored_product[1]]
+        if label in {"Spring", "Summer", "Fall", "Winter"}:
+            return ""
+        stage = re.fullmatch(r".+ Stage (\d+)", label)
+        if stage:
+            return "阶段 " + stage[1]
         return {
             "Gold": "金",
+            "HeartIconLarge": "心",
             "Energy": "能量",
             "Health": "生命值",
             "Silver Quality Icon": "银星",

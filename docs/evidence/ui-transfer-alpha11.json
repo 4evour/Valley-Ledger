@@ -1,0 +1,132 @@
+{
+  "state": "passed",
+  "stage": 3,
+  "ticks": 360,
+  "draws": 118,
+  "checks": [
+    {
+      "name": "save path is isolated before world creation",
+      "passed": true
+    },
+    {
+      "name": "four ordinary chest variants scanned across Farm/FarmHouse/Town/Forest",
+      "passed": true
+    },
+    {
+      "name": "synthetic fixture quantities are exact",
+      "passed": true
+    },
+    {
+      "name": "registered mod opens its native menu",
+      "passed": true
+    },
+    {
+      "name": "native menu uses full layout at actual viewport",
+      "passed": true
+    },
+    {
+      "name": "updated menu actually rendered in the game process",
+      "passed": true
+    },
+    {
+      "name": "real transfer available without opt-in setting",
+      "passed": true
+    },
+    {
+      "name": "actual wine and diamond catalog definitions are classified",
+      "passed": true
+    },
+    {
+      "name": "every registered catalog entry has a category",
+      "passed": true
+    },
+    {
+      "name": "larger-font body has padding and does not overlap transfer controls at actual viewport",
+      "passed": true
+    },
+    {
+      "name": "expanded reading cannot trigger hidden transfer controls",
+      "passed": true
+    },
+    {
+      "name": "category picker filters actual item list",
+      "passed": true
+    },
+    {
+      "name": "wine is searchable in encyclopedia mode",
+      "passed": true
+    },
+    {
+      "name": "encyclopedia action selects real chest row before taking items",
+      "passed": true
+    },
+    {
+      "name": "all preset fills selected chest quantity",
+      "passed": true
+    },
+    {
+      "name": "one preset resets quantity",
+      "passed": true
+    },
+    {
+      "name": "native take button moves seven existing wood; total remains 85",
+      "passed": true
+    },
+    {
+      "name": "native deposit button returns three actual wood; total remains 85",
+      "passed": true
+    },
+    {
+      "name": "pumpkin seed planting facts render without source banners",
+      "passed": true
+    }
+  ],
+  "error": null,
+  "game": "1.6.15.24356",
+  "smapi": "4.5.2",
+  "language": "zh",
+  "harnessBoundary": "Actual installed game/SMAPI; Program.GetAppDataFolder and Constants.SavesPath redirected; audio category writes forced to zero in this test process. New vanilla world and original synthetic chest fixtures. Native menu receives programmatic callbacks, not physical keyboard/mouse. No two-player transport or manual input proof. Not a distributable harness.",
+  "gameProcessTested": true,
+  "twoComputerTested": false,
+  "savesPath": "D:\\Valley Ledger\\work\\runtime-ui-alpha11\\AppData\\StardewValley\\Saves",
+  "recordedAtUtc": "2026-12-06T08:23:37.0540941Z",
+  "requirementIds": [
+    "INV-01",
+    "INV-03",
+    "UI-01",
+    "ENC-01",
+    "ENC-02",
+    "MP-01"
+  ],
+  "version": "0.1.0-alpha.11",
+  "physicalMouseTested": false,
+  "freshMultiplayerTested": false,
+  "manualUserSession": "Existing alpha10 test game/save were not modified or stopped.",
+  "sourceSha256": {
+    "src/ValleyLedger/Catalog/ItemCatalog.cs": "0cdc92df4b4bc16aa13717e2304fbd6ec1f380bac27f9d74d2a6c6acfec4a15c",
+    "src/ValleyLedger/Catalog/ItemCategories.cs": "45c09aed9ab5c1e99872cf42a66b2b3201cd1e4d91e8cf66d5c178ad14b30705",
+    "src/ValleyLedger/Core/CreativeGate.cs": "61fb49d803c0e64a9486157927fc4e93c29067eb34569bfd38386304ceb1c6e8",
+    "src/ValleyLedger/Core/Knowledge.cs": "8709272cac2a915b479a6ee3d76bbea8b253e788308a29e48aa02304234c516c",
+    "src/ValleyLedger/Core/PeerTransferClient.cs": "b9880103d22f49f70915bbf2e1659abe3d64fff5044251ac3f5b11a5d0530801",
+    "src/ValleyLedger/Core/PeerTransferProtocol.cs": "82f77f075d8213354d41796f45c1fa1fb0a31a6aaf39adb70667b57b5a3d0009",
+    "src/ValleyLedger/Core/StockSnapshot.cs": "acf9ab513ca66c2cd677b02f15b57bbbed37ee013721ebd09268d46578101b5c",
+    "src/ValleyLedger/Core/Transfer.cs": "ea71a5f7dcd4ff7961a78f438d28aacfd9daa290cc64bde036b2bf617e24e706",
+    "src/ValleyLedger/Core/TransferBatch.cs": "04ce4cf1a9c7ffac881a0c403697e19bf766ff4a3b576a03db3303eabd76c3e8",
+    "src/ValleyLedger/ModEntry.cs": "72bf3011b2c5afdb6f9c570c8fe5363896b21836f086a3026e8d1cf08f2de802",
+    "src/ValleyLedger/Protocol.cs": "035d1c77b6f4fc8a5c1fbe86faa48de9d14134b2f983454e4e5d5feaa07991fe",
+    "src/ValleyLedger/Runtime/LedgerSession.cs": "f8aaa837f079476a524c3b06f20574024795000405ee2efd4934df01dbace516",
+    "src/ValleyLedger/Runtime/LedgerSession.Preferences.cs": "d54203aec2553e8001421f09a99b5f830ac4a45acfc95a971e9cf360f24241ba",
+    "src/ValleyLedger/Runtime/PeerInventoryGuard.cs": "5aff90965533596055aa182b538f0712e90dad50b070b740d8d6a79afb825fa7",
+    "src/ValleyLedger/Runtime/PeerTransferRuntime.cs": "bfef7668b70aba43b786cf398e36f5c8a03583d53385c8217f05cb05edfa788b",
+    "src/ValleyLedger/Storage/GameStacks.cs": "3551871957ede70caaa2211f2b5da88e390a3ac34b297bd74c94622dff7bbbd4",
+    "src/ValleyLedger/Storage/NativeChestContainer.cs": "a367c56f77bc7fb5eb045bb6368e9bd6afd01842c6003ff6c99cade4033e9cc2",
+    "src/ValleyLedger/Storage/NativeInventorySync.cs": "3712fccb3f04f00aafc67ac13eec758e6ff6c3963800789c9a9a87e84995e92a",
+    "src/ValleyLedger/Storage/NativePeerTransfer.cs": "fe717dbcf309853a6fe111acccef56dd19c556018be2050526b2e091c62a0f00",
+    "src/ValleyLedger/Storage/StorageService.cs": "f5c2d53d3e7b725ccb24c86d91f33edd6865d835e3f572db6b2060c3171fcdef",
+    "src/ValleyLedger/Storage/WorldStorage.cs": "45aeb3a4c14d2cf0570ff015678711e819d707d8e809072891589932825a6ce7",
+    "src/ValleyLedger/UI/LedgerMenu.cs": "51c95b8c3f17f88e9e449387bade7d8fb2cbe09c9297cf440e081cd6e5a090c9",
+    "src/ValleyLedger/UI/LedgerMenu.Options.cs": "f0220c07e8e603131a9776744b43d3e8fb64c04d64e5fe4710fbd9f5869d33dd",
+    "src/ValleyLedger/UI/LedgerMenu.Presentation.cs": "4f58dc99c9fac0f8dcd361ba38528ec55c3699774e0ca1108e174ff8ea817b57"
+  },
+  "postSmokeChange": "Final taxonomy mapped from installed vanilla categories and type definitions: 25 player-facing categories plus All, with reviewed category-zero IDs and a two-page picker. Four focused category checks, offline reconciliation of 2446 registry IDs against current 807 object definitions, and final build cover these edits. No subsequent game run or physical-input verification is claimed."
+}

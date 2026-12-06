@@ -26,6 +26,18 @@ void Test(string name, Action action)
     try { action(); checks.Add(new { name, passed = true, error = (string?)null }); Console.WriteLine($"PASS {name}"); }
     catch (Exception ex) { failures++; checks.Add(new { name, passed = false, error = ex.Message }); Console.WriteLine($"FAIL {name}: {ex.Message}"); }
 }
+if (args.Length == 1 && args[0] == "--categories-only")
+{
+    CategoryChecks.Register(Test, Check);
+    Console.WriteLine(JsonSerializer.Serialize(new { checks = checks.Count, failures, scope = "item category rules only; no game or truth-of-metadata claim" }));
+    return failures == 0 ? 0 : 1;
+}
+if (args.Length == 1 && args[0] == "--knowledge-only")
+{
+    KnowledgeChecks.Register(Test, Check);
+    Console.WriteLine(JsonSerializer.Serialize(new { checks = checks.Count, failures, scope = "knowledge reader and rendering only" }));
+    return failures == 0 ? 0 : 1;
+}
 var stacks = new TestStacks();
 List<TestItem?> Items(params TestItem?[] values) => values.ToList();
 int Move(IList<TestItem?> from, int slot, IList<TestItem?> to, int capacity, int amount) => Transfer.Move(from, slot, to, capacity, amount, stacks);

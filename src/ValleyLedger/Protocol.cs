@@ -34,6 +34,4 @@ internal sealed class ModConfig
 {
     public StardewModdingAPI.SButton OpenKey { get; set; } = StardewModdingAPI.SButton.B;
     public bool EnableCreativeMode { get; set; } = false;
-    // Legacy config key retained for upgrades; new installs enable shared transfers.
-    public bool EnableExperimentalMultiplayerTransfers { get; set; } = true;
 }

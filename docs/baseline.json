@@ -9,7 +9,7 @@
     "repository": "4evour/Valley-Ledger",
     "namespace": "ValleyLedger",
     "modId": "ValleyLedger.Core",
-    "localRoot": "D:/StardewItemAssistant",
+    "localRoot": "D:/Valley Ledger",
     "gitObjectFormat": "sha256"
   },
   "delivery": {
@@ -72,12 +72,30 @@
       "documentUntestedBoundariesWithoutClaimingPass": true,
       "simpleLocalhostTwoProcessSmokeAvailable": true
     },
-    "experimentalPreferenceApplication": "persist_then_apply_on_next_farm_load",
+    "experimentalPreferenceApplication": "retired_real_transfers_always_enabled",
     "multiplayerTransferDefaults": {
       "enabledForNewInstall": true,
-      "retainExplicitExistingConfig": true,
+      "retainExplicitExistingConfig": false,
       "hostAndParticipantsSameVersion": true,
-      "userDirectedDefaultOn": true
+      "userDirectedDefaultOn": true,
+      "playerToggle": false,
+      "alwaysEnabled": true,
+      "nativeGuardAndPeerHandshakeStillRequired": true
+    },
+    "encyclopediaPresentation": {
+      "metadataOnlyInSources": true,
+      "emptyColumnText": "暂无资料",
+      "allCatalogItemsCategorized": true,
+      "largerTextAndPadding": true,
+      "visibleChestQuantitiesAndDirectionalTransfers": true,
+      "classification": {
+        "authority": "installed_vanilla_item_registry_object_categories_with_wiki_topic_crosscheck",
+        "playerFacingCategoryCount": 25,
+        "collectiblesAreCrossCategoryRecords": true,
+        "keepUnknownItems": true,
+        "articlePresenceIsNotColumnCompleteness": true,
+        "evidence": "docs/evidence/item-category-audit.json"
+      }
     }
   },
   "safety": {

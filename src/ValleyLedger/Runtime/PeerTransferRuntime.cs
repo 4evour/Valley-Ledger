@@ -12,7 +12,6 @@ internal sealed class PeerTransferRuntime
     public const string MessageType = "native-transfer-v1";
     private readonly IModHelper helper;
     private readonly IMonitor monitor;
-    private readonly ModConfig config;
     private readonly string modId;
     private readonly Func<long, PeerTransferMessage, PeerTransferExecution> execute;
     private PeerTransferHost? server;
@@ -20,13 +19,12 @@ internal sealed class PeerTransferRuntime
     private IDisposable? lease;
     private long host;
     public bool Suspended { get; set; }
-    public bool Available => config.EnableExperimentalMultiplayerTransfers && PeerInventoryGuard.Installed && client is not null && !Suspended;
+    public bool Available => PeerInventoryGuard.Installed && client is not null && !Suspended;
     public bool Busy => client?.Busy == true;
     public string State => client?.State ?? "disabled";
     public string Status => client is null
         ? !PeerInventoryGuard.Installed ? "联机取放组件未能加载，请查看 SMAPI 日志。"
-            : !config.EnableExperimentalMultiplayerTransfers ? "本次农场已关闭联机取放，可在设置中开启后重新进入农场。"
-            : "等待房主确认联机取放；请确认双方安装同一版本且房主未关闭该功能。"
+            : "等待房主确认联机取放；请确认双方安装同一版本。"
         : client.State switch
     {
         "preparing" => "联机取放：正在核对背包状态；尚未提交，背包暂时锁定。",
@@ -38,9 +36,9 @@ internal sealed class PeerTransferRuntime
         "rejected" or "cancelled" => $"未提交实物移动或已明确拒绝：{client.Detail}。可刷新库存后重试。",
         _ => "已连接共享库存，可以远程取出或存入物品。"
     };
-    public PeerTransferRuntime(IModHelper helper, IMonitor monitor, ModConfig config, string modId,
+    public PeerTransferRuntime(IModHelper helper, IMonitor monitor, string modId,
         Func<long, PeerTransferMessage, PeerTransferExecution> execute)
-    { this.helper = helper; this.monitor = monitor; this.config = config; this.modId = modId; this.execute = execute; }
+    { this.helper = helper; this.monitor = monitor; this.modId = modId; this.execute = execute; }
     public void Begin(string epoch)
     {
         Reset();
@@ -56,10 +54,10 @@ internal sealed class PeerTransferRuntime
         // Never dispose here: ReturnedToTitle can run before native forced Farmer broadcast.
         lease = null;
     }
-    public bool Register(long player, string nonce) => server?.Register(player, nonce) == true;
+    public bool Register(long player, string nonce) => PeerInventoryGuard.Installed && server?.Register(player, nonce) == true;
     public void ApplyPolicy(long player, string epoch, string nonce, bool enabled)
     {
-        if (Context.IsMainPlayer || !config.EnableExperimentalMultiplayerTransfers || !enabled || !PeerInventoryGuard.Installed || client is not null) return;
+        if (Context.IsMainPlayer || !enabled || !PeerInventoryGuard.Installed || client is not null) return;
         host = player;
         client = new(player, epoch, nonce, () => NativeInventorySync.Fingerprint(Game1.player),
             () => Game1.Multiplayer.UpdateLate(forceSync: true),
@@ -82,7 +80,7 @@ internal sealed class PeerTransferRuntime
     {
         if (Context.IsMainPlayer)
         {
-            if (!config.EnableExperimentalMultiplayerTransfers || server is null
+            if (!PeerInventoryGuard.Installed || server is null
                 || !helper.Multiplayer.GetConnectedPlayers().Any(p => p.PlayerID == sender)) return;
             foreach (var reply in server.Receive(sender, message, Environment.TickCount64))
             {

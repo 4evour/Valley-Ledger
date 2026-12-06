@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-06",
+  "version": "0.1.0-alpha.11",
+  "requirementIds": [
+    "INV-01",
+    "INV-03",
+    "UI-01",
+    "ENC-01",
+    "ENC-02",
+    "MP-01",
+    "REL-01"
+  ],
+  "zipPath": "artifacts/distribution-alpha11/ValleyLedger-0.1.0-alpha.11-zh-CN.zip",
+  "bytes": 1245651,
+  "sha256": "2f4ec3dfe6cf55d817ffaa371864a76716487c420a07e322502974ed965d767f",
+  "sourceTreeDirty": true,
+  "sourceBaseCommit": "a8af22fe17a51fbb42e4f3059d7aff0cebc588b01e336493ab216f42ef33cd4c",
+  "knowledgeItems": 1863,
+  "knowledgeVersion": "official-zh-20260811T015121Z-7206e5e0cacc-subject-pixels-v1-recipes-v3-planting-v1",
+  "checks": [
+    "Final Release builds of Mod and reader: 0 warnings/errors",
+    "Production C# reader accepts 1863 entries",
+    "ZIP allowlist and every packaged file hash",
+    "4 focused category regressions after final classifier edit",
+    "Offline full-ID reconciliation: 2446 catalog entries, 807 current object definitions, 25 player-facing categories"
+  ],
+  "freshGameEvidence": "docs/evidence/ui-transfer-alpha11.json",
+  "freshPackageBinaryLaunched": false,
+  "gameEvidenceBoundary": "Earlier isolated game smoke covers real take/deposit wiring and UI at that source state. Final taxonomy and paged picker changed later; category regressions, ID reconciliation and final build cover these edits. This final ZIP binary was not relaunched or substituted into the manual alpha10 game.",
+  "freshMultiplayerTested": false,
+  "twoComputerTested": false,
+  "completeEncyclopedia": false,
+  "manualUpdateLauncher": "work/runtime-manual-alpha10/启动测试农场.cmd",
+  "manualUpdateBehavior": "Refuses to modify files while that test game is running; on user relaunch applies the pinned-hash alpha11 ZIP only to isolated Mod directory and preserves the same isolated save/config.",
+  "stableRelease": false,
+  "pushed": false,
+  "categoryEvidence": "docs/evidence/item-category-audit.json",
+  "finalTaxonomyUiLaunched": false,
+  "previewStatus": "Rebuilt after final taxonomy, category picker and transfer UI edits."
+}

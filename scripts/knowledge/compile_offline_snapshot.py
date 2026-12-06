@@ -21,6 +21,7 @@ from collection_articles import add_clothing_articles
 from subject_articles import add_subject_articles
 from machine_articles import add_machine_relations
 from shared_output_articles import add_shared_output_articles
+from planting_articles import route_common_details, route_planting_details
 from recipe_articles import add_recipe_relations, route_weapon_details
 from wiki_document import DocumentParser, extract_document, plain, tidy
 
@@ -151,7 +152,7 @@ def compile_snapshot(
         "dataVersion": "official-zh-"
         + imported["snapshotId"]
         + ("-subject-pixels-v1" if subject_bindings else "-collections-v1")
-        + "-recipes-v3",
+        + "-recipes-v3-planting-v1",
         "distributionEligible": True,
         "releaseEligible": False,
         "license": LICENSE,
@@ -371,6 +372,8 @@ def compile_snapshot(
     add_machine_relations(result, snapshot, index, collection_source)
     add_recipe_relations(result, snapshot, index, collection_source)
     route_weapon_details(result)
+    route_common_details(result)
+    route_planting_details(result)
     result["coverage"] = {
         "sourcePages": len(index),
         "items": len(result["items"]),

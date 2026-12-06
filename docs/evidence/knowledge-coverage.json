@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "recordedAt": "2026-12-06",
-  "dataVersion": "official-zh-20260811T015121Z-7206e5e0cacc-subject-pixels-v1-recipes-v3",
+  "dataVersion": "official-zh-20260811T015121Z-7206e5e0cacc-subject-pixels-v1-recipes-v3-planting-v1",
   "archiveSha256": "9b7a965819651aa78639c4c8c3b83e0136ea0c976add9dea834b959ae277313f",
   "distributionEligible": true,
   "completeEncyclopedia": false,
@@ -16,13 +16,13 @@
       "parse_error": 0
     },
     "acquisition": {
-      "value": 1833,
-      "not_covered": 30,
+      "value": 1855,
+      "not_covered": 8,
       "parse_error": 0
     },
     "uses": {
-      "value": 548,
-      "not_covered": 1315,
+      "value": 595,
+      "not_covered": 1268,
       "parse_error": 0
     },
     "processing": {
@@ -41,8 +41,8 @@
       "parse_error": 0
     },
     "specific": {
-      "value": 961,
-      "not_covered": 902,
+      "value": 923,
+      "not_covered": 940,
       "parse_error": 0
     },
     "sources": {
@@ -104,12 +104,20 @@
   "weaponRouting": {
     "movedIntactBlocks": 68
   },
-  "dataSha256": "7f08b11e3e1664e6350b9ea8bc5f91c51f4d1770892b5bc176e62ee831bff5d7",
+  "dataSha256": "29d8a217d94bbc8dba4378bd6758f321797b5d04bfdfff644e2a4b5a28c44a81",
   "previousItemsRetained": 1863,
   "newItems": 0,
-  "priorBlocksMatchedAfterDocumentedDisplayNormalization": 18808,
-  "priorBlocksReformatted": 866,
+  "priorBlocksMatchedAfterDocumentedDisplayNormalization": 19318,
   "unexplainedPriorBlockLoss": 0,
-  "itemsWithChangedTextOrAddedBlocks": 554,
-  "identityPolicy": "Existing exact identity bindings retained. Shared crafting/cooking rows require exact visible names and explicit linked article IDs; generic ingredients are retained as source text and never expanded. Merged rows, unresolved outputs and missing references are skipped with page/row diagnostics. Output quantities are never inferred."
+  "identityPolicy": "Existing exact item identities retained. Purchase/introduction blocks routed across all items; plant facts require an explicit crop infobox. No inferred planting dates, harvest quantities or relationships.",
+  "plantingRouting": {
+    "items": 69,
+    "movedIntactBlocks": 311,
+    "inferredPlantingRules": false
+  },
+  "commonRouting": {
+    "items": 559,
+    "movedIntactBlocks": 815
+  },
+  "normalizationForPreservation": "Removed known merchant/season image labels and literal data-sort-value markup; whitespace normalized for comparison. Field relocation does not count as content loss."
 }

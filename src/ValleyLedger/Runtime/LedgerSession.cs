@@ -63,7 +63,7 @@ internal sealed partial class LedgerSession
     public string Status { get; private set; } = "加载农场后可查看共享库存与离线百科。";
     public int Revision { get; private set; }
     public LedgerSession(IModHelper helper, IMonitor monitor, ModConfig config, string modId)
-    { this.helper = helper; this.monitor = monitor; this.config = config; preferences = CopyPreferences(config); this.modId = modId; Catalog = new(monitor); peers = new(helper, monitor, config, modId, ExecutePeerTransfer); }
+    { this.helper = helper; this.monitor = monitor; this.config = config; preferences = CopyPreferences(config); this.modId = modId; Catalog = new(monitor); peers = new(helper, monitor, modId, ExecutePeerTransfer); }
 
     public void Begin()
     {
@@ -105,7 +105,8 @@ internal sealed partial class LedgerSession
         groups = next.ToDictionary(group => group.Token, StringComparer.Ordinal);
         Stock = next.Select(g => new LedgerItem { Key = g.Token,
             ItemId = g.Sample.QualifiedItemId, Name = g.Sample.DisplayName, InternalName = g.Sample.Name,
-            Description = g.Sample.getDescription(), Quality = g.Sample.Quality, Count = g.Count, Icon = g.Sample }).ToArray();
+            Description = g.Sample.getDescription(), Quality = g.Sample.Quality, Count = g.Count, Icon = g.Sample,
+            Category = ItemCategories.For(g.Sample.QualifiedItemId, g.Sample.Category, ItemRegistry.GetData(g.Sample.QualifiedItemId)?.ObjectType) }).ToArray();
         Revision++;
     }
     private void RequestStockSnapshot()
@@ -150,6 +151,7 @@ internal sealed partial class LedgerSession
             var catalog = Catalog.Items.ToDictionary(row => row.ItemId, StringComparer.Ordinal);
             Stock = snapshots.Rows.Select(row => new LedgerItem { Key = row.Token, ItemId = row.ItemId, Name = row.Name,
                 InternalName = row.InternalName, Quality = row.Quality, Count = row.Count,
+                Category = catalog.GetValueOrDefault(row.ItemId)?.Category ?? ItemCategories.Other,
                 Description = catalog.GetValueOrDefault(row.ItemId)?.Description ?? "本机没有此物品的有效说明，可能需要安装与房主相同的内容 Mod。" }).ToArray();
             ChestCount = snapshots.Chests;
             Status = $"房主全地图库存快照：{ChestCount} 个普通箱子，{Stock.Count} 组物品。数量可能变化，取放时会重新核对。";
@@ -316,7 +318,7 @@ internal sealed partial class LedgerSession
     }
     private void SendPolicy(long peer, string nonce, bool native = false) => helper.Multiplayer.SendMessage(
         new PolicyReply { Nonce = nonce, Session = session, Creative = config.EnableCreativeMode,
-            NativeTransferVersion = native && config.EnableExperimentalMultiplayerTransfers ? 1 : 0 }, "creative-policy", new[] { modId }, new[] { peer });
+            NativeTransferVersion = native ? 1 : 0 }, "creative-policy", new[] { modId }, new[] { peer });
     public void SetCreative(bool enabled)
     {
         if (!Context.IsWorldReady || !Context.IsMainPlayer) return;
