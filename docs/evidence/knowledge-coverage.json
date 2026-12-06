@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "recordedAt": "2026-12-05",
-  "dataVersion": "official-zh-20260811T015121Z-7206e5e0cacc-subject-pixels-v1-relations-v2",
+  "recordedAt": "2026-12-06",
+  "dataVersion": "official-zh-20260811T015121Z-7206e5e0cacc-subject-pixels-v1-recipes-v3",
   "archiveSha256": "9b7a965819651aa78639c4c8c3b83e0136ea0c976add9dea834b959ae277313f",
   "distributionEligible": true,
   "completeEncyclopedia": false,
@@ -26,8 +26,8 @@
       "parse_error": 0
     },
     "processing": {
-      "value": 240,
-      "not_covered": 1623,
+      "value": 246,
+      "not_covered": 1617,
       "parse_error": 0
     },
     "gifts": {
@@ -51,7 +51,7 @@
       "parse_error": 0
     }
   },
-  "diagnostics": 153,
+  "diagnostics": 163,
   "collectionCompilation": {
     "article": "裁缝",
     "articleRenderedSha256": "e7b490f9fb5ac8e9b1ebb108ce9f3b826c29c8efc436c8e36a2edfe2e1358d52",
@@ -89,12 +89,27 @@
     "fuzzyMatching": false,
     "sharedConditionsPreserved": true
   },
-  "dataSha256": "1e85c2db0c7f841c4ffc61744a0185971143ea7d07512434fa3a4dbab4d3a80c",
-  "previousItemsRetained": 1861,
-  "previousTextBlocksLost": 0,
-  "newItems": 2,
-  "existingItemsWithAdditionalBlocks": 78,
-  "addedBlocksOnExistingItems": 184,
-  "reclassifiedBlocks": 656,
-  "identityPolicy": "Prior name/type, shared clothing rows and unique primary pixels retained. Machine relations use linked article IDs with unique item identity or unique exact visible name on a shared page; shared outputs additionally require a whole title-name part and a unique exact catalog name. No fuzzy match, category expansion or inferred output counts. Conditions and source footnotes retained."
+  "recipeCompilation": {
+    "method": "shared_recipe_rows_with_exact_named_page_links",
+    "acceptedRows": 222,
+    "skippedRows": 10,
+    "ingredientItems": 109,
+    "addedIngredientRecipeBlocks": 288,
+    "existingIngredientRecipesRetainedWithoutDuplication": 239,
+    "productItems": 222,
+    "categoryExpansion": false,
+    "inferredOutputCounts": false,
+    "originalConditionsPreserved": true
+  },
+  "weaponRouting": {
+    "movedIntactBlocks": 68
+  },
+  "dataSha256": "7f08b11e3e1664e6350b9ea8bc5f91c51f4d1770892b5bc176e62ee831bff5d7",
+  "previousItemsRetained": 1863,
+  "newItems": 0,
+  "priorBlocksMatchedAfterDocumentedDisplayNormalization": 18808,
+  "priorBlocksReformatted": 866,
+  "unexplainedPriorBlockLoss": 0,
+  "itemsWithChangedTextOrAddedBlocks": 554,
+  "identityPolicy": "Existing exact identity bindings retained. Shared crafting/cooking rows require exact visible names and explicit linked article IDs; generic ingredients are retained as source text and never expanded. Merged rows, unresolved outputs and missing references are skipped with page/row diagnostics. Output quantities are never inferred."
 }

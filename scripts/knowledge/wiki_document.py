@@ -223,6 +223,36 @@ def plain(node: Node | str) -> str:
         ):
             return ""
         label = re.sub(r"\.(png|gif|jpe?g|webp)$", "", alt, flags=re.IGNORECASE)
+        # Drop only known decorative markers, never an unknown item icon.
+        if re.fullmatch(r"Marker\d+x\d+", label) or label in {
+            "Farming Skill Icon",
+            "Mining Skill Icon",
+            "Fishing Skill Icon",
+            "Foraging Skill Icon",
+            "Combat Skill Icon",
+            "Blacksmith Icon",
+            "Tiller",
+            "Artisan",
+            "Agriculturist",
+            "Cooking Channel",
+        }:
+            return ""
+        colored_product = re.fullmatch(
+            r"(?:Light Blue|Dark Blue|Light Green|Dark Green|Orange|Yellow|Red|"
+            r"Green|Blue|Purple|Pink|Black|White|Brown) "
+            r"(Aged Roe|Dried Fruit|Wine|Juice|Jelly|Pickles|Roe)",
+            label,
+        )
+        if colored_product:
+            return {
+                "Aged Roe": "腌鱼籽",
+                "Dried Fruit": "果干",
+                "Wine": "果酒",
+                "Juice": "果汁",
+                "Jelly": "果酱",
+                "Pickles": "腌菜",
+                "Roe": "鱼籽",
+            }[colored_product[1]]
         return {
             "Gold": "金",
             "Energy": "能量",

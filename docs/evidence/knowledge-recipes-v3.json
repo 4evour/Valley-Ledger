@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-06",
+  "requirementIds": [
+    "ENC-01",
+    "ENC-02",
+    "ENC-03",
+    "ENC-04",
+    "REL-01"
+  ],
+  "scope": "Reviewed local Wiki shared recipes, intact weapon detail routing and known image-label text cleanup. No new game/network test.",
+  "dataVersion": "official-zh-20260811T015121Z-7206e5e0cacc-subject-pixels-v1-recipes-v3",
+  "dataSha256": "7f08b11e3e1664e6350b9ea8bc5f91c51f4d1770892b5bc176e62ee831bff5d7",
+  "items": 1863,
+  "newItems": 0,
+  "recipeCompilation": {
+    "method": "shared_recipe_rows_with_exact_named_page_links",
+    "acceptedRows": 222,
+    "skippedRows": 10,
+    "ingredientItems": 109,
+    "addedIngredientRecipeBlocks": 288,
+    "existingIngredientRecipesRetainedWithoutDuplication": 239,
+    "productItems": 222,
+    "categoryExpansion": false,
+    "inferredOutputCounts": false,
+    "originalConditionsPreserved": true
+  },
+  "weaponRouting": {
+    "movedIntactBlocks": 68
+  },
+  "previousFields": {
+    "overview": {
+      "value": 1863,
+      "not_covered": 0,
+      "parse_error": 0
+    },
+    "acquisition": {
+      "value": 1833,
+      "not_covered": 30,
+      "parse_error": 0
+    },
+    "uses": {
+      "value": 548,
+      "not_covered": 1315,
+      "parse_error": 0
+    },
+    "processing": {
+      "value": 240,
+      "not_covered": 1623,
+      "parse_error": 0
+    },
+    "gifts": {
+      "value": 627,
+      "not_covered": 1236,
+      "parse_error": 0
+    },
+    "requirements": {
+      "value": 529,
+      "not_covered": 1334,
+      "parse_error": 0
+    },
+    "specific": {
+      "value": 961,
+      "not_covered": 902,
+      "parse_error": 0
+    },
+    "sources": {
+      "value": 1863,
+      "not_covered": 0,
+      "parse_error": 0
+    }
+  },
+  "currentFields": {
+    "overview": {
+      "value": 1863,
+      "not_covered": 0,
+      "parse_error": 0
+    },
+    "acquisition": {
+      "value": 1833,
+      "not_covered": 30,
+      "parse_error": 0
+    },
+    "uses": {
+      "value": 548,
+      "not_covered": 1315,
+      "parse_error": 0
+    },
+    "processing": {
+      "value": 246,
+      "not_covered": 1617,
+      "parse_error": 0
+    },
+    "gifts": {
+      "value": 627,
+      "not_covered": 1236,
+      "parse_error": 0
+    },
+    "requirements": {
+      "value": 529,
+      "not_covered": 1334,
+      "parse_error": 0
+    },
+    "specific": {
+      "value": 961,
+      "not_covered": 902,
+      "parse_error": 0
+    },
+    "sources": {
+      "value": 1863,
+      "not_covered": 0,
+      "parse_error": 0
+    }
+  },
+  "priorBlocksMatchedAfterDocumentedDisplayNormalization": 18808,
+  "priorBlocksReformatted": 866,
+  "unexplainedPriorBlockLoss": 0,
+  "itemsWithChangedTextOrAddedBlocks": 554,
+  "checks": {
+    "focusedRecipeChecksPassed": 3,
+    "relatedMachineChecksPassed": 4,
+    "relatedHtmlChecksPassed": 12,
+    "ruffCheckAndFormatPassed": true,
+    "productionReaderAccepted": true,
+    "fullMatrixRerun": false
+  },
+  "sourceSha256": {
+    "scripts/knowledge/recipe_articles.py": "13338ea46a58a1316dd90d76496c2afbd786134dfc06fdd7ea5d220739d9aa94",
+    "scripts/knowledge/wiki_document.py": "b7297a518ffc84a97e1161aec57c928f5a11ccc1e042d2767b8b52e01ce9b65c",
+    "scripts/knowledge/compile_offline_snapshot.py": "ff421787a797c075599cd4f18573b962e7322fd3827ee671ea7d2188e4298788",
+    "tests/knowledge/test_recipes.py": "be02b5db24451291e194327f8df5132d0c9cb301563819086cc42bcdd8c86c09"
+  },
+  "notProven": [
+    "complete_encyclopedia",
+    "all_source_facts_match_current_game",
+    "physical_keyboard_native_layout",
+    "two_computer_multiplayer",
+    "this_zip_game_runtime"
+  ],
+  "completeEncyclopedia": false,
+  "stableRelease": false
+}
