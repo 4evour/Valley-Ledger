@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "baselineVersion": "0.2",
   "approval": "current_user_requirements_recorded",
-  "recordedAt": "2026-12-05",
+  "recordedAt": "2026-12-06",
   "requirements": [
     {
       "id": "INV-01",
@@ -19,8 +19,14 @@
           "path": "docs/evidence/core-tests.json",
           "scope": "16_paged_snapshot_model_checks",
           "doesNotProve": "SMAPI_message_transport_or_client_real_transfers"
+        },
+        {
+          "path": "docs/evidence/ui-transfer-alpha11.json",
+          "scope": "focused_single_player_native_menu_callback_smoke_and_categories",
+          "doesNotProve": "physical_mouse_or_new_two_player_transport"
         }
-      ]
+      ],
+      "latestChange": "alpha11 categories, visible quantities, directional selection, always-enabled real transfers; incomplete broader acceptance remains."
     },
     {
       "id": "INV-02",
@@ -54,8 +60,14 @@
           "path": "docs/evidence/native-sync-tests.json",
           "scope": "30_installed_native_root_guard_and_production_protocol_backend_checks",
           "doesNotProve": "SMAPI_adapter_runtime_queue_order_observers_disconnect_save_reconnect_or_two_computers"
+        },
+        {
+          "path": "docs/evidence/ui-transfer-alpha11.json",
+          "scope": "focused_single_player_native_menu_callback_smoke_and_categories",
+          "doesNotProve": "physical_mouse_or_new_two_player_transport"
         }
-      ]
+      ],
+      "latestChange": "alpha11 categories, visible quantities, directional selection, always-enabled real transfers; incomplete broader acceptance remains."
     },
     {
       "id": "INV-04",
@@ -117,8 +129,14 @@
           "path": "docs/evidence/native-sync-tests.json",
           "scope": "30_installed_native_root_guard_and_production_protocol_backend_checks",
           "doesNotProve": "SMAPI_adapter_runtime_queue_order_observers_disconnect_save_reconnect_or_two_computers"
+        },
+        {
+          "path": "docs/evidence/ui-transfer-alpha11.json",
+          "scope": "focused_single_player_native_menu_callback_smoke_and_categories",
+          "doesNotProve": "physical_mouse_or_new_two_player_transport"
         }
-      ]
+      ],
+      "latestChange": "alpha11 categories, visible quantities, directional selection, always-enabled real transfers; incomplete broader acceptance remains."
     },
     {
       "id": "MP-02",
@@ -165,8 +183,8 @@
         "T-DATA-01",
         "T-DATA-03"
       ],
-      "implementationStatus": "partial_offline_compiler_and_native_reader_wired_no_distributable_dataset",
-      "verificationStatus": "synthetic_pipeline_and_reader_bridge_only_no_complete_encyclopedia_or_license_clearance",
+      "implementationStatus": "partial_distributed_offline_knowledge_with_shared_recipe_relations_and_native_reader",
+      "verificationStatus": "production_reader_and_focused_offline_checks_passed_full_columns_incomplete",
       "evidence": [
         {
           "path": "docs/evidence/core-tests.json",
@@ -182,8 +200,34 @@
           "path": "docs/evidence/wiki-rendered-research.json",
           "scope": "8_local_cached_render_extraction_checks_three_research_articles",
           "doesNotProve": "complete_columns_all_items_permission_or_distributable_book"
+        },
+        {
+          "path": "docs/evidence/knowledge-recipes-v3.json",
+          "scope": "reviewed_offline_recipe_relations_weapon_routing_and_reader",
+          "doesNotProve": "complete_coverage_all_source_truth_or_game_runtime"
+        },
+        {
+          "path": "docs/evidence/official-zh-text-review.json",
+          "scope": "recorded_text_specific_source_notice_review",
+          "doesNotProve": "game_image_rights_or_other_sources"
+        },
+        {
+          "path": "docs/evidence/knowledge-planting-v1.json",
+          "scope": "batch_relocation_and_source_only_metadata_presentation",
+          "doesNotProve": "complete_encyclopedia"
+        },
+        {
+          "path": "docs/evidence/item-category-audit.json",
+          "scope": "vanilla_categories_and_full_registered_id_reconciliation_article_presence_gaps",
+          "doesNotProve": "complete_encyclopedia_or_new_category_picker_gameplay_validation"
+        },
+        {
+          "path": "docs/evidence/knowledge-priority-alpha12.json",
+          "scope": "priority_topics_exact_rows_native_bounded_relations_and_old_fact_retention",
+          "doesNotProve": "all_columns_complete_or_new_game_runtime"
         }
-      ]
+      ],
+      "latestChange": "alpha12: reviewed artisan identities, 28 tool grade rows, 39 operating machine articles, native-bounded machine/cooking links; full columns remain incomplete."
     },
     {
       "id": "ENC-02",
@@ -194,8 +238,8 @@
         "T-DATA-04",
         "T-LICENSE-01"
       ],
-      "implementationStatus": "partial_offline_compiler_and_native_reader_wired_no_distributable_dataset",
-      "verificationStatus": "synthetic_pipeline_and_reader_bridge_only_no_complete_encyclopedia_or_license_clearance",
+      "implementationStatus": "partial_distributed_offline_knowledge_with_shared_recipe_relations_and_native_reader",
+      "verificationStatus": "production_reader_and_focused_offline_checks_passed_full_columns_incomplete",
       "evidence": [
         {
           "path": "docs/evidence/core-tests.json",
@@ -211,8 +255,34 @@
           "path": "docs/evidence/wiki-rendered-research.json",
           "scope": "8_local_cached_render_extraction_checks_three_research_articles",
           "doesNotProve": "complete_columns_all_items_permission_or_distributable_book"
+        },
+        {
+          "path": "docs/evidence/knowledge-recipes-v3.json",
+          "scope": "reviewed_offline_recipe_relations_weapon_routing_and_reader",
+          "doesNotProve": "complete_coverage_all_source_truth_or_game_runtime"
+        },
+        {
+          "path": "docs/evidence/official-zh-text-review.json",
+          "scope": "recorded_text_specific_source_notice_review",
+          "doesNotProve": "game_image_rights_or_other_sources"
+        },
+        {
+          "path": "docs/evidence/knowledge-planting-v1.json",
+          "scope": "batch_relocation_and_source_only_metadata_presentation",
+          "doesNotProve": "complete_encyclopedia"
+        },
+        {
+          "path": "docs/evidence/item-category-audit.json",
+          "scope": "vanilla_categories_and_full_registered_id_reconciliation_article_presence_gaps",
+          "doesNotProve": "complete_encyclopedia_or_new_category_picker_gameplay_validation"
+        },
+        {
+          "path": "docs/evidence/knowledge-priority-alpha12.json",
+          "scope": "priority_topics_exact_rows_native_bounded_relations_and_old_fact_retention",
+          "doesNotProve": "all_columns_complete_or_new_game_runtime"
         }
-      ]
+      ],
+      "latestChange": "alpha12: reviewed artisan identities, 28 tool grade rows, 39 operating machine articles, native-bounded machine/cooking links; full columns remain incomplete."
     },
     {
       "id": "ENC-03",
@@ -221,8 +291,8 @@
       "acceptanceTests": [
         "T-DATA-05"
       ],
-      "implementationStatus": "partial_offline_compiler_and_native_reader_wired_no_distributable_dataset",
-      "verificationStatus": "synthetic_pipeline_and_reader_bridge_only_no_complete_encyclopedia_or_license_clearance",
+      "implementationStatus": "partial_distributed_offline_knowledge_with_shared_recipe_relations_and_native_reader",
+      "verificationStatus": "production_reader_and_focused_offline_checks_passed_full_columns_incomplete",
       "evidence": [
         {
           "path": "docs/evidence/core-tests.json",
@@ -238,8 +308,29 @@
           "path": "docs/evidence/wiki-rendered-research.json",
           "scope": "8_local_cached_render_extraction_checks_three_research_articles",
           "doesNotProve": "complete_columns_all_items_permission_or_distributable_book"
+        },
+        {
+          "path": "docs/evidence/knowledge-recipes-v3.json",
+          "scope": "reviewed_offline_recipe_relations_weapon_routing_and_reader",
+          "doesNotProve": "complete_coverage_all_source_truth_or_game_runtime"
+        },
+        {
+          "path": "docs/evidence/official-zh-text-review.json",
+          "scope": "recorded_text_specific_source_notice_review",
+          "doesNotProve": "game_image_rights_or_other_sources"
+        },
+        {
+          "path": "docs/evidence/knowledge-planting-v1.json",
+          "scope": "batch_relocation_and_source_only_metadata_presentation",
+          "doesNotProve": "complete_encyclopedia"
+        },
+        {
+          "path": "docs/evidence/knowledge-priority-alpha12.json",
+          "scope": "priority_topics_exact_rows_native_bounded_relations_and_old_fact_retention",
+          "doesNotProve": "all_columns_complete_or_new_game_runtime"
         }
-      ]
+      ],
+      "latestChange": "alpha12: reviewed artisan identities, 28 tool grade rows, 39 operating machine articles, native-bounded machine/cooking links; full columns remain incomplete."
     },
     {
       "id": "ENC-04",
@@ -250,8 +341,8 @@
         "T-DATA-04",
         "T-DATA-05"
       ],
-      "implementationStatus": "partial_offline_compiler_and_native_reader_wired_no_distributable_dataset",
-      "verificationStatus": "synthetic_pipeline_and_reader_bridge_only_no_complete_encyclopedia_or_license_clearance",
+      "implementationStatus": "partial_distributed_offline_knowledge_with_shared_recipe_relations_and_native_reader",
+      "verificationStatus": "production_reader_and_focused_offline_checks_passed_full_columns_incomplete",
       "evidence": [
         {
           "path": "docs/evidence/core-tests.json",
@@ -267,8 +358,24 @@
           "path": "docs/evidence/wiki-rendered-research.json",
           "scope": "8_local_cached_render_extraction_checks_three_research_articles",
           "doesNotProve": "complete_columns_all_items_permission_or_distributable_book"
+        },
+        {
+          "path": "docs/evidence/knowledge-recipes-v3.json",
+          "scope": "reviewed_offline_recipe_relations_weapon_routing_and_reader",
+          "doesNotProve": "complete_coverage_all_source_truth_or_game_runtime"
+        },
+        {
+          "path": "docs/evidence/official-zh-text-review.json",
+          "scope": "recorded_text_specific_source_notice_review",
+          "doesNotProve": "game_image_rights_or_other_sources"
+        },
+        {
+          "path": "docs/evidence/knowledge-priority-alpha12.json",
+          "scope": "priority_topics_exact_rows_native_bounded_relations_and_old_fact_retention",
+          "doesNotProve": "all_columns_complete_or_new_game_runtime"
         }
-      ]
+      ],
+      "latestChange": "alpha12: reviewed artisan identities, 28 tool grade rows, 39 operating machine articles, native-bounded machine/cooking links; full columns remain incomplete."
     },
     {
       "id": "UI-01",
@@ -280,7 +387,19 @@
       ],
       "implementationStatus": "partial_native_menu",
       "verificationStatus": "not_verified",
-      "evidence": []
+      "evidence": [
+        {
+          "path": "docs/evidence/ui-transfer-alpha11.json",
+          "scope": "focused_single_player_native_menu_callback_smoke_and_categories",
+          "doesNotProve": "physical_mouse_or_new_two_player_transport"
+        },
+        {
+          "path": "docs/evidence/item-category-audit.json",
+          "scope": "vanilla_categories_and_full_registered_id_reconciliation_article_presence_gaps",
+          "doesNotProve": "complete_encyclopedia_or_new_category_picker_gameplay_validation"
+        }
+      ],
+      "latestChange": "alpha11 categories, visible quantities, directional selection, always-enabled real transfers; incomplete broader acceptance remains."
     },
     {
       "id": "REL-01",
@@ -290,13 +409,28 @@
         "T-LICENSE-01",
         "T-RELEASE-01"
       ],
-      "implementationStatus": "partial_technical_test_zip_available_not_final_release",
-      "verificationStatus": "automated_build_and_zip_filecheck_only",
+      "implementationStatus": "one_zip_mod_reviewed_offline_knowledge_and_chinese_instructions_preview",
+      "verificationStatus": "production_build_reader_and_zip_hash_checks_no_new_game_install_smoke",
       "evidence": [
         {
           "path": "docs/evidence/package-filecheck.json",
           "scope": "clean_source_build_zip_content_and_clean_directory_extraction",
           "doesNotProve": "SMAPI_install_runtime_upgrade_uninstall_or_release_readiness"
+        },
+        {
+          "path": "docs/evidence/distribution-alpha10.json",
+          "scope": "alpha10_working_tree_build_production_reader_and_zip_file_hashes",
+          "doesNotProve": "game_runtime_upgrade_uninstall_or_stable_release_readiness"
+        },
+        {
+          "path": "docs/evidence/distribution-alpha11.json",
+          "scope": "build_reader_zip_hash_and_manual_update_entry",
+          "doesNotProve": "stable_release_or_new_package_binary_runtime"
+        },
+        {
+          "path": "docs/evidence/distribution-alpha12.json",
+          "scope": "alpha12_build_reader_allowlist_and_package_hashes",
+          "doesNotProve": "fresh_game_multiplayer_or_stable_release"
         }
       ]
     },

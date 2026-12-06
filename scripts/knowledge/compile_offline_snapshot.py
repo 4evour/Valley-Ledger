@@ -21,6 +21,7 @@ from collection_articles import add_clothing_articles
 from subject_articles import add_subject_articles
 from machine_articles import add_machine_relations
 from shared_output_articles import add_shared_output_articles
+from topic_articles import add_topic_articles
 from planting_articles import route_common_details, route_planting_details
 from recipe_articles import add_recipe_relations, route_weapon_details
 from wiki_document import DocumentParser, extract_document, plain, tidy
@@ -118,6 +119,7 @@ def compile_snapshot(
     review: dict,
     overrides: dict,
     subject_bindings: dict | None = None,
+    game_data: dict | None = None,
 ):
     imported = json.loads((snapshot / "IMPORT.json").read_text(encoding="utf-8"))
     if (snapshot / "IMPORT-FAILED.txt").exists():
@@ -152,7 +154,7 @@ def compile_snapshot(
         "dataVersion": "official-zh-"
         + imported["snapshotId"]
         + ("-subject-pixels-v1" if subject_bindings else "-collections-v1")
-        + "-recipes-v3-planting-v1",
+        + "-recipes-v4-topics-v1",
         "distributionEligible": True,
         "releaseEligible": False,
         "license": LICENSE,
@@ -335,7 +337,9 @@ def compile_snapshot(
             diagnostics.append({**warning, "itemId": item_id, "title": title})
         result["items"][item_id] = {
             "itemId": item_id,
-            "name": catalog_by_id[item_id]["name"],
+            "name": override.get("displayName", catalog_by_id[item_id]["name"])
+            if override
+            else catalog_by_id[item_id]["name"],
             "identityBinding": {
                 "method": "reviewed_override"
                 if override
@@ -368,9 +372,10 @@ def compile_snapshot(
     add_subject_articles(
         result, snapshot, catalog, index, collection_source, subject_bindings
     )
+    add_topic_articles(result, snapshot, catalog, index, collection_source)
     add_shared_output_articles(result, snapshot, catalog, index, collection_source)
-    add_machine_relations(result, snapshot, index, collection_source)
-    add_recipe_relations(result, snapshot, index, collection_source)
+    add_machine_relations(result, snapshot, index, collection_source, game_data)
+    add_recipe_relations(result, snapshot, index, collection_source, game_data)
     route_weapon_details(result)
     route_common_details(result)
     route_planting_details(result)
@@ -406,7 +411,22 @@ def main():
         type=Path,
         default=Path(__file__).with_name("official_zh_subject_bindings.json"),
     )
+    parser.add_argument(
+        "--game-facts",
+        type=Path,
+        help="Local read-only definition export; never bundled",
+    )
     args = parser.parse_args()
+    game_data = (
+        {
+            name.lower(): json.loads(
+                (args.game_facts / (name + ".json")).read_text(encoding="utf-8")
+            )
+            for name in ("Objects", "Machines", "CookingRecipes")
+        }
+        if args.game_facts
+        else None
+    )
     book = compile_snapshot(
         args.snapshot,
         json.loads(args.catalog.read_text(encoding="utf-8-sig")),
@@ -415,6 +435,7 @@ def main():
         json.loads(args.subject_bindings.read_text(encoding="utf-8-sig"))
         if args.subject_bindings.exists()
         else None,
+        game_data,
     )
     if not book["items"]:
         parser.error("No item articles were accepted")

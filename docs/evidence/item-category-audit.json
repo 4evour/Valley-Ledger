@@ -88,12 +88,9 @@
     {
       "name": "\u5DE5\u827A\u5236\u54C1",
       "count": 27,
-      "withArticle": 25,
-      "withoutArticle": 2,
-      "missingArticleIds": [
-        "(O)DriedFruit",
-        "(O)DriedMushrooms"
-      ],
+      "withArticle": 27,
+      "withoutArticle": 0,
+      "missingArticleIds": [],
       "sampleIds": [
         "(O)303",
         "(O)306",
@@ -105,12 +102,9 @@
     {
       "name": "\u6599\u7406\u4E0E\u98DF\u6750",
       "count": 96,
-      "withArticle": 94,
-      "withoutArticle": 2,
-      "missingArticleIds": [
-        "(O)349",
-        "(O)351"
-      ],
+      "withArticle": 96,
+      "withoutArticle": 0,
+      "missingArticleIds": [],
       "sampleIds": [
         "(O)194",
         "(O)195",
@@ -192,11 +186,9 @@
     {
       "name": "\u9C7C\u9975\u4E0E\u6E14\u5177",
       "count": 18,
-      "withArticle": 17,
-      "withoutArticle": 1,
-      "missingArticleIds": [
-        "(O)SpecificBait"
-      ],
+      "withArticle": 18,
+      "withoutArticle": 0,
+      "missingArticleIds": [],
       "sampleIds": [
         "(O)685",
         "(O)686",
@@ -208,8 +200,8 @@
     {
       "name": "\u673A\u5668\u4E0E\u8BBE\u65BD",
       "count": 182,
-      "withArticle": 103,
-      "withoutArticle": 79,
+      "withArticle": 108,
+      "withoutArticle": 74,
       "missingArticleIds": [
         "(BC)0",
         "(BC)1",
@@ -243,7 +235,6 @@
         "(BC)80",
         "(BC)81",
         "(BC)82",
-        "(BC)83",
         "(BC)84",
         "(BC)85",
         "(BC)86",
@@ -268,15 +259,11 @@
         "(BC)124",
         "(BC)125",
         "(BC)126",
-        "(BC)128",
         "(BC)136",
         "(BC)137",
         "(BC)138",
         "(BC)139",
         "(BC)140",
-        "(BC)146",
-        "(BC)147",
-        "(BC)163",
         "(BC)174",
         "(BC)175",
         "(BC)184",
@@ -325,38 +312,10 @@
     {
       "name": "\u5DE5\u5177",
       "count": 37,
-      "withArticle": 8,
-      "withoutArticle": 29,
+      "withArticle": 36,
+      "withoutArticle": 1,
       "missingArticleIds": [
-        "(T)Axe",
-        "(T)CopperAxe",
-        "(T)SteelAxe",
-        "(T)GoldAxe",
-        "(T)IridiumAxe",
-        "(T)Hoe",
-        "(T)CopperHoe",
-        "(T)SteelHoe",
-        "(T)GoldHoe",
-        "(T)IridiumHoe",
-        "(T)Lantern",
-        "(T)Pan",
-        "(T)SteelPan",
-        "(T)GoldPan",
-        "(T)IridiumPan",
-        "(T)Pickaxe",
-        "(T)CopperPickaxe",
-        "(T)SteelPickaxe",
-        "(T)GoldPickaxe",
-        "(T)IridiumPickaxe",
-        "(T)WateringCan",
-        "(T)CopperWateringCan",
-        "(T)SteelWateringCan",
-        "(T)GoldWateringCan",
-        "(T)IridiumWateringCan",
-        "(T)CopperTrashCan",
-        "(T)SteelTrashCan",
-        "(T)GoldTrashCan",
-        "(T)IridiumTrashCan"
+        "(T)Lantern"
       ],
       "sampleIds": [
         "(T)Axe",

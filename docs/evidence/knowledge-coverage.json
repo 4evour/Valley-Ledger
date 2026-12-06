@@ -1,57 +1,57 @@
 {
   "schemaVersion": 1,
   "recordedAt": "2026-12-06",
-  "dataVersion": "official-zh-20260811T015121Z-7206e5e0cacc-subject-pixels-v1-recipes-v3-planting-v1",
+  "dataVersion": "official-zh-20260811T015121Z-7206e5e0cacc-subject-pixels-v1-recipes-v4-topics-v1",
   "archiveSha256": "9b7a965819651aa78639c4c8c3b83e0136ea0c976add9dea834b959ae277313f",
   "distributionEligible": true,
   "completeEncyclopedia": false,
   "sourcePages": 2301,
-  "items": 1863,
+  "items": 1901,
   "completeItems": 0,
   "gameCatalogItems": 2446,
   "fields": {
     "overview": {
-      "value": 1863,
-      "not_covered": 0,
+      "value": 1899,
+      "not_covered": 2,
       "parse_error": 0
     },
     "acquisition": {
-      "value": 1855,
-      "not_covered": 8,
+      "value": 1892,
+      "not_covered": 9,
       "parse_error": 0
     },
     "uses": {
-      "value": 595,
-      "not_covered": 1268,
+      "value": 659,
+      "not_covered": 1242,
       "parse_error": 0
     },
     "processing": {
-      "value": 246,
-      "not_covered": 1617,
+      "value": 313,
+      "not_covered": 1588,
       "parse_error": 0
     },
     "gifts": {
-      "value": 627,
-      "not_covered": 1236,
+      "value": 630,
+      "not_covered": 1271,
       "parse_error": 0
     },
     "requirements": {
-      "value": 529,
-      "not_covered": 1334,
+      "value": 532,
+      "not_covered": 1369,
       "parse_error": 0
     },
     "specific": {
-      "value": 923,
-      "not_covered": 940,
+      "value": 954,
+      "not_covered": 947,
       "parse_error": 0
     },
     "sources": {
-      "value": 1863,
+      "value": 1901,
       "not_covered": 0,
       "parse_error": 0
     }
   },
-  "diagnostics": 163,
+  "diagnostics": 151,
   "collectionCompilation": {
     "article": "裁缝",
     "articleRenderedSha256": "e7b490f9fb5ac8e9b1ebb108ce9f3b826c29c8efc436c8e36a2edfe2e1358d52",
@@ -71,13 +71,21 @@
     "approximateMatching": false
   },
   "machineCompilation": {
+    "routing": {
+      "machines": 36,
+      "movedIntactBlocks": 99,
+      "inferredOperatingFacts": false
+    },
     "method": "unique_linked_page_machine_table_rows",
-    "machinePages": 8,
-    "acceptedRows": 29,
-    "skippedRows": 4,
-    "inputItemsWithProcessing": 24,
-    "outputItemsWithAcquisition": 26,
-    "categoryExpansion": false,
+    "machinePages": 39,
+    "acceptedRows": 132,
+    "skippedRows": 2,
+    "inputItemsWithProcessing": 221,
+    "outputItemsWithAcquisition": 106,
+    "categoryExpansion": true,
+    "genericInputLinks": 279,
+    "proseOperationLinks": 53,
+    "genericExpansionScope": "reviewed_named_machine_output_pairs_with_installed_categories_tags_and_exclusions",
     "sharedPageRequiresUniqueVisibleName": true,
     "sourceFootnotesRetained": true,
     "inferredOutputCounts": false,
@@ -91,33 +99,45 @@
   },
   "recipeCompilation": {
     "method": "shared_recipe_rows_with_exact_named_page_links",
-    "acceptedRows": 222,
-    "skippedRows": 10,
-    "ingredientItems": 109,
-    "addedIngredientRecipeBlocks": 288,
-    "existingIngredientRecipesRetainedWithoutDuplication": 239,
-    "productItems": 222,
-    "categoryExpansion": false,
+    "acceptedRows": 226,
+    "skippedRows": 0,
+    "ingredientItems": 159,
+    "addedIngredientRecipeBlocks": 402,
+    "existingIngredientRecipesRetainedWithoutDuplication": 376,
+    "productItems": 226,
+    "categoryExpansion": true,
+    "genericIngredientLinks": 254,
+    "genericScope": "named_fish_egg_milk_categories_confirmed_by_installed_cooking_recipe",
     "inferredOutputCounts": false,
     "originalConditionsPreserved": true
   },
   "weaponRouting": {
     "movedIntactBlocks": 68
   },
-  "dataSha256": "29d8a217d94bbc8dba4378bd6758f321797b5d04bfdfff644e2a4b5a28c44a81",
+  "dataSha256": "14f75f93188170264da4cbe75e5d7c8bb8714ce9fb23a4e1aa26fec823f37b9e",
   "previousItemsRetained": 1863,
-  "newItems": 0,
-  "priorBlocksMatchedAfterDocumentedDisplayNormalization": 19318,
+  "newItems": 38,
   "unexplainedPriorBlockLoss": 0,
-  "identityPolicy": "Existing exact item identities retained. Purchase/introduction blocks routed across all items; plant facts require an explicit crop infobox. No inferred planting dates, harvest quantities or relationships.",
+  "identityPolicy": "Exact reviewed item IDs, tool-grade/shared-topic rows and original category/tag bounds. No fuzzy naming or invented operating facts.",
   "plantingRouting": {
     "items": 69,
     "movedIntactBlocks": 311,
     "inferredPlantingRules": false
   },
   "commonRouting": {
-    "items": 559,
-    "movedIntactBlocks": 815
+    "items": 555,
+    "movedIntactBlocks": 811
   },
-  "normalizationForPreservation": "Removed known merchant/season image labels and literal data-sort-value markup; whitespace normalized for comparison. Field relocation does not count as content loss."
+  "reviewedPriorRelationCorrections": 3,
+  "priorityEvidence": "docs/evidence/knowledge-priority-alpha12.json",
+  "topicCompilation": {
+    "baitMovedIntactBlocks": 3,
+    "addedItems": 31,
+    "toolGradeRows": 28,
+    "materialUpgradeLinks": 23,
+    "shopItemRows": 2,
+    "mushroomMachineBlocks": 3,
+    "method": "exact_tool_grades_shop_rows_and_machine_section",
+    "fuzzyMatching": false
+  }
 }

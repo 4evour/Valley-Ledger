@@ -48,6 +48,7 @@ $files = [ordered]@{
     '先读我.txt' = 'docs/QUICKSTART.zh-CN.txt'
     '物品分类与覆盖.md' = 'docs/11-item-categories.md'
     'evidence/item-category-audit.json' = 'docs/evidence/item-category-audit.json'
+    'evidence/knowledge-priority-alpha12.json' = 'docs/evidence/knowledge-priority-alpha12.json'
     '安装与使用.md' = 'docs/INSTALL.zh-CN.md'
     'KNOWLEDGE-LICENSE.md' = 'docs/KNOWLEDGE-LICENSE.md'
     'KNOWLEDGE-COVERAGE.json' = 'docs/evidence/knowledge-coverage.json'

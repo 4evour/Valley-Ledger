@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-06",
+  "version": "0.1.0-alpha.12",
+  "requirementIds": [
+    "ENC-01",
+    "ENC-02",
+    "ENC-03",
+    "ENC-04",
+    "REL-01"
+  ],
+  "zipPath": "artifacts/distribution-alpha12/ValleyLedger-0.1.0-alpha.12-zh-CN.zip",
+  "bytes": 1462529,
+  "sha256": "cb2bd53265bc2688ebe02f8e2855bc5194bc8eba017c3d026b72a5ca8668b232",
+  "sourceTreeDirty": true,
+  "sourceBaseCommit": "a8af22fe17a51fbb42e4f3059d7aff0cebc588b01e336493ab216f42ef33cd4c",
+  "knowledgeItems": 1901,
+  "knowledgeVersion": "official-zh-20260811T015121Z-7206e5e0cacc-subject-pixels-v1-recipes-v4-topics-v1",
+  "knowledgeSha256": "14f75f93188170264da4cbe75e5d7c8bb8714ce9fb23a4e1aa26fec823f37b9e",
+  "packagedFiles": 15,
+  "checks": [
+    "Final Release Mod and reader builds: 0 warnings/errors",
+    "Production C# reader accepts 1901 entries",
+    "ZIP allowlist and per-file hash checks",
+    "Five focused enrichment, four machine and three recipe checks",
+    "17 C# knowledge reader/render checks",
+    "Eight touched Python files Ruff lint and formatting",
+    "Full prior-ID and applicable-fact retention audit after three reviewed exclusion corrections",
+    "2446 registered item category reconciliation against promoted dataset",
+    "Manual update launcher PowerShell parse and CheckOnly"
+  ],
+  "freshPackageBinaryLaunched": false,
+  "freshGameRun": false,
+  "freshMultiplayerTested": false,
+  "twoComputerTested": false,
+  "completeEncyclopedia": false,
+  "stableRelease": false,
+  "pushed": false,
+  "manualUpdateLauncher": "work/runtime-manual-alpha10/启动测试农场.cmd",
+  "manualCheckOnly": {
+    "currentVersion": "0.1.0-alpha.10",
+    "updateVersion": "0.1.0-alpha.12",
+    "currentGameRunning": true,
+    "packageExists": true
+  },
+  "manualUpdateBehavior": "Pinned-hash alpha12 ZIP; refuses updates while isolated manual game is running; retains existing isolated save/config. No game/save/installed Mod files changed this round.",
+  "priorityEvidence": "docs/evidence/knowledge-priority-alpha12.json",
+  "categoryEvidence": "docs/evidence/item-category-audit.json",
+  "historicalMultiplayerEvidence": "docs/evidence/local-multiplayer-alpha8.json"
+}

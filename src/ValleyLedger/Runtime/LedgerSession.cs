@@ -67,7 +67,7 @@ internal sealed partial class LedgerSession
 
     public void Begin()
     {
-        Reset(); ApplySavedPreferences(); session = Guid.NewGuid().ToString("N"); peers.Begin(session); Catalog.Load(); LoadKnowledge();
+        Reset(); ApplySavedPreferences(); session = Guid.NewGuid().ToString("N"); peers.Begin(session); LoadKnowledge(); Catalog.Load(Knowledge.ItemName);
         if (!Context.IsMainPlayer) { gate.Begin(Game1.MasterPlayer.UniqueMultiplayerID); snapshots.Begin(gate.Host); RequestPolicy(); }
         Refresh();
     }

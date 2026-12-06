@@ -1,4 +1,69 @@
 {
-  "木材": {"itemId": "(O)388", "expectedGameNames": ["木材"], "reason": "The material Wood, not the obsolete Lumber object 30."},
-  "石头": {"itemId": "(O)390", "expectedGameNames": ["石头"], "reason": "The inventory Stone material, not world rock/debris object IDs."}
+  "木材": {
+    "itemId": "(O)388",
+    "expectedGameNames": [
+      "木材"
+    ],
+    "reason": "The material Wood, not the obsolete Lumber object 30."
+  },
+  "石头": {
+    "itemId": "(O)390",
+    "expectedGameNames": [
+      "石头"
+    ],
+    "reason": "The inventory Stone material, not world rock/debris object IDs."
+  },
+  "果干": {
+    "itemId": "(O)DriedFruit",
+    "expectedGameNames": [
+      "Dried"
+    ],
+    "displayName": "果干",
+    "reason": "The vanilla DriedFruit localization key and qualified ID distinguish the fruit template from DriedMushrooms; both have the generic internal name Dried."
+  },
+  "蘑菇干": {
+    "itemId": "(O)DriedMushrooms",
+    "expectedGameNames": [
+      "Dried"
+    ],
+    "displayName": "蘑菇干",
+    "reason": "The vanilla DriedMushrooms localization key and qualified ID identify the mushroom template."
+  },
+  "针对性鱼饵": {
+    "itemId": "(O)SpecificBait",
+    "expectedGameNames": [
+      "鱼饵"
+    ],
+    "displayName": "针对性鱼饵",
+    "reason": "The SpecificBait qualified ID is the flavored bait template, distinct from generic Bait object 685."
+  },
+  "木桶": {
+    "itemId": "(BC)163",
+    "expectedGameNames": [
+      "木桶"
+    ],
+    "displayName": "木桶",
+    "reason": "The Cask definition in Data/Machines is the aging machine, distinct from decorative barrel IDs."
+  },
+  "篝火": {
+    "itemId": "(BC)146",
+    "expectedGameNames": [
+      "篝火"
+    ],
+    "reason": "The vanilla CraftingRecipes output qualified ID identifies the craftable item rather than same-name decorative or legacy definitions."
+  },
+  "树桩火炬": {
+    "itemId": "(BC)147",
+    "expectedGameNames": [
+      "树桩火炬"
+    ],
+    "reason": "The vanilla CraftingRecipes output qualified ID identifies the craftable item rather than same-name decorative or legacy definitions."
+  },
+  "邪恶雕像": {
+    "itemId": "(BC)83",
+    "expectedGameNames": [
+      "邪恶雕像"
+    ],
+    "reason": "The vanilla CraftingRecipes output qualified ID identifies the craftable item rather than same-name decorative or legacy definitions."
+  }
 }

@@ -40,7 +40,7 @@ internal sealed class ItemCatalog
     public int Errors { get; private set; }
     public ItemCatalog(IMonitor monitor) => this.monitor = monitor;
     public void Clear() { Items = Array.Empty<LedgerItem>(); Errors = 0; }
-    public void Load()
+    public void Load(Func<string, string?>? encyclopediaName = null)
     {
         List<LedgerItem> items = new(); HashSet<string> seen = new(StringComparer.Ordinal); Errors = 0;
         foreach (IItemDataDefinition type in ItemRegistry.ItemTypes)
@@ -55,7 +55,8 @@ internal sealed class ItemCatalog
                     ParsedItemData? data = type.GetData(id);
                     if (data is null || data.IsErrorItem || !seen.Add(data.QualifiedItemId)) continue;
                     items.Add(new LedgerItem { Key = data.QualifiedItemId, ItemId = data.QualifiedItemId,
-                        Name = data.DisplayName, InternalName = data.InternalName, Description = data.Description,
+                        Name = data.QualifiedItemId is "(O)DriedFruit" or "(O)DriedMushrooms" or "(O)SpecificBait"
+                            ? encyclopediaName?.Invoke(data.QualifiedItemId) ?? data.DisplayName : data.DisplayName, InternalName = data.InternalName, Description = data.Description,
                         Category = ItemCategories.For(data.QualifiedItemId, data.Category, data.ObjectType) });
                 }
                 catch (Exception ex) { Errors++; monitor.Log($"Catalog {type.Identifier}{id}: {ex.Message}", LogLevel.Trace); }

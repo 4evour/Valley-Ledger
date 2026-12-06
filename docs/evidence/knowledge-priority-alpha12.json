@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-06",
+  "requirementIds": [
+    "ENC-01",
+    "ENC-02",
+    "ENC-03",
+    "REL-01"
+  ],
+  "dataVersion": "official-zh-20260811T015121Z-7206e5e0cacc-subject-pixels-v1-recipes-v4-topics-v1",
+  "dataSha256": "14f75f93188170264da4cbe75e5d7c8bb8714ce9fb23a4e1aa26fec823f37b9e",
+  "itemsBefore": 1863,
+  "itemsAfter": 1901,
+  "addedIds": [
+    "(BC)128",
+    "(BC)146",
+    "(BC)147",
+    "(BC)163",
+    "(BC)83",
+    "(O)349",
+    "(O)351",
+    "(O)DriedFruit",
+    "(O)DriedMushrooms",
+    "(O)SpecificBait",
+    "(T)Axe",
+    "(T)CopperAxe",
+    "(T)CopperHoe",
+    "(T)CopperPickaxe",
+    "(T)CopperTrashCan",
+    "(T)CopperWateringCan",
+    "(T)GoldAxe",
+    "(T)GoldHoe",
+    "(T)GoldPan",
+    "(T)GoldPickaxe",
+    "(T)GoldTrashCan",
+    "(T)GoldWateringCan",
+    "(T)Hoe",
+    "(T)IridiumAxe",
+    "(T)IridiumHoe",
+    "(T)IridiumPan",
+    "(T)IridiumPickaxe",
+    "(T)IridiumTrashCan",
+    "(T)IridiumWateringCan",
+    "(T)Pan",
+    "(T)Pickaxe",
+    "(T)SteelAxe",
+    "(T)SteelHoe",
+    "(T)SteelPan",
+    "(T)SteelPickaxe",
+    "(T)SteelTrashCan",
+    "(T)SteelWateringCan",
+    "(T)WateringCan"
+  ],
+  "retainedPriorIds": true,
+  "missingPriorIds": [],
+  "priorFactNormalization": "Known image-caption-only 图标 lines removed; provenance wording excluded from content comparison; column relocation allowed.",
+  "unexplainedFactLosses": [],
+  "correctedPriorRelations": [
+    {
+      "itemId": "(O)420",
+      "heading": "烘干机 / 机器说明与条件",
+      "text": "烘干机是一种工匠设备，用于将各种水果和蘑菇烘干并加工成工匠物品，其打造配方通过在皮埃尔的杂货店以金10,000的价格购买解锁。\n烘干机也可作为兑奖机的第12个奖品（50%概率）获得。玩家如果选择了蘑菇山洞也会附带一台烘干机。\n烘干机加工需要五个类型和品质都相同的蘑菇或水果，无论何时放入都会在次日早上完成并产出。",
+      "reason": "Removed a positive input relation to an item explicitly excluded by that same source row; corroborated by the native dehydrator input rules."
+    },
+    {
+      "itemId": "(O)420",
+      "heading": "烘干机 / 原表第1行",
+      "text": "机器：烘干机\n名称：蘑菇干\n原料：5个蘑菇（任意，红蘑菇除外）\n加工时间：时间 1 天（次日早上完成）\n售出价格：蘑菇的基础价格 × 7.5 + 25\n食用效果：蘑菇的基础恢复效果 × 3",
+      "reason": "Removed a positive input relation to an item explicitly excluded by that same source row; corroborated by the native dehydrator input rules."
+    },
+    {
+      "itemId": "(O)398",
+      "heading": "烘干机 / 原表第2行",
+      "text": "机器：烘干机\n名称：果干\n原料：5个水果（任意，葡萄除外）\n加工时间：时间 1 天（次日早上完成）\n售出价格：水果的基础价格 × 7.5 + 25\n食用效果：水果的基础恢复效果 × 3",
+      "reason": "Removed a positive input relation to an item explicitly excluded by that same source row; corroborated by the native dehydrator input rules."
+    }
+  ],
+  "checks": {
+    "allPriorItemsRetained": true,
+    "priorApplicableFactsRetainedAfterReviewedCorrections": true,
+    "allArtisanBaseIdsHaveArticles": true,
+    "allDeclaredMachinesHaveArticles": true,
+    "allNonLanternToolIdsHaveArticles": true,
+    "commonMedicineAndSpecificBaitPresent": true,
+    "genericMachineInputsActuallyCompiled": true,
+    "genericRecipeInputsActuallyCompiled": true,
+    "noRecipeRowsSkipped": true
+  },
+  "artisan": {
+    "total": 27,
+    "withArticle": 27
+  },
+  "operatingMachines": {
+    "total": 39,
+    "withArticle": 39
+  },
+  "tools": {
+    "nonLanternTotal": 36,
+    "nonLanternWithArticle": 36,
+    "withoutWikiArticle": [
+      "(T)Lantern"
+    ]
+  },
+  "topicCompilation": {
+    "baitMovedIntactBlocks": 3,
+    "addedItems": 31,
+    "toolGradeRows": 28,
+    "materialUpgradeLinks": 23,
+    "shopItemRows": 2,
+    "mushroomMachineBlocks": 3,
+    "method": "exact_tool_grades_shop_rows_and_machine_section",
+    "fuzzyMatching": false
+  },
+  "machineCompilation": {
+    "routing": {
+      "machines": 36,
+      "movedIntactBlocks": 99,
+      "inferredOperatingFacts": false
+    },
+    "method": "unique_linked_page_machine_table_rows",
+    "machinePages": 39,
+    "acceptedRows": 132,
+    "skippedRows": 2,
+    "inputItemsWithProcessing": 221,
+    "outputItemsWithAcquisition": 106,
+    "categoryExpansion": true,
+    "genericInputLinks": 279,
+    "proseOperationLinks": 53,
+    "genericExpansionScope": "reviewed_named_machine_output_pairs_with_installed_categories_tags_and_exclusions",
+    "sharedPageRequiresUniqueVisibleName": true,
+    "sourceFootnotesRetained": true,
+    "inferredOutputCounts": false,
+    "originalConditionsPreserved": true
+  },
+  "recipeCompilation": {
+    "method": "shared_recipe_rows_with_exact_named_page_links",
+    "acceptedRows": 226,
+    "skippedRows": 0,
+    "ingredientItems": 159,
+    "addedIngredientRecipeBlocks": 402,
+    "existingIngredientRecipesRetainedWithoutDuplication": 376,
+    "productItems": 226,
+    "categoryExpansion": true,
+    "genericIngredientLinks": 254,
+    "genericScope": "named_fish_egg_milk_categories_confirmed_by_installed_cooking_recipe",
+    "inferredOutputCounts": false,
+    "originalConditionsPreserved": true
+  },
+  "coverage": {
+    "sourcePages": 2301,
+    "items": 1901,
+    "completeItems": 0,
+    "gameCatalogItems": 2446,
+    "fields": {
+      "overview": {
+        "value": 1899,
+        "not_covered": 2,
+        "parse_error": 0
+      },
+      "acquisition": {
+        "value": 1892,
+        "not_covered": 9,
+        "parse_error": 0
+      },
+      "uses": {
+        "value": 659,
+        "not_covered": 1242,
+        "parse_error": 0
+      },
+      "processing": {
+        "value": 313,
+        "not_covered": 1588,
+        "parse_error": 0
+      },
+      "gifts": {
+        "value": 630,
+        "not_covered": 1271,
+        "parse_error": 0
+      },
+      "requirements": {
+        "value": 532,
+        "not_covered": 1369,
+        "parse_error": 0
+      },
+      "specific": {
+        "value": 954,
+        "not_covered": 947,
+        "parse_error": 0
+      },
+      "sources": {
+        "value": 1901,
+        "not_covered": 0,
+        "parse_error": 0
+      }
+    },
+    "diagnostics": 151
+  },
+  "rawGameFactsHashes": {
+    "Objects": "0b0d0b8287be761b241246e5b2fc2b57d5f6cd50829724ffcd9baa18b93d5fb4",
+    "Machines": "396cdbe9750de212da079350bd7e13ebb7e0720e39de5701a65a2906f9d974cc",
+    "Tools": "68744b8d717674af3835e3e8a630e8208084d9218d4a34c7e58c4bef1220c847",
+    "CookingRecipes": "40d12239072975f3a616e1a13cab8b1840eaa8a8c51893afc168622557f364c3"
+  },
+  "scope": "Article presence, named row relations, generic input bounds and old-content preservation. Neither exhaustive Wiki truth nor fresh game-runtime proof.",
+  "rawGameDataBundled": false,
+  "completeEncyclopedia": false,
+  "freshGameRun": false,
+  "freshMultiplayerRun": false
+}

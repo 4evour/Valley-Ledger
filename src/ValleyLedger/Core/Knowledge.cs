@@ -181,6 +181,7 @@ internal sealed class KnowledgeBook
             }
         }
     }
+    public string? ItemName(string itemId) => data?.Items.GetValueOrDefault(itemId)?.Name;
     public string Render(string itemId, string column)
     {
         if (!Fields.Contains(column)) return "未知百科栏目。";

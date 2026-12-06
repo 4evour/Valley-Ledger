@@ -66,7 +66,7 @@ def add_shared_output_articles(book, snapshot, catalog, index, source_metadata):
         fields = blank_fields(source_id)
         append_block(
             fields,
-            "overview",
+            "sources",
             "本物品对应共用页面中的明确名称：" + item["name"] + "。",
             "共用资料范围",
             source_id,

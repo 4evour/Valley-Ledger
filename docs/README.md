@@ -1,12 +1,12 @@
 # Valley Ledger 开发基线 v0.2
 
 - 中文名：星谷万物簿；英文名：Valley Ledger。
-- GitHub：`4evour/Valley-Ledger`；本地目录：`D:\StardewItemAssistant`。
+- GitHub：`4evour/Valley-Ledger`；本地目录：`D:\Valley Ledger`。
 - 代码标识：`ValleyLedger`；SMAPI ID：`ValleyLedger.Core`。
 - 日期：2026-12-05。**状态：按用户最新要求执行；需求与首发环境已明确，技术选型仍需验证。**
 - 目的：让上下文压缩、切换会话之后也能按相同目标继续，不靠聊天记忆猜需求。
 
-当前实现：联机真实取放新安装默认开启；本机双进程LAN正常取7/存3和独立生成已检查。生产离线百科1,863条，完整栏目仍未完成。详见当前接续入口及证据。
+当前实现：联机真实取放新安装默认开启；本机双进程LAN正常取7/存3和独立生成已检查。生产离线百科1,901条，alpha.12补工艺制品、工具升级、39个实际运行机器及材料用途关联；完整栏目仍未完成。详见当前接续入口及证据。
 
 ## 恢复入口与阅读顺序
 
@@ -23,6 +23,7 @@
 | [07-decisions-status.md](07-decisions-status.md) | 最新决定、当前实现状态和风险 |
 | [08-development.md](08-development.md) | 本地构建、测试复现及各类证据边界 |
 | [09-multiplayer-notes.md](09-multiplayer-notes.md) | 原生箱锁/根同步调查、当前实现与未证明边界 |
+| [11-item-categories.md](11-item-categories.md) | 原版分类依据、全目录数量、正文缺口及优先级 |
 | [10-knowledge-pipeline.md](10-knowledge-pipeline.md) | 捕获、正文/表格编译、离线读取、授权与覆盖分离及复现 |
 | [TEST-PACKAGE.md](TEST-PACKAGE.md) | 技术测试包范围、隔离安装和恢复/卸载说明 |
 | [traceability.json](traceability.json) | 需求到模块、验收定义与已有证据 |
@@ -32,7 +33,7 @@
 
 ## 最新开发与分发优先级
 
-用户明确：先把百科内容补齐、把包做好方便他人使用；必要构建与快速冒烟即可，暂时测不了的双人场景不阻塞开发和预览分发。alpha.9现含1,863个随包物品条目；栏目完整覆盖仍未完成。分发为一个ZIP，解压ValleyLedger到Mods，附记事本可读的先读我与中文说明，玩家无需Python/Docker/编译。见[安装与使用](INSTALL.zh-CN.md)、[百科许可](KNOWLEDGE-LICENSE.md)与[10](10-knowledge-pipeline.md)。
+用户明确：先把百科内容补齐、把包做好方便他人使用；必要构建与快速冒烟即可，暂时测不了的双人场景不阻塞开发和预览分发。alpha.12现含1,901个随包物品条目；栏目完整覆盖仍未完成。分发为一个ZIP，解压ValleyLedger到Mods，附记事本可读的先读我与中文说明，玩家无需Python/Docker/编译。见[安装与使用](INSTALL.zh-CN.md)、[百科许可](KNOWLEDGE-LICENSE.md)与[10](10-knowledge-pipeline.md)。
 
 ## 当前明确的执行原则
 

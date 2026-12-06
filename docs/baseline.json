@@ -95,6 +95,17 @@
         "keepUnknownItems": true,
         "articlePresenceIsNotColumnCompleteness": true,
         "evidence": "docs/evidence/item-category-audit.json"
+      },
+      "priorityEnrichment": {
+        "order": [
+          "artisan_products",
+          "tool_upgrades",
+          "operating_machines",
+          "material_recipe_relations",
+          "common_missing_articles"
+        ],
+        "evidence": "docs/evidence/knowledge-priority-alpha12.json",
+        "clothingFurnitureExpansionDeferred": true
       }
     }
   },
