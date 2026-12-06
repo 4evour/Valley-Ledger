@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-06",
+  "repository": "4evour/Valley-Ledger",
+  "branch": "main",
+  "version": "0.1.0",
+  "sourceCommit": "e60a84ffc529c0c544d4658a42f1bf5f4b5eb36d15864a5c5f95450fe97fa231",
+  "versionCommits": {
+    "alpha10": "68bb3fa",
+    "alpha11": "d15c673",
+    "alpha12": "105817d",
+    "official010": "e60a84f"
+  },
+  "pushVerified": true,
+  "directDownloadHttpStatus": 200,
+  "remoteZipBytes": 1462321,
+  "remoteScreenshotCount": 2,
+  "descriptionUpdated": true,
+  "gameRunningWithOfficialVersion": true,
+  "gitHubReleaseCreated": false,
+  "historyNote": "Prior uncommitted milestone changes were recorded separately using actual current commit times, original packaged data and preserved historical evidence; no fabricated historical commit dates."
+}

@@ -8,7 +8,7 @@
 - README改为下载、三步安装、功能操作、两张用户授权截图、百科内容、更新与反馈。正式ZIP及SHA256放downloads，提供直接下载，玩家无需自行构建。
 - 0.1.0已通过Release构建、实际资料reader及ZIP白名单／逐文件哈希检查。隔离启动器已更新并启动，SMAPI日志确认加载0.1.0、隔离路径与本进程静音。旧进程在执行更新前已退出；已有存档文件先备份，未声称保留未保存的当天操作。
 - Git历史按alpha.10、alpha.11、alpha.12与正式0.1.0分开补录；使用真实当前提交时间。历史安装包和证据保持原值，补录源码按功能组织，不冒充旧包逐字匹配的原始源树。详见VERSION-HISTORY.md。
-- 不自动发布GitHub Release；用户授权上传代码、截图及已审计正式ZIP到既有4evour/Valley-Ledger仓库，不强推、不覆盖远端工作。同步结果以Git远端实际核对为准。
+- 不自动发布GitHub Release；用户授权上传代码、截图及已审计正式ZIP到既有4evour/Valley-Ledger仓库，不强推、不覆盖远端工作。已推送main并核对远端：alpha.10 `68bb3fa`、alpha.11 `d15c673`、alpha.12 `105817d`、正式0.1.0 `e60a84f`。下载直链HTTP200，两张截图及1,462,321字节ZIP在远端存在，仓库About简介已更新；见evidence/github-sync-0.1.0.json。
 
 
 ## 2026-12-06：alpha.12 重点百科补充（ENC-01/02/03/04、REL-01）
