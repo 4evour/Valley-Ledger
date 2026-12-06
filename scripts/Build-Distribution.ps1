@@ -33,7 +33,7 @@ foreach ($source in $runtimeEvidence.sourceSha256.PSObject.Properties) {
     if (-not (Test-Path -LiteralPath $path) -or (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $source.Value) { $runtimeSourcesMatch = $false; break }
 }
 $manifest = Get-Content -LiteralPath (Join-Path $root 'src/ValleyLedger/manifest.json') -Raw | ConvertFrom-Json
-if ($manifest.EntryDll -ne 'ValleyLedger.dll' -or $manifest.Version -notmatch '-alpha[.]') { throw 'This distribution is still a clearly labeled development preview.' }
+if ($manifest.EntryDll -ne 'ValleyLedger.dll' -or $manifest.Version -notmatch '^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$') { throw 'Invalid entry DLL or semantic version.' }
 $zip = Join-Path $OutputDirectory ("ValleyLedger-" + $manifest.Version + '-zh-CN.zip')
 if (Test-Path -LiteralPath $zip) { throw "Refusing to overwrite: $zip" }
 $stage = Join-Path $root ('work/distribution-' + [Guid]::NewGuid().ToString('N'))
@@ -68,7 +68,7 @@ foreach ($name in $files.Keys) { $hashes[$name] = (Get-FileHash -LiteralPath (Jo
 [ordered]@{
     version=$manifest.Version; sourceBaseCommit=$commit; sourceTreeDirty=$dirty
     builtAtUtc=[DateTime]::UtcNow.ToString('o'); knowledgeItems=$reader.ItemCount; knowledgeVersion=$reader.Version
-    stableRelease=$false; completeEncyclopedia=$false; twoComputerTested=$false
+    stableRelease=($manifest.Version -notmatch '-'); releaseDesignation='user_confirmed_official_version'; completeEncyclopedia=$false; twoComputerTested=$false
     checks=@('Release build', 'Bundled dataset accepted by production C# reader', 'ZIP allowlist and file hashes')
     localMultiplayerEvidence='LOCAL-MULTIPLAYER-SMOKE.json'
     localMultiplayerSourcesMatch=$runtimeSourcesMatch
@@ -96,5 +96,5 @@ try {
 } finally { $archive.Dispose() }
 $zipHash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
 [IO.File]::WriteAllText($zip + '.sha256', $zipHash + '  ' + [IO.Path]::GetFileName($zip) + [Environment]::NewLine)
-Write-Output "Distribution preview: $zip"
+Write-Output "Distribution: $zip"
 Write-Output "Offline encyclopedia: $($reader.ItemCount) items; SHA-256: $zipHash"

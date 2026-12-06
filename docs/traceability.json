@@ -431,8 +431,14 @@
           "path": "docs/evidence/distribution-alpha12.json",
           "scope": "alpha12_build_reader_allowlist_and_package_hashes",
           "doesNotProve": "fresh_game_multiplayer_or_stable_release"
+        },
+        {
+          "path": "docs/evidence/distribution-0.1.0.json",
+          "scope": "official_build_actual_data_reader_package_hashes_and_isolated_launch_log",
+          "doesNotProve": "fresh_two_computer_concurrency_or_complete_encyclopedia"
         }
-      ]
+      ],
+      "latestChange": "0.1.0 official naming, Chinese player-first README, authorized screenshots, direct-download ZIP, and separate per-version commits."
     },
     {
       "id": "GEN-01",

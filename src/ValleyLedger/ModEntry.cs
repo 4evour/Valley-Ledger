@@ -39,7 +39,7 @@ public sealed class ModEntry : Mod
         {
             if (!Context.IsMainPlayer && Game1.client is not null) Game1.ExitToTitle();
         });
-        Monitor.Log("开发预览版：按 B 打开万物簿。离线百科随包读取；真实取放固定启用，联机仍需双方同版。双人场景验证范围见包内说明。", LogLevel.Warn);
+        Monitor.Log("星谷万物簿 0.1.0：按 B 打开。离线百科随包读取；真实取放固定启用，联机双方安装同一版本。", LogLevel.Info);
     }
     private void OnButton(object? sender, ButtonPressedEventArgs e)
     {

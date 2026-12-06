@@ -1,8 +1,8 @@
 {
   "Name": "Valley Ledger · 星谷万物簿",
   "Author": "ValleyLedger contributors",
-  "Version": "0.1.0-alpha.12",
-  "Description": "原生共享箱库存、离线物品百科与独立生成；内置设置与帮助。开发预览版，联机取放新安装默认开启。",
+  "Version": "0.1.0",
+  "Description": "原生共享箱库存、离线物品百科与独立生成；内置设置与帮助。真实取放固定启用，联机双方同版即可。",
   "UniqueID": "ValleyLedger.Core",
   "EntryDll": "ValleyLedger.dll",
   "MinimumApiVersion": "4.5.2",

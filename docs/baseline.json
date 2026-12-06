@@ -24,8 +24,12 @@
       "sameVersionForHostAndUsers": true,
       "chineseQuickStartIncluded": true,
       "nativeSettingsAndHelp": true,
-      "manualConfigEditingRequiredForCommonSettings": false
-    }
+      "manualConfigEditingRequiredForCommonSettings": false,
+      "directDownloadPath": "downloads/ValleyLedger-0.1.0-zh-CN.zip"
+    },
+    "currentVersion": "0.1.0",
+    "releaseDesignation": "official_user_confirmed",
+    "preserveVersionedCommits": true
   },
   "targetEnvironment": {
     "platform": "Windows Steam",
