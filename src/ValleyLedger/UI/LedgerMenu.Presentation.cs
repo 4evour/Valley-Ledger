@@ -30,7 +30,7 @@ internal sealed partial class LedgerMenu
         if (!categoryOpen)
         {
             if (!categoryButton.Contains(x, y)) return false;
-            categoryOpen = true; categoryPage = categoryIndex / CategoryPageSize; search.Selected = false; quantity.Selected = false; return true;
+            categoryOpen = true; categoryPage = Math.Clamp(categoryIndex / CategoryPageSize, 0, CategoryPages - 1); search.Selected = false; quantity.Selected = false; return true;
         }
         if (categoryPrev.Contains(x, y)) { categoryPage = Math.Max(0, categoryPage - 1); return true; }
         if (categoryNext.Contains(x, y)) { categoryPage = Math.Min(CategoryPages - 1, categoryPage + 1); return true; }

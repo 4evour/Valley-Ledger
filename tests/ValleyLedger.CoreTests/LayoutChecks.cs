@@ -230,16 +230,14 @@ internal static class LayoutChecks
 
         test("menu wiring keeps compact input enabled and routes both compact views", () =>
         {
-            string? root = FindRepositoryRoot();
-            check(root is not null, "repository root containing LedgerMenu.cs was not found");
-            if (root is null) return;
+            string root = FindRepositoryRoot() ?? throw new InvalidOperationException("repository root containing LedgerMenu.cs was not found");
             string source = File.ReadAllText(Path.Combine(root, "src", "ValleyLedger", "UI", "LedgerMenu.cs"));
             check(!Regex.IsMatch(source, @"if\s*\(\s*compact\s*\)\s*return\s*;"), "compact input block reappeared in LedgerMenu");
             check(Regex.IsMatch(source, @"if\s*\(\s*tooSmall\s*\)\s*return\s*;"), "too-small input fallback is missing");
             check(Regex.IsMatch(source, @"if\s*\(\s*compact\s*\)\s*\{\s*DrawCompact\s*\(\s*b\s*\)\s*;\s*return\s*;\s*\}"), "compact draw branch is missing");
             check(Regex.IsMatch(source, @"CompactMenuLayout\.Create\s*\([^;]*compactDetail\s*,\s*reading\s*\)"), "compact layout no longer receives active view state");
             check(Regex.IsMatch(source, @"if\s*\(\s*compact\s*\)\s*\{[^}]*compactDetail\s*=\s*true[^}]*Layout\s*\(\s*\)[^}]*\}"), "selecting a compact item should open details");
-            check(Regex.IsMatch(source, @"if\s*\(\s*compact\s*&&\s*backButton\.Contains\s*\(\s*x\s*,\s*y\s*\)\s*\)\s*\{[^}]*compactDetail\s*=\s*false\s*;\s*reading\s*=\s*false\s*;[^}]*Layout\s*\(\s*\)\s*;\s*return\s*;"), "returning from details should restore the compact list");
+            check(Regex.IsMatch(source, @"if\s*\(\s*compact\s*&&\s*compactDetail\s*&&\s*backButton\.Contains\s*\(\s*x\s*,\s*y\s*\)\s*\)\s*\{[^}]*compactDetail\s*=\s*false\s*;\s*reading\s*=\s*false\s*;[^}]*Layout\s*\(\s*\)\s*;\s*Refilter\s*\(\s*\)\s*;\s*return\s*;"), "returning from details should restore and refilter the compact list");
             check(Regex.IsMatch(source, @"if\s*\(\s*!compact\s*&&\s*wasCompact\s*\)\s*\{[^}]*reading\s*=\s*false"), "standard layout must only reset reading when leaving compact mode");
         });
     }
@@ -260,7 +258,8 @@ internal static class LayoutChecks
         }
         items.Add(("categoryPrev", layout.CategoryPrev));
         items.Add(("categoryNext", layout.CategoryNext));
-        foreach (var item in items.Skip(layout.CategoryChoices.Length)) RequireInside(item.Rect, x, y, width, height, check, $"{size} {item.Name}");
+        RequireInside(layout.CategoryPrev, x, y, width, height, check, $"{size} categoryPrev");
+        RequireInside(layout.CategoryNext, x, y, width, height, check, $"{size} categoryNext");
         RequireSeparate(items, check, $"{size} category panel");
     }
 }

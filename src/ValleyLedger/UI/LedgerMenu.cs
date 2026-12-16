@@ -66,6 +66,8 @@ internal sealed partial class LedgerMenu : IClickableMenu
                 return;
             }
             compactLayout = layout; ApplyCompactLayout(layout); LayoutOptions();
+            if (compactDetail || reading) search.Selected = false;
+            if (!compactDetail || reading) quantity.Selected = false;
             return;
         }
         int x = xPositionOnScreen + 32, y = yPositionOnScreen;
@@ -80,6 +82,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
         prevButton = new(listRect.X, packY - 54, 54, 44); nextButton = new(listRect.Right - 54, packY - 54, 54, 44);
         detailRect = reading ? new(x, y + 144, width - 64, height - 176)
             : new(listRect.Right + 24, y + 144, width - listRect.Width - 88, packY - (y + 144) - 12);
+        if (reading) quantity.Selected = false;
         readButton = new(detailRect.Right - 148, detailRect.Y, 148, 48);
         int tabWidth = detailRect.Width / 8;
         tabRects = Enumerable.Range(0, 8).Select(i => new Rectangle(detailRect.X + i * tabWidth,
@@ -148,7 +151,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
             var ids = session.Stock.Select(row => row.ItemId).ToHashSet(StringComparer.Ordinal);
             source = source.Where(row => ids.Contains(row.ItemId));
         }
-        filtered = source.ToList(); page = Math.Clamp(page, 0, Pages - 1);
+        filtered = source.ToList(); page = Math.Clamp(page, 0, Pages - 1); packPage = Math.Clamp(packPage, 0, PackPages - 1);
         observedRevision = session.Revision; lastSearch = search.Text;
         if (selectedPackSlot >= 0)
         {
@@ -195,12 +198,13 @@ internal sealed partial class LedgerMenu : IClickableMenu
         if (tooSmall) return;
         if (HandleOptionsClick(x, y)) return;
         if (HandleCategoryClick(x, y)) return;
-        if (compact && backButton.Contains(x, y))
+        if (compact && compactDetail && backButton.Contains(x, y))
         {
             compactDetail = false; reading = false; search.Selected = false; quantity.Selected = false;
-            Layout(); return;
+            Layout(); Refilter(); return;
         }
-        if (!compactDetail) { search.Update(); quantity.Update(); }
+        if (!compactDetail) search.Update();
+        if (!reading && (!compact || compactDetail)) quantity.Update();
         if (modeButton.Contains(x, y)) { catalogMode = false; selected = null; selectedPackSlot = -1; selectedBackpackItem = null; page = 0; Refilter(); return; }
         if (stockButton.Contains(x, y)) { catalogMode = true; selected = null; selectedPackSlot = -1; selectedBackpackItem = null; page = 0; Refilter(); return; }
         if (qualityButton.Contains(x, y))
@@ -261,6 +265,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
     }
     public override void receiveScrollWheelAction(int direction)
     {
+        if (tooSmall) return;
         int x = Game1.getMouseX(true), y = Game1.getMouseY(true), delta = direction > 0 ? -1 : 1;
         if (optionsOpen) { ScrollOptions(delta); return; }
         if (categoryOpen) return;
