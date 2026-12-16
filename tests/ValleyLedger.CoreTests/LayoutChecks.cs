@@ -65,6 +65,8 @@ internal static class LayoutChecks
                         check(CompactMenuLayout.Create(0, 0, 752, 432, detail, reading).Usable, $"minimum list/detail geometry should be usable (detail={detail}, reading={reading})");
                         check(CompactMenuLayout.Create(0, 0, 752, 432, detail, reading).IsDetail == detail, "compact geometry lost its active view");
                     }
+            check(CompactMenuLayout.Create(0, 0, 752, 432, false, true).ListRect == CompactMenuLayout.Create(0, 0, 752, 432, false, false).ListRect,
+                "a stale reading flag must not change the compact list geometry");
         });
 
         test("previously blocked logical viewports now produce usable compact geometry", () =>
@@ -85,7 +87,9 @@ internal static class LayoutChecks
 
         test("compact list view stays inside the menu and keeps active controls separate", () =>
         {
-            foreach (var size in CompactMenuSizes())
+            var sizes = CompactMenuSizes().ToArray();
+            check(sizes.Length >= 20, "compact size matrix unexpectedly collapsed");
+            foreach (var size in sizes)
             {
                 int width = size.Width, height = size.Height;
                 const int x = 7, y = 11;
@@ -133,7 +137,9 @@ internal static class LayoutChecks
 
         test("compact detail view keeps tabs controls and readable text independent", () =>
         {
-            foreach (var size in CompactMenuSizes())
+            var sizes = CompactMenuSizes().ToArray();
+            check(sizes.Length >= 20, "compact size matrix unexpectedly collapsed");
+            foreach (var size in sizes)
             {
                 int width = size.Width, height = size.Height;
                 const int x = 7, y = 11;
@@ -183,7 +189,9 @@ internal static class LayoutChecks
 
         test("compact reading expands the article area and hides transfer controls", () =>
         {
-            foreach (var size in CompactMenuSizes())
+            var sizes = CompactMenuSizes().ToArray();
+            check(sizes.Length >= 20, "compact size matrix unexpectedly collapsed");
+            foreach (var size in sizes)
             {
                 int width = size.Width, height = size.Height;
                 const int x = 9, y = 13;
@@ -206,6 +214,11 @@ internal static class LayoutChecks
                 check(reading.InfoRect.Bottom <= reading.StatusRect.Y - 8, $"{label}: reading text overlaps status");
                 RequireEmpty(reading.QuantityBox, check, $"{label} quantity in reading view");
                 RequireEmpty(reading.WithdrawButton, check, $"{label} withdraw in reading view");
+                RequireEmpty(reading.AmountOne, check, $"{label} amount one in reading view");
+                RequireEmpty(reading.AmountAll, check, $"{label} amount all in reading view");
+                RequireEmpty(reading.QualityPick, check, $"{label} quality pick in reading view");
+                RequireEmpty(reading.DepositButton, check, $"{label} deposit in reading view");
+                RequireEmpty(reading.GenerateButton, check, $"{label} generate in reading view");
                 RequireEmpty(reading.PackRect, check, $"{label} pack in reading view");
                 RequireEmpty(reading.ListRect, check, $"{label} list in reading view");
             }
@@ -222,7 +235,7 @@ internal static class LayoutChecks
             check(Regex.IsMatch(source, @"if\s*\(\s*compact\s*\)\s*\{\s*DrawCompact\s*\(\s*b\s*\)\s*;\s*return\s*;\s*\}"), "compact draw branch is missing");
             check(Regex.IsMatch(source, @"CompactMenuLayout\.Create\s*\([^;]*compactDetail\s*,\s*reading\s*\)"), "compact layout no longer receives active view state");
             check(Regex.IsMatch(source, @"if\s*\(\s*compact\s*\)\s*\{[^}]*compactDetail\s*=\s*true[^}]*Layout\s*\(\s*\)[^}]*\}"), "selecting a compact item should open details");
-            check(Regex.IsMatch(source, @"compactDetail\s*=\s*false\s*;\s*reading\s*=\s*false\s*;"), "returning from details should restore the compact list");
+            check(Regex.IsMatch(source, @"if\s*\(\s*compact\s*&&\s*backButton\.Contains\s*\(\s*x\s*,\s*y\s*\)\s*\)\s*\{[^}]*compactDetail\s*=\s*false\s*;\s*reading\s*=\s*false\s*;[^}]*Layout\s*\(\s*\)\s*;\s*return\s*;"), "returning from details should restore the compact list");
         });
     }
 

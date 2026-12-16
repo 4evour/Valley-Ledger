@@ -27,7 +27,7 @@ internal sealed partial class LedgerMenu
     }
     private void OpenOptions()
     {
-        search.Selected = false; quantity.Selected = false;
+        search.Selected = false; quantity.Selected = false; categoryOpen = false;
         optionsOpen = true; bindingKey = false;
     }
     private bool HandleOptionsClick(int x, int y)

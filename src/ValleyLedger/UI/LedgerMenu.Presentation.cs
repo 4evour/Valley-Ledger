@@ -27,9 +27,11 @@ internal sealed partial class LedgerMenu
     private bool HandleCategoryClick(int x, int y)
     {
         if (reading) return false;
-        if (categoryButton.Contains(x, y))
-        { categoryOpen = !categoryOpen; categoryPage = categoryIndex / CategoryPageSize; search.Selected = false; quantity.Selected = false; return true; }
-        if (!categoryOpen) return false;
+        if (!categoryOpen)
+        {
+            if (!categoryButton.Contains(x, y)) return false;
+            categoryOpen = true; categoryPage = categoryIndex / CategoryPageSize; search.Selected = false; quantity.Selected = false; return true;
+        }
         if (categoryPrev.Contains(x, y)) { categoryPage = Math.Max(0, categoryPage - 1); return true; }
         if (categoryNext.Contains(x, y)) { categoryPage = Math.Min(CategoryPages - 1, categoryPage + 1); return true; }
         for (int i = 0; i < categoryChoices.Length; i++)

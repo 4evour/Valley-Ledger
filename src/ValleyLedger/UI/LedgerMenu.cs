@@ -51,7 +51,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
         yPositionOnScreen = (Game1.uiViewport.Height - height) / 2;
         initializeUpperRightCloseButton(); compact = CompactMenuLayout.IsCompact(width, height);
         compactLayout = null; tooSmall = false;
-        if (!compact) compactDetail = false;
+        if (!compact) { compactDetail = false; reading = false; }
         if (compact)
         {
             if (!compactDetail) reading = false;
@@ -59,6 +59,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
             if (!layout.Usable)
             {
                 tooSmall = true; columns = rows = packColumns = packSlotsPerPage = 1;
+                compactDetail = false; reading = false;
                 optionsOpen = false; categoryOpen = false; bindingKey = false;
                 search.Selected = false; quantity.Selected = false;
                 return;
@@ -243,7 +244,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
             if (row < rows && col < columns && index < filtered.Count)
             {
                 Select(filtered[index]);
-                if (compact) { compactDetail = true; reading = false; search.Selected = false; quantity.Selected = false; Layout(); return; }
+                if (compact) { categoryOpen = false; compactDetail = true; reading = false; search.Selected = false; quantity.Selected = false; Layout(); return; }
             }
         }
         if (packRect.Contains(x, y))
@@ -253,7 +254,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
             {
                 Select(new LedgerItem { Key = "backpack:" + slot, ItemId = item.QualifiedItemId, Name = item.DisplayName,
                     InternalName = item.Name, Description = item.getDescription(), Count = item.Stack, Quality = item.Quality, Category = ItemCategories.For(item.QualifiedItemId, item.Category, ItemRegistry.GetData(item.QualifiedItemId)?.ObjectType), Icon = item.getOne() }, slot, item);
-                if (compact) { compactDetail = true; reading = false; search.Selected = false; quantity.Selected = false; Layout(); return; }
+                if (compact) { categoryOpen = false; compactDetail = true; reading = false; search.Selected = false; quantity.Selected = false; Layout(); return; }
             }
         }
     }
