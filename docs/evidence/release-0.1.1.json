@@ -1,0 +1,170 @@
+{
+  "version": "0.1.1",
+  "sourceCommit": "c4b50e84bcce92683058a15870c04ce7b8e1eac2be758b2b749a614b85aceb3e",
+  "upstreamCommit": "448786eb0caf7df37df56737258d2c6576cc51875a7d2caa3db6f4a8d8c5ff5f",
+  "package": {
+    "filename": "ValleyLedger-0.1.1-zh-CN.zip",
+    "bytes": 1470904,
+    "sha256": "04c620d417ee8d23fd1aa65fad1368ce819f8135d1657f8178ced94f22d45175",
+    "dllSha256": "f6fa712a1e397ec4dea58d4a173e40511bc5db2269b4ed6162450bb615ace381",
+    "knowledgeItems": 1901
+  },
+  "windowsUpstreamRegression": {
+    "core": 125,
+    "installedAssembly": 18,
+    "nativeRoot": 30,
+    "pythonKnowledge": 85,
+    "knowledgeBridge": 4,
+    "failures": 0
+  },
+  "runtime": {
+    "state": "passed",
+    "game": "1.6.15.24356",
+    "smapi": "4.5.2",
+    "language": "zh",
+    "draws": 239,
+    "recordedAtUtc": "2026-12-16T12:29:16.7106052Z",
+    "checks": [
+      {
+        "name": "save path is isolated before world creation",
+        "passed": true
+      },
+      {
+        "name": "SMAPI loaded release candidate 0.1.1",
+        "passed": true
+      },
+      {
+        "name": "assembly and manifest versions agree",
+        "passed": true
+      },
+      {
+        "name": "invalid persisted Escape falls back to B",
+        "passed": true
+      },
+      {
+        "name": "four ordinary chest variants scanned across Farm/FarmHouse/Town/Forest",
+        "passed": true
+      },
+      {
+        "name": "synthetic fixture quantities are exact",
+        "passed": true
+      },
+      {
+        "name": "registered mod opens its native menu",
+        "passed": true
+      },
+      {
+        "name": "native menu uses full layout at actual viewport",
+        "passed": true
+      },
+      {
+        "name": "standard native menu renders in the installed game",
+        "passed": true
+      },
+      {
+        "name": "real transfers enabled without opt-in",
+        "passed": true
+      },
+      {
+        "name": "resizing the game window reduces the logical viewport",
+        "passed": true
+      },
+      {
+        "name": "resizing switches open menu to usable compact layout",
+        "passed": true
+      },
+      {
+        "name": "compact layout opens on list page",
+        "passed": true
+      },
+      {
+        "name": "native list dispatch selects (O)348",
+        "passed": true
+      },
+      {
+        "name": "catalog click opens detail page",
+        "passed": true
+      },
+      {
+        "name": "compact Sources tab displays article metadata",
+        "passed": true
+      },
+      {
+        "name": "expanded reading ignores hidden take control",
+        "passed": true
+      },
+      {
+        "name": "compact detail rendered in the installed game",
+        "passed": true
+      },
+      {
+        "name": "native list dispatch selects (O)388",
+        "passed": true
+      },
+      {
+        "name": "compact all-quantity preset uses real stock count",
+        "passed": true
+      },
+      {
+        "name": "compact one-quantity preset works",
+        "passed": true
+      },
+      {
+        "name": "compact take moves seven wood and preserves total 85",
+        "passed": true
+      },
+      {
+        "name": "backpack slot opens compact deposit details",
+        "passed": true
+      },
+      {
+        "name": "compact deposit moves three wood and preserves total 85",
+        "passed": true
+      },
+      {
+        "name": "independent item generation remains disabled by default",
+        "passed": true
+      },
+      {
+        "name": "resizing back restores usable standard layout state",
+        "passed": true
+      }
+    ]
+  },
+  "viewport": {
+    "standard": [
+      1440,
+      900
+    ],
+    "compact": [
+      1280,
+      720
+    ],
+    "returnedToStandard": true
+  },
+  "wood": {
+    "before": [
+      80,
+      5
+    ],
+    "afterWithdraw7": [
+      73,
+      12
+    ],
+    "afterDeposit3": [
+      76,
+      9
+    ],
+    "order": [
+      "chests",
+      "backpack"
+    ]
+  },
+  "scope": {
+    "privateInactiveDesktop": true,
+    "testProcessMuted": true,
+    "isolatedSave": true,
+    "physicalInputTested": false,
+    "multiplayerOnThisBuildTested": false
+  }
+}
