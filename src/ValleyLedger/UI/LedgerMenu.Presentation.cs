@@ -40,6 +40,7 @@ internal sealed partial class LedgerMenu
             if (index < ItemCategories.Names.Length && categoryChoices[i].Contains(x, y))
             { categoryIndex = index; page = 0; selected = null; selectedPackSlot = -1; selectedBackpackItem = null; categoryOpen = false; Refilter(); return true; }
         }
+        // The open panel is modal: a click outside its controls closes it without activating the control underneath.
         categoryOpen = false; return true;
     }
     private void DrawCategories(SpriteBatch b)

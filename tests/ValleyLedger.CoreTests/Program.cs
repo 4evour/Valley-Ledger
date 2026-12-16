@@ -41,7 +41,7 @@ if (args.Length == 1 && args[0] == "--knowledge-only")
 if (args.Length == 1 && args[0] == "--layout-only")
 {
     LayoutChecks.Register(Test, Check);
-    Console.WriteLine(JsonSerializer.Serialize(new { checks = checks.Count, failures, scope = "pure compact menu geometry and source wiring only; not native rendering or input validation" }));
+    Console.WriteLine(JsonSerializer.Serialize(new { checks = checks.Count, failures, scope = "compact menu geometry plus repository-source wiring checks only; not native rendering or input validation" }));
     return failures == 0 ? 0 : 1;
 }
 var stacks = new TestStacks();

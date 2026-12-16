@@ -97,7 +97,7 @@ internal sealed class CompactMenuLayout
             var stock = new LayoutRect(mode.Right + 6, toolbarY, 96, 40);
             var quality = new LayoutRect(stock.Right + 6, toolbarY, 116, 40);
             var refresh = new LayoutRect(quality.Right + 6, toolbarY, 64, 40);
-            var searchBox = new LayoutRect(refresh.Right + 6, toolbarY, innerRight - (refresh.Right + 6), 40);
+            var searchBox = new LayoutRect(refresh.Right + 6, toolbarY, Math.Max(1, innerRight - (refresh.Right + 6)), 40);
 
             int packColumns = Math.Clamp((innerWidth - 236) / 56, 1, 16);
             var pack = new LayoutRect(innerX, statusTop - 8 - 56, packColumns * 56, 56);

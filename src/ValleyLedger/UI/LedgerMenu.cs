@@ -49,17 +49,18 @@ internal sealed partial class LedgerMenu : IClickableMenu
         height = Math.Min(920, Math.Max(240, Game1.uiViewport.Height - 48));
         xPositionOnScreen = (Game1.uiViewport.Width - width) / 2;
         yPositionOnScreen = (Game1.uiViewport.Height - height) / 2;
-        initializeUpperRightCloseButton(); compact = CompactMenuLayout.IsCompact(width, height);
+        initializeUpperRightCloseButton();
+        bool wasCompact = compact; compact = CompactMenuLayout.IsCompact(width, height);
         compactLayout = null; tooSmall = false;
-        if (!compact) { compactDetail = false; reading = false; }
+        if (!compact && wasCompact) { compactDetail = false; reading = false; infoLine = 0; }
         if (compact)
         {
-            if (!compactDetail) reading = false;
+            if (!compactDetail) { reading = false; infoLine = 0; }
             CompactMenuLayout layout = CompactMenuLayout.Create(xPositionOnScreen, yPositionOnScreen, width, height, compactDetail, reading);
             if (!layout.Usable)
             {
                 tooSmall = true; columns = rows = packColumns = packSlotsPerPage = 1;
-                compactDetail = false; reading = false;
+                compactDetail = false; reading = false; infoLine = 0;
                 optionsOpen = false; categoryOpen = false; bindingKey = false;
                 search.Selected = false; quantity.Selected = false;
                 return;
@@ -192,14 +193,14 @@ internal sealed partial class LedgerMenu : IClickableMenu
         if (session.BlockMenuExit) { search.Selected = false; quantity.Selected = false; return; }
         if (upperRightCloseButton.containsPoint(x, y)) { exitThisMenu(); return; }
         if (tooSmall) return;
-        if (!categoryOpen && HandleOptionsClick(x, y)) return;
+        if (HandleOptionsClick(x, y)) return;
         if (HandleCategoryClick(x, y)) return;
         if (compact && backButton.Contains(x, y))
         {
             compactDetail = false; reading = false; search.Selected = false; quantity.Selected = false;
             Layout(); return;
         }
-        search.Update(); quantity.Update();
+        if (!compactDetail) { search.Update(); quantity.Update(); }
         if (modeButton.Contains(x, y)) { catalogMode = false; selected = null; selectedPackSlot = -1; selectedBackpackItem = null; page = 0; Refilter(); return; }
         if (stockButton.Contains(x, y)) { catalogMode = true; selected = null; selectedPackSlot = -1; selectedBackpackItem = null; page = 0; Refilter(); return; }
         if (qualityButton.Contains(x, y))
@@ -265,9 +266,12 @@ internal sealed partial class LedgerMenu : IClickableMenu
         if (categoryOpen) return;
         if (compact)
         {
-            if (infoRect.Contains(x, y)) infoLine = Math.Clamp(infoLine + delta * 2, 0, Math.Max(0, InfoLines().Length - InfoLineCount));
-            else if (!compactDetail && packRect.Contains(x, y)) packPage = Math.Clamp(packPage + delta, 0, PackPages - 1);
-            else if (!compactDetail) page = Math.Clamp(page + delta, 0, Pages - 1);
+            if (compactDetail)
+            {
+                if (infoRect.Contains(x, y)) infoLine = Math.Clamp(infoLine + delta * 2, 0, Math.Max(0, InfoLines().Length - InfoLineCount));
+            }
+            else if (packRect.Contains(x, y)) packPage = Math.Clamp(packPage + delta, 0, PackPages - 1);
+            else page = Math.Clamp(page + delta, 0, Pages - 1);
             return;
         }
         if (infoRect.Contains(x, y)) infoLine = Math.Clamp(infoLine + delta * 2, 0, Math.Max(0, InfoLines().Length - InfoLineCount));
@@ -331,7 +335,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
         {
             Label(b, "星谷万物簿", xPositionOnScreen + 28, yPositionOnScreen + 24);
             Label(b, Fit("窗口过小，暂无法显示。", width - 56, .8f), xPositionOnScreen + 28, yPositionOnScreen + 72, Muted, .8f);
-            Label(b, Fit("请将逻辑视口调至至少 800 × 480，或降低 UI 缩放后重开。", width - 56, .75f), xPositionOnScreen + 28, yPositionOnScreen + 108, Muted, .75f);
+            Label(b, Fit($"请将逻辑视口调至至少 {CompactMenuLayout.MinimumViewportWidth} × {CompactMenuLayout.MinimumViewportHeight}，或降低 UI 缩放后重开。", width - 56, .75f), xPositionOnScreen + 28, yPositionOnScreen + 108, Muted, .75f);
             base.draw(b); drawMouse(b); return;
         }
         if (optionsOpen) { DrawOptions(b); base.draw(b); drawMouse(b); return; }

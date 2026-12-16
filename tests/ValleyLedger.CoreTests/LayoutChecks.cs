@@ -3,11 +3,14 @@ using ValleyLedger.Core;
 
 internal static class LayoutChecks
 {
-    private static (int Width, int Height) MenuForViewport(int viewportWidth, int viewportHeight)
-        => (Math.Min(1320, Math.Max(320, viewportWidth - 48)), Math.Min(920, Math.Max(240, viewportHeight - 48)));
+    private const int MenuMargin = 48, MaxMenuWidth = 1320, MaxMenuHeight = 920, MinMenuWidth = 320, MinMenuHeight = 240;
 
-    private static readonly int[] CompactWidths = { 752, 768, 800, 805, 900, 976, 1072, 1099, 1100, 1200, 1320 };
-    private static readonly int[] CompactHeights = { 432, 448, 480, 540, 552, 600, 672, 679, 720 };
+    private static (int Width, int Height) MenuForViewport(int viewportWidth, int viewportHeight)
+        => (Math.Min(MaxMenuWidth, Math.Max(MinMenuWidth, viewportWidth - MenuMargin)),
+            Math.Min(MaxMenuHeight, Math.Max(MinMenuHeight, viewportHeight - MenuMargin)));
+
+    private static readonly int[] CompactWidths = { CompactMenuLayout.MinimumWidth, 768, 800, 805, 900, 976, 1072, 1099, 1100, 1200, 1320 };
+    private static readonly int[] CompactHeights = { CompactMenuLayout.MinimumHeight, 448, 480, 540, 552, 600, 672, 679, 720 };
 
     private static IEnumerable<(int Width, int Height)> CompactMenuSizes()
     {
@@ -54,18 +57,19 @@ internal static class LayoutChecks
             check(CompactMenuLayout.IsCompact(1100, 600), "1100x600 previously had zero article height and must be compact");
             check(!CompactMenuLayout.IsCompact(1100, 680), "1100x680 should keep the full layout");
             check(!CompactMenuLayout.Create(0, 0, 1100, 680, false, false).Usable, "a non-compact size should not use the compact layout");
-            check(!CompactMenuLayout.Create(0, 0, 751, 432, false, false).Usable, "width below the minimum should not be usable");
-            check(!CompactMenuLayout.Create(0, 0, 752, 431, false, false).Usable, "height below the minimum should not be usable");
+            check(!CompactMenuLayout.Create(0, 0, CompactMenuLayout.MinimumWidth - 1, CompactMenuLayout.MinimumHeight, false, false).Usable, "width below the minimum should not be usable");
+            check(!CompactMenuLayout.Create(0, 0, CompactMenuLayout.MinimumWidth, CompactMenuLayout.MinimumHeight - 1, false, false).Usable, "height below the minimum should not be usable");
             check(CompactMenuLayout.MinimumViewportWidth == 800 && CompactMenuLayout.MinimumViewportHeight == 480, "documented minimum logical viewport changed");
             foreach (bool detail in new[] { false, true })
                 foreach (bool reading in new[] { false, true })
+                {
                     if (!detail && reading) continue;
-                    else
-                    {
-                        check(CompactMenuLayout.Create(0, 0, 752, 432, detail, reading).Usable, $"minimum list/detail geometry should be usable (detail={detail}, reading={reading})");
-                        check(CompactMenuLayout.Create(0, 0, 752, 432, detail, reading).IsDetail == detail, "compact geometry lost its active view");
-                    }
-            check(CompactMenuLayout.Create(0, 0, 752, 432, false, true).ListRect == CompactMenuLayout.Create(0, 0, 752, 432, false, false).ListRect,
+                    var minimum = CompactMenuLayout.Create(0, 0, CompactMenuLayout.MinimumWidth, CompactMenuLayout.MinimumHeight, detail, reading);
+                    check(minimum.Usable, $"minimum list/detail geometry should be usable (detail={detail}, reading={reading})");
+                    check(minimum.IsDetail == detail, "compact geometry lost its active view");
+                }
+            check(CompactMenuLayout.Create(0, 0, CompactMenuLayout.MinimumWidth, CompactMenuLayout.MinimumHeight, false, true).ListRect
+                == CompactMenuLayout.Create(0, 0, CompactMenuLayout.MinimumWidth, CompactMenuLayout.MinimumHeight, false, false).ListRect,
                 "a stale reading flag must not change the compact list geometry");
         });
 
@@ -105,7 +109,7 @@ internal static class LayoutChecks
                 };
                 foreach (var item in header) RequireInside(item.Rect, x, y, width, height, check, $"{label} {item.Name}");
                 RequireSeparate(header, check, label);
-                check(layout.SearchBox.Width >= 180, $"{label}: search field should stay readable");
+                check(layout.SearchBox.Width >= 180, $"{label}: search field should stay readable (width={layout.SearchBox.Width})");
 
                 var controls = new List<(string Name, LayoutRect Rect)>
                 {
@@ -236,6 +240,7 @@ internal static class LayoutChecks
             check(Regex.IsMatch(source, @"CompactMenuLayout\.Create\s*\([^;]*compactDetail\s*,\s*reading\s*\)"), "compact layout no longer receives active view state");
             check(Regex.IsMatch(source, @"if\s*\(\s*compact\s*\)\s*\{[^}]*compactDetail\s*=\s*true[^}]*Layout\s*\(\s*\)[^}]*\}"), "selecting a compact item should open details");
             check(Regex.IsMatch(source, @"if\s*\(\s*compact\s*&&\s*backButton\.Contains\s*\(\s*x\s*,\s*y\s*\)\s*\)\s*\{[^}]*compactDetail\s*=\s*false\s*;\s*reading\s*=\s*false\s*;[^}]*Layout\s*\(\s*\)\s*;\s*return\s*;"), "returning from details should restore the compact list");
+            check(Regex.IsMatch(source, @"if\s*\(\s*!compact\s*&&\s*wasCompact\s*\)\s*\{[^}]*reading\s*=\s*false"), "standard layout must only reset reading when leaving compact mode");
         });
     }
 
