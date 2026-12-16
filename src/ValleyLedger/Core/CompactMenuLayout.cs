@@ -27,6 +27,8 @@ internal sealed class CompactMenuLayout
     public const int Padding = 16;
     public const int MinimumWidth = MinimumViewportWidth - 48;
     public const int MinimumHeight = MinimumViewportHeight - 48;
+    public const int MenuMargin = 48;
+    public const int MinMenuWidth = 320, MinMenuHeight = 240, MaxMenuWidth = 1320, MaxMenuHeight = 920;
 
     public bool Usable { get; private init; }
     public bool IsDetail { get; private init; }
@@ -74,6 +76,12 @@ internal sealed class CompactMenuLayout
 
     public static bool IsCompact(int menuWidth, int menuHeight)
         => menuWidth < StandardMinimumWidth || menuHeight < StandardMinimumHeight;
+
+    public static int MenuWidthForViewport(int viewportWidth)
+        => Math.Min(MaxMenuWidth, Math.Max(MinMenuWidth, viewportWidth - MenuMargin));
+
+    public static int MenuHeightForViewport(int viewportHeight)
+        => Math.Min(MaxMenuHeight, Math.Max(MinMenuHeight, viewportHeight - MenuMargin));
 
     public static CompactMenuLayout Create(int x, int y, int width, int height, bool detailPage, bool reading)
     {

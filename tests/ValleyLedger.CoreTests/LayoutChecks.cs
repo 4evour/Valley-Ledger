@@ -3,14 +3,11 @@ using ValleyLedger.Core;
 
 internal static class LayoutChecks
 {
-    private const int MenuMargin = 48, MaxMenuWidth = 1320, MaxMenuHeight = 920, MinMenuWidth = 320, MinMenuHeight = 240;
-
     private static (int Width, int Height) MenuForViewport(int viewportWidth, int viewportHeight)
-        => (Math.Min(MaxMenuWidth, Math.Max(MinMenuWidth, viewportWidth - MenuMargin)),
-            Math.Min(MaxMenuHeight, Math.Max(MinMenuHeight, viewportHeight - MenuMargin)));
+        => (CompactMenuLayout.MenuWidthForViewport(viewportWidth), CompactMenuLayout.MenuHeightForViewport(viewportHeight));
 
-    private static readonly int[] CompactWidths = { CompactMenuLayout.MinimumWidth, 768, 800, 805, 900, 976, 1072, 1099, 1100, 1200, 1320 };
-    private static readonly int[] CompactHeights = { CompactMenuLayout.MinimumHeight, 448, 480, 540, 552, 600, 672, 679, 720 };
+    private static readonly int[] CompactWidths = { CompactMenuLayout.MinimumWidth, CompactMenuLayout.MinimumWidth + 1, 768, 800, 805, 900, 976, 1072, 1099, 1100, 1200, 1320 };
+    private static readonly int[] CompactHeights = { CompactMenuLayout.MinimumHeight, CompactMenuLayout.MinimumHeight + 1, 448, 480, 540, 552, 600, 672, 679, 720 };
 
     private static IEnumerable<(int Width, int Height)> CompactMenuSizes()
     {
@@ -260,6 +257,7 @@ internal static class LayoutChecks
         items.Add(("categoryNext", layout.CategoryNext));
         RequireInside(layout.CategoryPrev, x, y, width, height, check, $"{size} categoryPrev");
         RequireInside(layout.CategoryNext, x, y, width, height, check, $"{size} categoryNext");
+        check(layout.CategoryPrev.Y >= layout.CategoryChoices.Max(choice => choice.Bottom), $"{size}: category pager overlaps the last row of choices");
         RequireSeparate(items, check, $"{size} category panel");
     }
 }

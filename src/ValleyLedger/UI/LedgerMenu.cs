@@ -45,8 +45,8 @@ internal sealed partial class LedgerMenu : IClickableMenu
     }
     private void Layout()
     {
-        width = Math.Min(1320, Math.Max(320, Game1.uiViewport.Width - 48));
-        height = Math.Min(920, Math.Max(240, Game1.uiViewport.Height - 48));
+        width = CompactMenuLayout.MenuWidthForViewport(Game1.uiViewport.Width);
+        height = CompactMenuLayout.MenuHeightForViewport(Game1.uiViewport.Height);
         xPositionOnScreen = (Game1.uiViewport.Width - width) / 2;
         yPositionOnScreen = (Game1.uiViewport.Height - height) / 2;
         initializeUpperRightCloseButton();
