@@ -4,15 +4,15 @@
 
 适用于《星露谷物语》的 SMAPI 模组，使用游戏原生菜单，支持中文搜索、跨箱真实取放、离线物品百科，以及独立的物品生成模式。
 
-[下载中文安装包](https://github.com/4evour/Valley-Ledger/raw/refs/heads/main/downloads/ValleyLedger-0.1.0-zh-CN.zip) · [安装说明](docs/INSTALL.zh-CN.md) · [更新记录](docs/CHANGELOG.md) · [反馈问题](https://github.com/4evour/Valley-Ledger/issues)
+[下载中文安装包](https://github.com/4evour/Valley-Ledger/releases/download/v0.1.1/ValleyLedger-0.1.1-zh-CN.zip) · [安装说明](docs/INSTALL.zh-CN.md) · [更新记录](docs/CHANGELOG.md) · [反馈问题](https://github.com/4evour/Valley-Ledger/issues)
 
-**当前版本：0.1.0 正式版。** 下载下方安装包，解压到 Mods 后即可使用。
+**当前版本：0.1.1 正式版。** 下载下方安装包，解压到 Mods 后即可使用。
 
 ## 三步开始
 
 前提：Windows Steam 版《星露谷物语》并已安装 [SMAPI](https://smapi.io/)。本项目目前使用的环境为游戏 **1.6.15**、SMAPI **4.5.2**。
 
-1. **下载成品 ZIP**：[ValleyLedger-0.1.0-zh-CN.zip](https://github.com/4evour/Valley-Ledger/raw/refs/heads/main/downloads/ValleyLedger-0.1.0-zh-CN.zip)。
+1. **下载成品 ZIP**：[ValleyLedger-0.1.1-zh-CN.zip](https://github.com/4evour/Valley-Ledger/releases/download/v0.1.1/ValleyLedger-0.1.1-zh-CN.zip)。
 2. **退出游戏并解压到 Mods**：把 ZIP 内整个 `ValleyLedger` 文件夹放进游戏的 `Mods` 文件夹。
 3. **通过 SMAPI 启动游戏**，加载农场后按 **B** 打开星谷万物簿。
 
@@ -41,7 +41,7 @@ Stardew Valley/
 | 独立生成 | 默认关闭，由房主在“设置 / 帮助”里开启；“生成到背包”不扣除箱内物品。 |
 | 快捷键与帮助 | 在“设置 / 帮助”修改打开按键；B 冲突时可在 SMAPI 控制台输入 `valleyledger_open`。 |
 
-真实取放默认启用，无需打开取放开关。生成模式独立控制。
+小窗口或较高 UI 缩放下，菜单会改用列表与详情分页；点击物品进入详情，按“返回列表”切换。真实取放无需开启开关，生成模式独立控制。
 
 ## 界面预览
 

@@ -68,7 +68,7 @@ foreach ($name in $files.Keys) { $hashes[$name] = (Get-FileHash -LiteralPath (Jo
 [ordered]@{
     version=$manifest.Version; sourceBaseCommit=$commit; sourceTreeDirty=$dirty
     builtAtUtc=[DateTime]::UtcNow.ToString('o'); knowledgeItems=$reader.ItemCount; knowledgeVersion=$reader.Version
-    stableRelease=($manifest.Version -notmatch '-'); releaseDesignation='user_confirmed_official_version'; completeEncyclopedia=$false; twoComputerTested=$false
+    stableRelease=$false; releaseDesignation=if ($manifest.Version -notmatch '-') { 'official_version' } else { 'prerelease_version' }; completeEncyclopedia=$false; twoComputerTested=$false
     checks=@('Release build', 'Bundled dataset accepted by production C# reader', 'ZIP allowlist and file hashes')
     localMultiplayerEvidence='LOCAL-MULTIPLAYER-SMOKE.json'
     localMultiplayerSourcesMatch=$runtimeSourcesMatch

@@ -44,7 +44,7 @@ public sealed class ModEntry : Mod
         {
             if (!Context.IsMainPlayer && Game1.client is not null) Game1.ExitToTitle();
         });
-        Monitor.Log("星谷万物簿 0.1.0：按 B 打开。离线百科随包读取；真实取放固定启用，联机双方安装同一版本。", LogLevel.Info);
+        Monitor.Log($"星谷万物簿 {ModManifest.Version}：按 {config.OpenKey} 打开。离线百科随包读取；真实取放固定启用，联机双方安装同一版本。", LogLevel.Info);
     }
     private void OnButton(object? sender, ButtonPressedEventArgs e)
     {
