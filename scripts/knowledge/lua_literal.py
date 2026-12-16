@@ -6,6 +6,7 @@ unsupported expression is an error, not an empty table or an invented value.
 
 from __future__ import annotations
 
+import math
 import re
 
 
@@ -23,7 +24,7 @@ class LuaLiteral:
         self.values = 0
 
     def fail(self, message: str):
-        line = self.text.count("\n", 0, self.pos) + 1
+        line = len(re.findall(r"\r\n|\r|\n", self.text[: self.pos])) + 1
         raise LiteralError(f"line {line}, offset {self.pos}: {message}")
 
     def skip(self):
@@ -41,8 +42,10 @@ class LuaLiteral:
                         self.fail("unterminated block comment")
                     self.pos = at + len(end)
                 else:
-                    at = self.text.find("\n", self.pos)
-                    self.pos = len(self.text) if at < 0 else at + 1
+                    ending = re.search(r"\r\n|\r|\n", self.text[self.pos :])
+                    self.pos = (
+                        len(self.text) if ending is None else self.pos + ending.end()
+                    )
             else:
                 return
 
@@ -138,7 +141,16 @@ class LuaLiteral:
         if match:
             raw = match[0]
             self.pos += len(raw)
-            return float(raw) if any(x in raw for x in ".eE") else int(raw)
+            try:
+                if any(x in raw for x in ".eE"):
+                    number = float(raw)
+                else:
+                    number = int(raw)
+            except (ValueError, OverflowError):
+                self.fail("numeric literal cannot be represented")
+            if isinstance(number, float) and not math.isfinite(number):
+                self.fail("non-finite numeric literal is not supported")
+            return number
         for word, result in (("true", True), ("false", False), ("nil", None)):
             match = re.match(word + r"\b", self.text[self.pos :])
             if match:
