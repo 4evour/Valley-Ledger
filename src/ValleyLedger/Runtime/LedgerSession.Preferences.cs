@@ -1,4 +1,5 @@
 using StardewModdingAPI;
+using ValleyLedger.Core;
 
 namespace ValleyLedger.Runtime;
 
@@ -28,7 +29,7 @@ internal sealed partial class LedgerSession
     }
     public bool SetOpenKey(SButton key)
     {
-        if (TransferBusy || !Enum.IsDefined(typeof(SButton), key) || key is SButton.None or SButton.Escape) return false;
+        if (TransferBusy || !OpenKeyPolicy.IsUsable(key, SButton.None, SButton.Escape)) return false;
         ModConfig next = CopyPreferences(preferences); next.OpenKey = key;
         if (!SavePreferences(next)) return false;
         config.OpenKey = key;
