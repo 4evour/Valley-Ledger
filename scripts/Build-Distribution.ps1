@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [string]$Dotnet,
     [string]$GamePath = 'D:\Steam\steamapps\common\Stardew Valley',
@@ -20,19 +20,19 @@ if ($LASTEXITCODE -ne 0) { throw 'Knowledge reader build failed.' }
 $readerOutput = & $Dotnet (Join-Path $root 'tests/ValleyLedger.CoreTests/bin/Release/net6.0/ValleyLedger.CoreTests.dll') --validate-book $book
 if ($LASTEXITCODE -ne 0) { throw "Bundled knowledge was rejected: $readerOutput" }
 $reader = $readerOutput | ConvertFrom-Json
-$coverage = Get-Content -LiteralPath (Join-Path $root 'docs/evidence/knowledge-coverage.json') -Raw | ConvertFrom-Json
+$coverage = Get-Content -LiteralPath (Join-Path $root 'docs/evidence/knowledge-coverage.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $bookHash = (Get-FileHash -LiteralPath $book -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($coverage.items -ne $reader.ItemCount -or $coverage.dataVersion -ne $reader.Version -or $coverage.dataSha256 -ne $bookHash) { throw 'Bundled knowledge and coverage report are out of sync.' }
-$categoryAudit = Get-Content -LiteralPath (Join-Path $root 'docs/evidence/item-category-audit.json') -Raw | ConvertFrom-Json
+$categoryAudit = Get-Content -LiteralPath (Join-Path $root 'docs/evidence/item-category-audit.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $classifierHash = (Get-FileHash -LiteralPath (Join-Path $root 'src/ValleyLedger/Catalog/ItemCategories.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($categoryAudit.productionClassifierSha256 -ne $classifierHash) { throw 'Item category audit is out of sync with the classifier.' }
-$runtimeEvidence = Get-Content -LiteralPath (Join-Path $root 'docs/evidence/local-multiplayer-alpha8.json') -Raw | ConvertFrom-Json
+$runtimeEvidence = Get-Content -LiteralPath (Join-Path $root 'docs/evidence/local-multiplayer-alpha8.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $runtimeSourcesMatch = $true
 foreach ($source in $runtimeEvidence.sourceSha256.PSObject.Properties) {
     $path = Join-Path $root $source.Name
     if (-not (Test-Path -LiteralPath $path) -or (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $source.Value) { $runtimeSourcesMatch = $false; break }
 }
-$manifest = Get-Content -LiteralPath (Join-Path $root 'src/ValleyLedger/manifest.json') -Raw | ConvertFrom-Json
+$manifest = Get-Content -LiteralPath (Join-Path $root 'src/ValleyLedger/manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 if ($manifest.EntryDll -ne 'ValleyLedger.dll' -or $manifest.Version -notmatch '^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$') { throw 'Invalid entry DLL or semantic version.' }
 $zip = Join-Path $OutputDirectory ("ValleyLedger-" + $manifest.Version + '-zh-CN.zip')
 if (Test-Path -LiteralPath $zip) { throw "Refusing to overwrite: $zip" }
