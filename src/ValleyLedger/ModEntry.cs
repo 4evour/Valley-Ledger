@@ -1,6 +1,7 @@
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
+using ValleyLedger.Core;
 using ValleyLedger.Runtime;
 using ValleyLedger.UI;
 
@@ -13,6 +14,10 @@ public sealed class ModEntry : Mod
     public override void Entry(IModHelper helper)
     {
         config = helper.ReadConfig<ModConfig>();
+        SButton configuredOpenKey = config.OpenKey;
+        config.OpenKey = OpenKeyPolicy.Normalize(configuredOpenKey, SButton.B, SButton.None, SButton.Escape, out bool openKeyFallback);
+        if (openKeyFallback)
+            Monitor.Log($"Invalid OpenKey '{configuredOpenKey}' in config.json; using {config.OpenKey} instead. The file was not rewritten.", LogLevel.Warn);
         try { PeerInventoryGuard.Install(new HarmonyLib.Harmony(ModManifest.UniqueID)); }
         catch (Exception ex)
         {

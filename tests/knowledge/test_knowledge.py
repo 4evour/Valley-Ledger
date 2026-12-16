@@ -86,6 +86,8 @@ class LiteralTests(unittest.TestCase):
         for text in (
             "return {",
             "return {a=1 b=2}",
+            "return {1abc}",
+            "return {1e}",
             "return true",
             "return {[true]=1}",
             'return {"\n"}',
@@ -102,6 +104,35 @@ class LiteralTests(unittest.TestCase):
     def test_size_limit(self):
         with self.assertRaises(LiteralError):
             read_table(" " * 5_000_001)
+
+    def test_rejects_oversized_integer_literal_as_literal_error(self):
+        with self.assertRaises(LiteralError):
+            read_table("return {" + "9" * 4301 + "}")
+
+    def test_rejects_non_finite_float_literals(self):
+        for raw in ("1e999", "-1e999"):
+            with self.subTest(raw=raw), self.assertRaises(LiteralError):
+                read_table(f"return {{{raw}}}")
+
+    def test_accepts_integer_at_digit_limit(self):
+        raw = "9" * 4300
+        self.assertEqual(read_table(f"return {{{raw}}}"), [int(raw)])
+
+    def test_single_line_comments_support_lf_crlf_and_cr(self):
+        for ending in ("\n", "\r\n", "\r"):
+            with self.subTest(ending=repr(ending)):
+                self.assertEqual(
+                    read_table(
+                        f"-- before{ending}return {{1, -- mid{ending}2}} -- end{ending}"
+                    ),
+                    [1, 2],
+                )
+
+    def test_failure_line_numbers_count_all_line_endings(self):
+        for ending in ("\n", "\r\n", "\r"):
+            with self.subTest(ending=repr(ending)):
+                with self.assertRaisesRegex(LiteralError, r"^line 2,"):
+                    read_table(f"-- comment{ending}return {{")
 
 
 class NormalizeTests(unittest.TestCase):
@@ -161,6 +192,26 @@ class NormalizeTests(unittest.TestCase):
         )
         self.assertIn("parse_error", kinds(result))
         self.assertIn("module_not_covered", kinds(result))
+
+    def test_oversized_integer_source_is_parse_error_without_aborting_batch(self):
+        result = normalize(
+            snapshot(
+                page("Items/zh/id/name", NAMES),
+                page(
+                    "FishPond/data",
+                    "return {fish={sample={days=" + "9" * 4301 + "}}}",
+                    11,
+                ),
+            )
+        )
+        self.assertEqual(result["coverage"]["catalogItems"], 2)
+        self.assertIn("(O)1", result["items"])
+        self.assertEqual(result["fishPondRecords"], {})
+        parse_errors = [
+            entry for entry in result["diagnostics"] if entry["kind"] == "parse_error"
+        ]
+        self.assertEqual(len(parse_errors), 1)
+        self.assertEqual(parse_errors[0]["title"], "Module:FishPond/data")
 
     def test_missing_content_and_revision_are_diagnostic(self):
         entries = [
