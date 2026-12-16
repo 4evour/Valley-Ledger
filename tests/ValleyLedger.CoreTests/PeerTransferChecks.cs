@@ -67,7 +67,9 @@ internal static class PeerTransferChecks
         {
             Rig r = new() { ThrowAfterMove = true }; var commit = r.Commit();
             var result = r.Server.Receive(Player, commit, 3).Single(); r.Client.Receive(Host, result, 4);
-            var query = r.Client.Tick(100000)!; r.Server.Receive(Player, query, 100001); r.Server.Receive(Player, commit, 100002);
+            var query = r.Client.Tick(100000);
+            Check(query is null && r.Frozen, "uncertain commit auto-queried or unlocked");
+            r.Server.Receive(Player, commit, 100002);
             Check(r.Mirror == After && r.Frozen && r.Executions == 1 && r.Client.State == "uncertain", "uncertain commit retried/unlocked");
         });
         test("peer dropped commit can only query not blindly recommit", () =>
@@ -218,6 +220,59 @@ internal static class PeerTransferChecks
             Rig r = new(); var first = r.Begin(); r.Server.Receive(Player, first, 1); r.Client.Tick(10000);
             var second = r.Begin(20000); var result = r.Server.Receive(Player, second, 20001);
             Check(result.Count == 1 && result[0].Kind == "prepared" && second.Sequence > first.Sequence, "expired ticket blocks forever");
+        });
+        test("peer native receipt timeout never emits a query on the transition tick or later", () =>
+        {
+            Rig r = new(); var result = r.Server.Receive(Player, r.Commit(), 3).Single();
+            r.Client.Receive(Host, result, 4);
+            var timeout = r.Client.Tick(20000);
+            Check(r.Client.State == "uncertain" && r.Client.Detail == "native-receipt-timeout-reconnect-required", "timeout did not become uncertain");
+            Check(timeout is null, "uncertain transition tick emitted a query");
+            var outbox = new List<PeerTransferMessage>();
+            for (long now = 23000; now <= 44000; now += 3000)
+            {
+                var sent = r.Client.Tick(now);
+                if (sent is not null) outbox.Add(sent);
+            }
+            Check(outbox.Count == 0, "uncertain tick emitted " + outbox.Count + " automatic queries");
+            Check(r.Frozen && r.Applies == 1 && r.Releases == 0
+                && r.Client.Detail == "native-receipt-timeout-reconnect-required", "uncertain timeout released protection or changed detail");
+        });
+        test("peer uncertain stops querying a cached multi-page host result", () =>
+        {
+            Rig r = new() { Bytes = Enumerable.Range(0, 40000).Select(i => (byte)i).ToArray() };
+            var commit = r.Commit(); var result = r.Server.Receive(Player, commit, 3).ToArray();
+            result[0].Data = result[0].Data.ToArray(); result[0].Data[0] ^= 1;
+            r.Client.Receive(Host, result[0], 4);
+            foreach (var page in result.Skip(1)) r.Client.Receive(Host, page, 5);
+            Check(r.Client.State == "uncertain" && r.Client.Detail == "result-checksum-mismatch" && r.Frozen, "corrupt multipage result did not become uncertain");
+            int queries = 0, cachedPages = 0;
+            for (long now = 6000; now <= 36000; now += 3000)
+            {
+                var sent = r.Client.Tick(now);
+                if (sent is null) continue;
+                queries++; cachedPages += r.Server.Receive(Player, sent, now + 1).Count;
+            }
+            Check(queries == 0 && cachedPages == 0, "uncertain emitted " + queries + " queries and host re-sent " + cachedPages + " cached pages");
+            Check(r.Frozen && r.Executions == 1 && r.Applies == 0 && r.Releases == 0
+                && r.Client.Detail == "result-checksum-mismatch", "uncertain queries changed guard or diagnosis");
+        });
+        test("peer later uncertain or rejection cannot overwrite the first uncertain detail", () =>
+        {
+            Rig r = new(); var commit = r.Commit(); var result = r.Server.Receive(Player, commit, 3).Single();
+            result.Data = result.Data.ToArray(); result.Data[0] ^= 1;
+            r.Client.Receive(Host, result, 4);
+            Check(r.Client.State == "uncertain" && r.Client.Detail == "result-checksum-mismatch", "checksum failure did not set initial detail");
+            var later = result.Copy(); later.Kind = "uncertain"; later.Detail = "later-uncertain-detail";
+            r.Client.Receive(Host, later, 5);
+            Check(r.Client.State == "uncertain" && r.Client.Detail == "result-checksum-mismatch", "later uncertain overwrote the first detail");
+            var rejection = result.Copy(); rejection.Kind = "rejected"; rejection.Detail = "later-rejection-detail";
+            r.Client.Receive(Host, rejection, 6);
+            Check(r.Client.State == "uncertain" && r.Client.Detail == "result-checksum-mismatch", "later rejection overwrote the first detail");
+            var cached = r.Server.Receive(Player, commit, 7).Single();
+            r.Client.Receive(Host, cached, 8);
+            Check(r.Client.State == "uncertain" && r.Client.Detail == "result-checksum-mismatch"
+                && r.Applies == 0 && r.Client.Moved == 0 && r.Frozen && r.Releases == 0, "later cached result changed uncertain state or guard");
         });
     }
 }

@@ -83,6 +83,8 @@ internal sealed class PeerTransferClient
     }
     public PeerTransferMessage? Tick(long now)
     {
+        // Uncertainty is terminal until an explicit disconnect/reset; never auto-poll the host for it.
+        if (State == "uncertain") return null;
         if (State == "preparing" && now - lastSend >= 10000) return CancelPrepare();
         if (State == "applying")
         {
@@ -94,14 +96,15 @@ internal sealed class PeerTransferClient
                     Moved = header!.Moved; State = "awaiting-ack"; Detail = "native-receipt-confirmed-awaiting-host-ack";
                     release(); lastSend = now; return Out("ack");
                 }
-                if (now - lastSend >= 15000) Uncertain("native-receipt-timeout-reconnect-required");
+                if (now - lastSend >= 15000)
+                { Uncertain("native-receipt-timeout-reconnect-required"); return null; }
             }
-            catch { Uncertain("native-receipt-failed-reconnect-required"); }
+            catch { Uncertain("native-receipt-failed-reconnect-required"); return null; }
         }
         if (now - lastSend < 3000) return null;
         lastSend = now;
         if (State == "awaiting-ack") return Out("ack");
-        if (State is "committed" or "uncertain") return Out("query");
+        if (State == "committed") return Out("query");
         return null;
     }
     public PeerTransferMessage? CancelPrepare()
@@ -112,7 +115,11 @@ internal sealed class PeerTransferClient
     // On title/save callbacks never release a possibly committed guard. Native Disconnect owns that boundary.
     public void Abandon() { if (State == "preparing") Finish("cancelled", "prepare-abandoned"); }
     private void Finish(string state, string detail) { State = state; Detail = detail; release(); }
-    private void Uncertain(string detail) { State = "uncertain"; Detail = detail; poll = null; }
+    private void Uncertain(string detail)
+    {
+        if (State == "uncertain") return; // Keep the first diagnosis; later peer failures cannot replace it.
+        State = "uncertain"; Detail = detail; poll = null;
+    }
     private PeerTransferMessage Out(string kind)
     { PeerTransferMessage value = request!.Copy(); value.Kind = kind; value.After = header?.After ?? ""; return value; }
     private static bool ValidPage(PeerTransferMessage page) => PeerTransferWire.Fingerprint(page.After) && PeerTransferWire.Fingerprint(page.Hash)
