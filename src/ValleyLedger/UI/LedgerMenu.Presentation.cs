@@ -27,9 +27,11 @@ internal sealed partial class LedgerMenu
     private bool HandleCategoryClick(int x, int y)
     {
         if (reading) return false;
-        if (categoryButton.Contains(x, y))
-        { categoryOpen = !categoryOpen; categoryPage = categoryIndex / CategoryPageSize; search.Selected = false; quantity.Selected = false; return true; }
-        if (!categoryOpen) return false;
+        if (!categoryOpen)
+        {
+            if (!categoryButton.Contains(x, y)) return false;
+            categoryOpen = true; categoryPage = Math.Clamp(categoryIndex / CategoryPageSize, 0, CategoryPages - 1); search.Selected = false; quantity.Selected = false; return true;
+        }
         if (categoryPrev.Contains(x, y)) { categoryPage = Math.Max(0, categoryPage - 1); return true; }
         if (categoryNext.Contains(x, y)) { categoryPage = Math.Min(CategoryPages - 1, categoryPage + 1); return true; }
         for (int i = 0; i < categoryChoices.Length; i++)
@@ -38,6 +40,7 @@ internal sealed partial class LedgerMenu
             if (index < ItemCategories.Names.Length && categoryChoices[i].Contains(x, y))
             { categoryIndex = index; page = 0; selected = null; selectedPackSlot = -1; selectedBackpackItem = null; categoryOpen = false; Refilter(); return true; }
         }
+        // The open panel is modal: a click outside its controls closes it without activating the control underneath.
         categoryOpen = false; return true;
     }
     private void DrawCategories(SpriteBatch b)
@@ -76,8 +79,8 @@ internal sealed partial class LedgerMenu
         int y = quantity.Y - 34;
         string hint = selected is null ? "选择左侧物品取出，或点击背包物品存入。" : catalogMode
             ? "百科目录 · 查看箱内实物后取出" : selectedPackSlot >= 0 ? "已选背包物品 → 存入共享箱子" : "已选箱内物品 → 取出到本人背包";
-        Label(b, Fit(hint, detailRect.Width, .75f), detailRect.X + 4, y, Muted, .75f);
-        Label(b, "数量", detailRect.X + 4, quantity.Y + 12, Ink, .85f);
+        if (!compact) Label(b, Fit(hint, detailRect.Width, .75f), detailRect.X + 4, y, Muted, .75f);
+        Label(b, "数量", detailRect.X + 4, compact ? quantity.Y + 7 : quantity.Y + 12, Ink, compact ? .8f : .85f);
         quantity.Draw(b); Button(b, amountOne, "1"); Button(b, amountAll, "全部", enabled: selected is not null && !catalogMode);
         Button(b, withdrawButton, catalogMode ? "查看箱内物品" : "箱子 → 背包",
             active: !catalogMode && selectedPackSlot < 0 && selected is not null,

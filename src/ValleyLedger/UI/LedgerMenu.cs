@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Input;
 using StardewValley;
 using StardewValley.Menus;
 using ValleyLedger.Catalog;
+using ValleyLedger.Core;
 using ValleyLedger.Runtime;
 
 namespace ValleyLedger.UI;
@@ -23,14 +24,15 @@ internal sealed partial class LedgerMenu : IClickableMenu
     private Rectangle listRect, detailRect, infoRect, packRect, statusRect;
     private Rectangle modeButton, stockButton, qualityButton, refreshButton, prevButton, nextButton;
     private Rectangle amountOne, amountAll;
-    private Rectangle readButton, generateButton, qualityPick, withdrawButton, depositButton, packPrev, packNext;
+    private Rectangle readButton, backButton, generateButton, qualityPick, withdrawButton, depositButton, packPrev, packNext;
     private Rectangle[] tabRects = Array.Empty<Rectangle>();
     private List<LedgerItem> filtered = new();
     private LedgerItem? selected;
     private Item? selectedBackpackItem;
     private int selectedPackSlot = -1, page, packPage, tab, infoLine, qualityIndex, qualityFilter = -1;
     private int columns, rows, packColumns, packSlotsPerPage, observedRevision = -1;
-    private bool catalogMode, onlyStock, reading, compact;
+    private bool catalogMode, onlyStock, reading, compact, compactDetail, tooSmall;
+    private CompactMenuLayout? compactLayout;
     private string lastSearch = "", notice = "";
 
     public LedgerMenu(LedgerSession session)
@@ -43,11 +45,31 @@ internal sealed partial class LedgerMenu : IClickableMenu
     }
     private void Layout()
     {
-        width = Math.Min(1320, Math.Max(320, Game1.uiViewport.Width - 48));
-        height = Math.Min(920, Math.Max(240, Game1.uiViewport.Height - 48));
+        width = CompactMenuLayout.MenuWidthForViewport(Game1.uiViewport.Width);
+        height = CompactMenuLayout.MenuHeightForViewport(Game1.uiViewport.Height);
         xPositionOnScreen = (Game1.uiViewport.Width - width) / 2;
         yPositionOnScreen = (Game1.uiViewport.Height - height) / 2;
-        initializeUpperRightCloseButton(); compact = width < 1100 || height < 600;
+        initializeUpperRightCloseButton();
+        bool wasCompact = compact; compact = CompactMenuLayout.IsCompact(width, height);
+        compactLayout = null; tooSmall = false;
+        if (!compact && wasCompact) { compactDetail = false; reading = false; infoLine = 0; }
+        if (compact)
+        {
+            if (!compactDetail) { reading = false; infoLine = 0; }
+            CompactMenuLayout layout = CompactMenuLayout.Create(xPositionOnScreen, yPositionOnScreen, width, height, compactDetail, reading);
+            if (!layout.Usable)
+            {
+                tooSmall = true; columns = rows = packColumns = packSlotsPerPage = 1;
+                compactDetail = false; reading = false; infoLine = 0;
+                optionsOpen = false; categoryOpen = false; bindingKey = false;
+                search.Selected = false; quantity.Selected = false;
+                return;
+            }
+            compactLayout = layout; ApplyCompactLayout(layout); LayoutOptions();
+            if (compactDetail || reading) search.Selected = false;
+            if (!compactDetail || reading) quantity.Selected = false;
+            return;
+        }
         int x = xPositionOnScreen + 32, y = yPositionOnScreen;
         modeButton = new(x, y + 72, 138, 52); stockButton = new(x + 150, y + 72, 138, 52);
         qualityButton = new(x + 300, y + 72, 142, 52); refreshButton = new(xPositionOnScreen + width - 150, y + 72, 118, 52);
@@ -60,6 +82,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
         prevButton = new(listRect.X, packY - 54, 54, 44); nextButton = new(listRect.Right - 54, packY - 54, 54, 44);
         detailRect = reading ? new(x, y + 144, width - 64, height - 176)
             : new(listRect.Right + 24, y + 144, width - listRect.Width - 88, packY - (y + 144) - 12);
+        if (reading) quantity.Selected = false;
         readButton = new(detailRect.Right - 148, detailRect.Y, 148, 48);
         int tabWidth = detailRect.Width / 8;
         tabRects = Enumerable.Range(0, 8).Select(i => new Rectangle(detailRect.X + i * tabWidth,
@@ -79,6 +102,38 @@ internal sealed partial class LedgerMenu : IClickableMenu
         statusRect = new(x, y + height - 40, width - 64, 28);
         LayoutOptions(); LayoutCategories();
     }
+    private static Rectangle ToRectangle(LayoutRect rect) => new(rect.X, rect.Y, rect.Width, rect.Height);
+    private void ApplyCompactLayout(CompactMenuLayout layout)
+    {
+        optionsButton = ToRectangle(layout.OptionsButton);
+        modeButton = ToRectangle(layout.ModeButton); stockButton = ToRectangle(layout.StockButton);
+        qualityButton = ToRectangle(layout.QualityButton); refreshButton = ToRectangle(layout.RefreshButton);
+        search.X = layout.SearchBox.X; search.Y = layout.SearchBox.Y; search.Width = layout.SearchBox.Width; search.Height = layout.SearchBox.Height;
+        listRect = ToRectangle(layout.ListRect); detailRect = ToRectangle(layout.DetailRect);
+        infoRect = ToRectangle(layout.InfoRect); packRect = ToRectangle(layout.PackRect); statusRect = ToRectangle(layout.StatusRect);
+        prevButton = ToRectangle(layout.PrevButton); nextButton = ToRectangle(layout.NextButton);
+        readButton = ToRectangle(layout.ReadButton); backButton = ToRectangle(layout.BackButton);
+        quantity.X = layout.QuantityBox.X; quantity.Y = layout.QuantityBox.Y;
+        quantity.Width = layout.QuantityBox.Width; quantity.Height = layout.QuantityBox.Height;
+        amountOne = ToRectangle(layout.AmountOne); amountAll = ToRectangle(layout.AmountAll);
+        qualityPick = ToRectangle(layout.QualityPick);
+        withdrawButton = ToRectangle(layout.WithdrawButton); depositButton = ToRectangle(layout.DepositButton);
+        generateButton = ToRectangle(layout.GenerateButton);
+        packPrev = ToRectangle(layout.PackPrev); packNext = ToRectangle(layout.PackNext);
+        tabRects = layout.TabRects.Select(ToRectangle).ToArray();
+        categoryButton = ToRectangle(layout.CategoryButton); categoryPanel = ToRectangle(layout.CategoryPanel);
+        categoryPrev = ToRectangle(layout.CategoryPrev); categoryNext = ToRectangle(layout.CategoryNext);
+        categoryChoices = layout.CategoryChoices.Select(ToRectangle).ToArray();
+        if (!layout.IsDetail)
+        {
+            columns = layout.ListColumns; rows = layout.ListRows; packColumns = layout.PackColumns; packSlotsPerPage = layout.PackSlotsPerPage;
+        }
+        else if (columns <= 0 || rows <= 0 || packColumns <= 0 || packSlotsPerPage <= 0)
+        {
+            // Hidden grids still feed page-size arithmetic used by refresh and resize paths.
+            columns = rows = packColumns = packSlotsPerPage = 1;
+        }
+    }
     private int PageSize => columns * rows;
     private int Pages => Math.Max(1, (filtered.Count + PageSize - 1) / PageSize);
     private int BackpackCapacity => Math.Max(Game1.player.MaxItems, Game1.player.Items.Count);
@@ -96,7 +151,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
             var ids = session.Stock.Select(row => row.ItemId).ToHashSet(StringComparer.Ordinal);
             source = source.Where(row => ids.Contains(row.ItemId));
         }
-        filtered = source.ToList(); page = Math.Clamp(page, 0, Pages - 1);
+        filtered = source.ToList(); page = Math.Clamp(page, 0, Pages - 1); packPage = Math.Clamp(packPage, 0, PackPages - 1);
         observedRevision = session.Revision; lastSearch = search.Text;
         if (selectedPackSlot >= 0)
         {
@@ -140,10 +195,16 @@ internal sealed partial class LedgerMenu : IClickableMenu
     {
         if (session.BlockMenuExit) { search.Selected = false; quantity.Selected = false; return; }
         if (upperRightCloseButton.containsPoint(x, y)) { exitThisMenu(); return; }
+        if (tooSmall) return;
         if (HandleOptionsClick(x, y)) return;
         if (HandleCategoryClick(x, y)) return;
-        if (compact) return;
-        search.Update(); quantity.Update();
+        if (compact && compactDetail && backButton.Contains(x, y))
+        {
+            compactDetail = false; reading = false; search.Selected = false; quantity.Selected = false;
+            Layout(); Refilter(); return;
+        }
+        if (!compactDetail) search.Update();
+        if (!reading && (!compact || compactDetail)) quantity.Update();
         if (modeButton.Contains(x, y)) { catalogMode = false; selected = null; selectedPackSlot = -1; selectedBackpackItem = null; page = 0; Refilter(); return; }
         if (stockButton.Contains(x, y)) { catalogMode = true; selected = null; selectedPackSlot = -1; selectedBackpackItem = null; page = 0; Refilter(); return; }
         if (qualityButton.Contains(x, y))
@@ -153,7 +214,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
             page = 0; Refilter(); return;
         }
         if (refreshButton.Contains(x, y)) { session.Refresh(); Refilter(); return; }
-        if (readButton.Contains(x, y)) { reading = !reading; infoLine = 0; Layout(); return; }
+        if (readButton.Contains(x, y)) { search.Selected = false; quantity.Selected = false; reading = !reading; infoLine = 0; Layout(); return; }
         for (int i = 0; i < tabRects.Length; i++) if (tabRects[i].Contains(x, y)) { tab = i; infoLine = 0; return; }
         if (reading) return;
         if (amountOne.Contains(x, y)) { quantity.Text = "1"; return; }
@@ -185,20 +246,39 @@ internal sealed partial class LedgerMenu : IClickableMenu
         {
             int col = (x - listRect.X) / 64, row = (y - listRect.Y) / 64;
             int index = page * PageSize + row * columns + col;
-            if (row < rows && col < columns && index < filtered.Count) Select(filtered[index]);
+            if (row < rows && col < columns && index < filtered.Count)
+            {
+                Select(filtered[index]);
+                if (compact) { categoryOpen = false; compactDetail = true; reading = false; search.Selected = false; quantity.Selected = false; Layout(); return; }
+            }
         }
         if (packRect.Contains(x, y))
         {
             int slot = packPage * packSlotsPerPage + (y - packRect.Y) / 56 * packColumns + (x - packRect.X) / 56;
             if (slot < Game1.player.Items.Count && Game1.player.Items[slot] is Item item)
+            {
                 Select(new LedgerItem { Key = "backpack:" + slot, ItemId = item.QualifiedItemId, Name = item.DisplayName,
                     InternalName = item.Name, Description = item.getDescription(), Count = item.Stack, Quality = item.Quality, Category = ItemCategories.For(item.QualifiedItemId, item.Category, ItemRegistry.GetData(item.QualifiedItemId)?.ObjectType), Icon = item.getOne() }, slot, item);
+                if (compact) { categoryOpen = false; compactDetail = true; reading = false; search.Selected = false; quantity.Selected = false; Layout(); return; }
+            }
         }
     }
     public override void receiveScrollWheelAction(int direction)
     {
+        if (tooSmall) return;
         int x = Game1.getMouseX(true), y = Game1.getMouseY(true), delta = direction > 0 ? -1 : 1;
         if (optionsOpen) { ScrollOptions(delta); return; }
+        if (categoryOpen) return;
+        if (compact)
+        {
+            if (compactDetail)
+            {
+                if (infoRect.Contains(x, y)) infoLine = Math.Clamp(infoLine + delta * 2, 0, Math.Max(0, InfoLines().Length - InfoLineCount));
+            }
+            else if (packRect.Contains(x, y)) packPage = Math.Clamp(packPage + delta, 0, PackPages - 1);
+            else page = Math.Clamp(page + delta, 0, Pages - 1);
+            return;
+        }
         if (infoRect.Contains(x, y)) infoLine = Math.Clamp(infoLine + delta * 2, 0, Math.Max(0, InfoLines().Length - InfoLineCount));
         else if (packRect.Contains(x, y)) packPage = Math.Clamp(packPage + delta, 0, PackPages - 1);
         else if (!reading) page = Math.Clamp(page + delta, 0, Pages - 1);
@@ -256,13 +336,19 @@ internal sealed partial class LedgerMenu : IClickableMenu
     {
         b.Draw(Game1.fadeToBlackRect, new Rectangle(0, 0, Game1.uiViewport.Width, Game1.uiViewport.Height), Color.Black * .65f);
         drawTextureBox(b, xPositionOnScreen, yPositionOnScreen, width, height, Color.White);
-        if (compact)
+        if (tooSmall)
         {
             Label(b, "星谷万物簿", xPositionOnScreen + 28, yPositionOnScreen + 24);
-            Label(b, "请调大窗口或降低游戏 UI 缩放后重开。", xPositionOnScreen + 28, yPositionOnScreen + 80, Muted, .8f);
+            Label(b, Fit("窗口过小，暂无法显示。", width - 56, .8f), xPositionOnScreen + 28, yPositionOnScreen + 72, Muted, .8f);
+            Label(b, Fit($"请将逻辑视口调至至少 {CompactMenuLayout.MinimumViewportWidth} × {CompactMenuLayout.MinimumViewportHeight}，或降低 UI 缩放后重开。", width - 56, .75f), xPositionOnScreen + 28, yPositionOnScreen + 108, Muted, .75f);
             base.draw(b); drawMouse(b); return;
         }
         if (optionsOpen) { DrawOptions(b); base.draw(b); drawMouse(b); return; }
+        if (compact) { DrawCompact(b); return; }
+        DrawStandard(b);
+    }
+    private void DrawStandard(SpriteBatch b)
+    {
         int x = xPositionOnScreen + 24, y = yPositionOnScreen;
         Label(b, "星谷万物簿", x, y + 22); Label(b, "VALLEY LEDGER", x + 240, y + 28, Muted, .7f);
         Button(b, optionsButton, "设置 / 帮助");
@@ -321,6 +407,89 @@ internal sealed partial class LedgerMenu : IClickableMenu
             int col = (mx - listRect.X) / 64, row = (my - listRect.Y) / 64, index = page * PageSize + row * columns + col;
             if (row < rows && col < columns && index < filtered.Count) DrawTooltip(b, filtered[index].Name + "\n箱内数量：" + (catalogMode ? StockCount(filtered[index]) : filtered[index].Count) + "\n品质：" + QualityName(filtered[index].Quality));
         }
+        drawMouse(b);
+    }
+    private void DrawCompact(SpriteBatch b)
+    {
+        CompactMenuLayout layout = compactLayout ?? throw new InvalidOperationException("Compact layout was not initialized.");
+        if (layout.IsDetail) DrawCompactDetail(b, layout);
+        else DrawCompactList(b);
+    }
+    private void DrawCompactList(SpriteBatch b)
+    {
+        int x = xPositionOnScreen + CompactMenuLayout.Padding, y = yPositionOnScreen;
+        Label(b, "星谷万物簿", x, y + 14);
+        Button(b, optionsButton, "设置/帮助");
+        Button(b, modeButton, "库存", !catalogMode);
+        Button(b, stockButton, "百科", catalogMode);
+        Button(b, qualityButton, catalogMode ? (onlyStock ? "仅看箱内" : "全部物品") : qualityFilter < 0 ? "全部品质" : QualityName(qualityFilter), catalogMode && onlyStock);
+        Button(b, refreshButton, "刷新"); search.Draw(b);
+        if (search.Text.Length == 0 && !search.Selected)
+            Label(b, Fit("搜索名称 / ID", search.Width - TextPadding * 2, .75f), search.X + TextPadding, search.Y + 9, Muted, .75f);
+        Label(b, Fit(catalogMode ? "物品百科 · 数字为箱内总量" : $"共享箱子 · {session.ChestCount} 个 · 点击选择", Math.Max(1, statusRect.Right - categoryButton.Right - 10), .75f),
+            categoryButton.Right + 10, categoryButton.Y + 7, Muted, .75f);
+        for (int i = 0; i < PageSize; i++)
+        {
+            int index = page * PageSize + i;
+            Rectangle cell = new(listRect.X + i % columns * 64, listRect.Y + i / columns * 64, 60, 60);
+            LedgerItem? row = index < filtered.Count ? filtered[index] : null;
+            Icon(b, row?.Icon, cell, row is not null && selected?.Key == row.Key,
+                row is null ? null : (catalogMode ? StockCount(row) : row.Count).ToString());
+        }
+        if (filtered.Count == 0) Label(b, "暂无可显示物品", listRect.X + 12, listRect.Y + 20, Muted, .8f);
+        Button(b, prevButton, "<", enabled: page > 0); Button(b, nextButton, ">", enabled: page < Pages - 1);
+        Label(b, Fit($"{page + 1}/{Pages} 页 · {filtered.Count} 项", nextButton.X - prevButton.Right - 8, .7f),
+            prevButton.Right + 4, prevButton.Y + 8, Muted, .7f);
+        Label(b, Fit($"本人背包 {BackpackCapacity} 格 · {packPage + 1}/{PackPages} 页（点击查看，滚轮翻页）", statusRect.Width, .8f),
+            x, packRect.Y - 26, Muted, .8f);
+        for (int i = 0; i < packSlotsPerPage; i++)
+        {
+            int slot = packPage * packSlotsPerPage + i;
+            if (slot >= BackpackCapacity) break;
+            Item? item = slot < Game1.player.Items.Count ? Game1.player.Items[slot] : null;
+            Rectangle cell = new(packRect.X + i % packColumns * 56, packRect.Y + i / packColumns * 56, 52, 52);
+            Icon(b, item, cell, selectedPackSlot == slot, item is not null && item.Stack > 1 ? item.Stack.ToString() : null);
+        }
+        Button(b, packPrev, "上一页", enabled: packPage > 0); Button(b, packNext, "下一页", enabled: packPage < PackPages - 1);
+        string status = notice.Length > 0 ? notice : session.Status;
+        Label(b, Fit(status, statusRect.Width, .75f), statusRect.X, statusRect.Y, Muted, .75f);
+        DrawCategories(b);
+        base.draw(b);
+        int mx = Game1.getMouseX(true), my = Game1.getMouseY(true);
+        if (categoryOpen) { drawMouse(b); return; }
+        if (statusRect.Contains(mx, my)) DrawTooltip(b, status);
+        else if (listRect.Contains(mx, my))
+        {
+            int col = (mx - listRect.X) / 64, row = (my - listRect.Y) / 64, index = page * PageSize + row * columns + col;
+            if (row < rows && col < columns && index < filtered.Count) DrawTooltip(b, filtered[index].Name + "\n箱内数量：" + (catalogMode ? StockCount(filtered[index]) : filtered[index].Count) + "\n品质：" + QualityName(filtered[index].Quality));
+        }
+        drawMouse(b);
+    }
+    private void DrawCompactDetail(SpriteBatch b, CompactMenuLayout layout)
+    {
+        int x = xPositionOnScreen + CompactMenuLayout.Padding, y = yPositionOnScreen;
+        Label(b, "星谷万物簿", x, y + 14);
+        Button(b, optionsButton, "设置/帮助");
+        Button(b, backButton, "返回列表");
+        Button(b, readButton, reading ? "收起" : "展开阅读", reading);
+        int iconSize = layout.DetailIconSize;
+        if (selected is not null)
+        {
+            Icon(b, selected.Icon, new Rectangle(detailRect.X, detailRect.Y, iconSize, iconSize), false);
+            int textX = detailRect.X + iconSize + 8, textWidth = Math.Max(1, detailRect.Right - textX - 4);
+            Label(b, Fit(selected.Name, textWidth), textX, detailRect.Y + 1);
+            Label(b, Fit(SelectionSummary(), textWidth, .75f), textX, detailRect.Y + 21, Muted, .75f);
+        }
+        for (int i = 0; i < Tabs.Length; i++) Button(b, tabRects[i], Tabs[i], tab == i);
+        string[] lines = InfoLines(); infoLine = Math.Clamp(infoLine, 0, Math.Max(0, lines.Length - InfoLineCount));
+        for (int i = 0; i < InfoLineCount && infoLine + i < lines.Length; i++)
+            Label(b, lines[infoLine + i], infoRect.X, infoRect.Y + i * TextLineHeight, Ink);
+        if (!reading) DrawTransferControls(b);
+        string status = notice.Length > 0 ? notice : session.Status;
+        Label(b, Fit(status, statusRect.Width, .75f), statusRect.X, statusRect.Y, Muted, .75f);
+        base.draw(b);
+        int mx = Game1.getMouseX(true), my = Game1.getMouseY(true);
+        if (statusRect.Contains(mx, my)) DrawTooltip(b, status);
         drawMouse(b);
     }
 }
