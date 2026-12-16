@@ -15,7 +15,7 @@ internal sealed partial class LedgerMenu
 
     private void LayoutOptions()
     {
-        optionsButton = new(xPositionOnScreen + width - 246, yPositionOnScreen + 17, 184, 48);
+        if (!compact) optionsButton = new(xPositionOnScreen + width - 246, yPositionOnScreen + 17, 184, 48);
         int panelWidth = Math.Min(860, width - 64), panelHeight = Math.Min(690, height - 48);
         optionsPanel = new(xPositionOnScreen + (width - panelWidth) / 2, yPositionOnScreen + (height - panelHeight) / 2, panelWidth, panelHeight);
         int x = optionsPanel.X + 32, y = optionsPanel.Y;
@@ -64,7 +64,7 @@ internal sealed partial class LedgerMenu
         if (helpPage && key is Keys.Up or Keys.PageUp) ScrollOptions(key == Keys.PageUp ? -6 : -1);
         return true;
     }
-    private string HelpText => $"如何使用星谷万物簿\n\n按 {session.OpenKey} 打开菜单。点击“箱子库存 / 物品百科”切换列表，用分类筛选，按名称或 ID 搜索；点击左侧物品查看百科。\n\n真实取放\n左侧选择箱内物品，输入数量后点“箱子 → 背包”；点击下方本人背包格后点“背包 → 箱子”。数字显示箱内数量；“1”和“全部”可快速填写数量。品质可筛选，数量与实例属性保留。空间不足只移动能装下的部分。\n\n独立生成\n房主在“设置”开启生成模式后，选择物品、数量及适用品质，再点“生成到背包”。生成不扣箱内库存，也不会自动补偿取放失败。\n\n联机使用\n房主和使用功能的队友安装同一版本。真实取放固定启用，无需设置开关。\n\n离线百科\n本机随包资料已收录 {session.Knowledge.ItemCount:N0} 个物品条目。可查看概览、获取、用途、加工、送礼、关联需求、专属和来源。鼠标移到正文上滚动，点“展开阅读”放大；背包也可滚轮翻页。\n\n更新与故障\n更新前退出游戏并保留 config.json，整体替换 ValleyLedger 文件夹。B 与其他 Mod 冲突时可在设置中换快捷键。操作结果不确定时先停止重试，退出到标题后重连核对，不用生成物品补偿。\n\n百科来源、版本与许可可在物品“来源”栏目查看。";
+    private string HelpText => $"如何使用星谷万物簿\n\n按 {session.OpenKey} 打开菜单。点击“箱子库存 / 物品百科”切换列表，用分类筛选，按名称或 ID 搜索；点击物品查看详情。小窗口自动切为列表／详情两页，点“返回列表”继续选择。\n\n真实取放\n选择箱内物品，输入数量后点“箱子 → 背包”；点击本人背包格后点“背包 → 箱子”。数字显示箱内数量；“1”和“全部”可快速填写数量。品质可筛选，数量与实例属性保留。空间不足只移动能装下的部分。\n\n独立生成\n房主在“设置”开启生成模式后，选择物品、数量及适用品质，再点“生成到背包”。生成不扣箱内库存，也不会自动补偿取放失败。\n\n联机使用\n房主和使用功能的队友安装同一版本。真实取放固定启用，无需设置开关。\n\n离线百科\n本机随包资料已收录 {session.Knowledge.ItemCount:N0} 个物品条目。可查看概览、获取、用途、加工、送礼、关联需求、专属和来源。鼠标移到正文上滚动，点“展开阅读”放大；背包也可滚轮翻页。\n\n更新与故障\n更新前退出游戏并保留 config.json，整体替换 ValleyLedger 文件夹。B 与其他 Mod 冲突时可在设置中换快捷键。操作结果不确定时先停止重试，退出到标题后重连核对，不用生成物品补偿。\n\n百科来源、版本与许可可在物品“来源”栏目查看。";
     private string[] HelpLines() => WrapText(HelpText, optionsContent.Width);
     private int HelpVisibleLines => Math.Max(1, optionsContent.Height / TextLineHeight);
     private void ScrollOptions(int direction)
