@@ -126,5 +126,96 @@ internal static class SnapshotChecks
             first.Rows[0] = first.Rows[0] with { Count = 999 };
             check(inbox.Accept(host, Page(request, 1, 129), 2) == SnapshotResult.Completed && inbox.Rows[0].Count == 1, "caller mutation leaked");
         });
+        const string Wood = "11111111111111111111111111111111", Stone = "22222222222222222222222222222222";
+        const string Iron = "33333333333333333333333333333333", Coal = "44444444444444444444444444444444";
+        StockView<ScanGroup, ScanItem> HostView(Action published)
+        {
+            var view = new StockView<ScanGroup, ScanItem>(group => group.Token, published);
+            view.Publish(() => new StockScan<ScanGroup, ScanItem>(2,
+                new[] { new ScanGroup(Wood, "wood"), new ScanGroup(Stone, "stone") },
+                new[] { new ScanItem(Wood, "(O)388", "Wood", "Wood", 0, 10), new ScanItem(Stone, "(O)390", "Stone", "Stone", 0, 4) }));
+            return view;
+        }
+        SnapshotRow[] Project(StockScan<ScanGroup, ScanItem> scan) => scan.Rows
+            .Select(row => new SnapshotRow(row.Key, row.ItemId, row.Name, row.InternalName, row.Quality, row.Count)).ToArray();
+        test("failed host scan leaves previous stock count groups and revision intact", () =>
+        {
+            int revision = 0; var view = HostView(() => revision++); int before = revision; var oldRows = view.Rows; var oldGroups = view.Groups;
+            bool threw = false;
+            try { view.TryPublish<SnapshotRow[]>(() => { throw new InvalidOperationException("injected group failure"); }, 10, Project, out _); }
+            catch (InvalidOperationException) { threw = true; }
+            check(threw && view.ChestCount == 2 && revision == before && ReferenceEquals(view.Rows, oldRows)
+                && ReferenceEquals(view.Groups, oldGroups) && view.Groups[Wood].Label == "wood", "failed scan partially changed host state");
+        });
+        test("failed snapshot row preparation leaves previous host state and revision intact", () =>
+        {
+            int revision = 0; var view = HostView(() => revision++); int before = revision; var oldRows = view.Rows; var oldGroups = view.Groups;
+            var next = new StockScan<ScanGroup, ScanItem>(5, new[] { new ScanGroup(Iron, "iron") },
+                new[] { new ScanItem(Iron, "(O)386", "Iron", "Iron", 0, 7) });
+            bool threw = false;
+            try { view.TryPublish<SnapshotRow[]>(() => next, 10, _ => throw new InvalidOperationException("injected row failure"), out _); }
+            catch (InvalidOperationException) { threw = true; }
+            check(threw && view.ChestCount == 2 && revision == before && ReferenceEquals(view.Rows, oldRows)
+                && ReferenceEquals(view.Groups, oldGroups) && !view.Groups.ContainsKey(Iron), "failed row preparation partially changed host state");
+        });
+        test("duplicate tokens fail before any host field changes", () =>
+        {
+            int revision = 0; var view = HostView(() => revision++); int before = revision; var oldRows = view.Rows; var oldGroups = view.Groups;
+            var invalid = new StockScan<ScanGroup, ScanItem>(9, new[] { new ScanGroup(Coal, "a"), new ScanGroup(Coal, "b") },
+                new[] { new ScanItem(Coal, "(O)388", "Wood", "Wood", 0, 1) });
+            bool threw = false;
+            try { view.TryPublish<SnapshotRow[]>(() => invalid, 10, Project, out _); }
+            catch (ArgumentException) { threw = true; }
+            check(threw && view.ChestCount == 2 && revision == before && ReferenceEquals(view.Rows, oldRows)
+                && ReferenceEquals(view.Groups, oldGroups), "invalid token index leaked partial host state");
+        });
+        test("successful snapshot scan publishes groups rows count and revision in one step", () =>
+        {
+            int revision = 0; var view = HostView(() => revision++); int before = revision;
+            var nextGroups = new[] { new ScanGroup(Wood, "wood"), new ScanGroup(Iron, "iron") };
+            var nextRows = new[] { new ScanItem(Wood, "(O)388", "Wood", "Wood", 0, 12), new ScanItem(Iron, "(O)386", "Iron", "Iron", 0, 7) };
+            var next = new StockScan<ScanGroup, ScanItem>(4, nextGroups, nextRows);
+            bool published = view.TryPublish<SnapshotRow[]>(() => next, 2, Project, out var prepared);
+            check(published && view.ChestCount == 4 && revision == before + 1 && ReferenceEquals(view.Rows, nextRows)
+                && ReferenceEquals(view.Groups[Wood], nextGroups[0]) && ReferenceEquals(view.Groups[Iron], nextGroups[1])
+                && prepared.Length == 2 && prepared[0] == new SnapshotRow(Wood, "(O)388", "Wood", "Wood", 0, 12)
+                && prepared[1] == new SnapshotRow(Iron, "(O)386", "Iron", "Iron", 0, 7), "successful snapshot did not commit a consistent view and rows");
+        });
+        test("oversized snapshot scan is rejected without touching host view or revision", () =>
+        {
+            int revision = 0; var view = HostView(() => revision++); int before = revision; var oldRows = view.Rows; var oldGroups = view.Groups;
+            var oversized = new StockScan<ScanGroup, ScanItem>(4, new[] { new ScanGroup(Iron, "iron") },
+                new[] { new ScanItem(Wood, "(O)388", "Wood", "Wood", 0, 1), new ScanItem(Stone, "(O)390", "Stone", "Stone", 0, 1), new ScanItem(Iron, "(O)386", "Iron", "Iron", 0, 1) });
+            bool published = view.TryPublish<SnapshotRow[]>(() => oversized, 2, Project, out var prepared);
+            check(!published && prepared is null && view.ChestCount == 2 && revision == before
+                && ReferenceEquals(view.Rows, oldRows) && ReferenceEquals(view.Groups, oldGroups), "oversized scan changed host view");
+        });
+        test("normal refresh still publishes and refresh failure clear keeps previous groups", () =>
+        {
+            int revision = 0; var view = HostView(() => revision++); int before = revision;
+            var refreshed = new StockScan<ScanGroup, ScanItem>(3, new[] { new ScanGroup(Iron, "iron") },
+                new[] { new ScanItem(Iron, "(O)386", "Iron", "Iron", 0, 6) });
+            view.Publish(() => refreshed);
+            check(view.ChestCount == 3 && revision == before + 1 && ReferenceEquals(view.Rows, refreshed.Rows)
+                && view.Groups.ContainsKey(Iron) && !view.Groups.ContainsKey(Wood), "normal refresh did not publish");
+            before = revision; var oldGroups = view.Groups; var oldRows = view.Rows;
+            bool threw = false;
+            try { view.Publish(() => { throw new InvalidOperationException("injected refresh failure"); }); }
+            catch (InvalidOperationException) { threw = true; }
+            check(threw && view.ChestCount == 3 && revision == before && ReferenceEquals(view.Rows, oldRows)
+                && ReferenceEquals(view.Groups, oldGroups), "failed refresh publish changed view");
+            view.ClearStock(); revision++;
+            check(view.ChestCount == 0 && view.Rows.Count == 0 && view.Groups.ContainsKey(Iron) && revision == before + 1,
+                "refresh failure clear did not preserve old groups or bump revision");
+        });
     }
 }
+
+internal sealed class ScanGroup
+{
+    public string Token { get; set; }
+    public string Label { get; }
+    public ScanGroup(string token, string label) { Token = token; Label = label; }
+}
+
+internal sealed record ScanItem(string Key, string ItemId, string Name, string InternalName, int Quality, int Count);

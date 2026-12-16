@@ -40,7 +40,8 @@ internal sealed partial class LedgerSession
     private string session = "";
     private TransferBatch<Item>? transfer;
     private string transferVerb = "";
-    private Dictionary<string, StockGroup> groups = new(StringComparer.Ordinal);
+    private readonly StockView<StockGroup, LedgerItem> stockView;
+    private IReadOnlyDictionary<string, StockGroup> groups => stockView.Groups;
     public bool TransferBusy => transfer is not null || peers.Busy;
     public bool CanTransfer => Context.IsWorldReady && !peers.Suspended && (Context.IsMainPlayer || peers.Available) && !TransferBusy;
     public ItemCatalog Catalog { get; }
@@ -57,13 +58,13 @@ internal sealed partial class LedgerSession
             monitor.Log($"Knowledge import rejected without replacing the previous book: {ex}", LogLevel.Error);
         }
     }
-    public IReadOnlyList<LedgerItem> Stock { get; private set; } = Array.Empty<LedgerItem>();
-    public int ChestCount { get; private set; }
+    public IReadOnlyList<LedgerItem> Stock => stockView.Rows;
+    public int ChestCount => stockView.ChestCount;
     public bool CreativeEnabled => Context.IsWorldReady && (Context.IsMainPlayer ? config.EnableCreativeMode : gate.Enabled);
     public string Status { get; private set; } = "加载农场后可查看共享库存与离线百科。";
     public int Revision { get; private set; }
     public LedgerSession(IModHelper helper, IMonitor monitor, ModConfig config, string modId)
-    { this.helper = helper; this.monitor = monitor; this.config = config; preferences = CopyPreferences(config); this.modId = modId; Catalog = new(monitor); peers = new(helper, monitor, modId, ExecutePeerTransfer); }
+    { this.helper = helper; this.monitor = monitor; this.config = config; preferences = CopyPreferences(config); this.modId = modId; stockView = new(group => group.Token, () => Revision++); Catalog = new(monitor); peers = new(helper, monitor, modId, ExecutePeerTransfer); }
 
     public void Begin()
     {
@@ -72,7 +73,7 @@ internal sealed partial class LedgerSession
         Refresh();
     }
     public void Reset()
-    { peers.Reset(); peerStatus = ""; transfer?.Cancel(); transfer = null; groups.Clear(); snapshots.Reset(); lastSnapshotRequests.Clear(); gate.Reset(); peerNonces.Clear(); session = ""; Catalog.Clear(); Stock = Array.Empty<LedgerItem>(); ChestCount = 0; Revision++; }
+    { peers.Reset(); peerStatus = ""; transfer?.Cancel(); transfer = null; stockView.ClearAll(); snapshots.Reset(); lastSnapshotRequests.Clear(); gate.Reset(); peerNonces.Clear(); session = ""; Catalog.Clear(); Revision++; }
     public void Refresh()
     {
         if (!Context.IsWorldReady) return;
@@ -87,12 +88,13 @@ internal sealed partial class LedgerSession
             Status = $"已汇总 {ChestCount} 个普通箱子。选择物品可取出，点击背包物品可存入。";
         }
         catch (Exception ex)
-        { Stock = Array.Empty<LedgerItem>(); ChestCount = 0; Status = "库存读取失败；未修改任何物品。详见 SMAPI 日志。"; monitor.Log(ex.ToString(), LogLevel.Error); }
+        { stockView.ClearStock(); Status = "库存读取失败；未修改任何物品。详见 SMAPI 日志。"; monitor.Log(ex.ToString(), LogLevel.Error); }
         Revision++;
     }
-    private void ScanHostStock()
+    private void ScanHostStock() => stockView.Publish(StageHostStock);
+    private StockScan<StockGroup, LedgerItem> StageHostStock()
     {
-        var chests = WorldStorage.GetChests(); ChestCount = chests.Count;
+        var chests = WorldStorage.GetChests();
         List<StockGroup> next = WorldStorage.Group(chests);
         HashSet<string> reused = new(StringComparer.Ordinal);
         foreach (StockGroup group in next)
@@ -102,12 +104,11 @@ internal sealed partial class LedgerSession
                     || GameStacks.Instance.Compatible(previous.Sample, group.Sample)));
             if (old is not null) { group.Token = old.Token; reused.Add(old.Token); }
         }
-        groups = next.ToDictionary(group => group.Token, StringComparer.Ordinal);
-        Stock = next.Select(g => new LedgerItem { Key = g.Token,
+        LedgerItem[] rows = next.Select(g => new LedgerItem { Key = g.Token,
             ItemId = g.Sample.QualifiedItemId, Name = g.Sample.DisplayName, InternalName = g.Sample.Name,
             Description = g.Sample.getDescription(), Quality = g.Sample.Quality, Count = g.Count, Icon = g.Sample,
             Category = ItemCategories.For(g.Sample.QualifiedItemId, g.Sample.Category, ItemRegistry.GetData(g.Sample.QualifiedItemId)?.ObjectType) }).ToArray();
-        Revision++;
+        return new StockScan<StockGroup, LedgerItem>(chests.Count, next, rows);
     }
     private void RequestStockSnapshot()
     {
@@ -129,9 +130,10 @@ internal sealed partial class LedgerSession
             lastSnapshotRequests[peer] = now;
             try
             {
-                ScanHostStock();
-                if (Stock.Count > SnapshotPage.PageSize * SnapshotPage.MaximumPages) error = "too-many-rows";
-                else rows = Stock.Select(row => new SnapshotRow(row.Key, row.ItemId, row.Name, row.InternalName, row.Quality, row.Count)).ToArray();
+                if (stockView.TryPublish<SnapshotRow[]>(StageHostStock, SnapshotPage.PageSize * SnapshotPage.MaximumPages,
+                    scan => scan.Rows.Select(row => new SnapshotRow(row.Key, row.ItemId, row.Name, row.InternalName, row.Quality, row.Count)).ToArray(),
+                    out SnapshotRow[] published)) rows = published;
+                else error = "too-many-rows";
             }
             catch (Exception ex) { error = "scan-failed"; monitor.Log(ex.ToString(), LogLevel.Error); }
         }
@@ -149,11 +151,10 @@ internal sealed partial class LedgerSession
         {
             // ID-based icons/descriptions are display-only. They never enter any transfer inventory.
             var catalog = Catalog.Items.ToDictionary(row => row.ItemId, StringComparer.Ordinal);
-            Stock = snapshots.Rows.Select(row => new LedgerItem { Key = row.Token, ItemId = row.ItemId, Name = row.Name,
+            stockView.ShowSnapshot(snapshots.Rows.Select(row => new LedgerItem { Key = row.Token, ItemId = row.ItemId, Name = row.Name,
                 InternalName = row.InternalName, Quality = row.Quality, Count = row.Count,
                 Category = catalog.GetValueOrDefault(row.ItemId)?.Category ?? ItemCategories.Other,
-                Description = catalog.GetValueOrDefault(row.ItemId)?.Description ?? "本机没有此物品的有效说明，可能需要安装与房主相同的内容 Mod。" }).ToArray();
-            ChestCount = snapshots.Chests;
+                Description = catalog.GetValueOrDefault(row.ItemId)?.Description ?? "本机没有此物品的有效说明，可能需要安装与房主相同的内容 Mod。" }).ToArray(), snapshots.Chests);
             Status = $"房主全地图库存快照：{ChestCount} 个普通箱子，{Stock.Count} 组物品。数量可能变化，取放时会重新核对。";
             Revision++;
         }
@@ -314,7 +315,7 @@ internal sealed partial class LedgerSession
     {
         peers.Disconnected(peer); peerNonces.Remove(peer); lastSnapshotRequests.Remove(peer);
         if (peer == gate.Host)
-        { gate.Reset(); snapshots.Reset(); Stock = Array.Empty<LedgerItem>(); ChestCount = 0; Status = "与房主的连接已断开；已清空旧会话库存。"; Revision++; }
+        { gate.Reset(); snapshots.Reset(); stockView.ClearStock(); Status = "与房主的连接已断开；已清空旧会话库存。"; Revision++; }
     }
     private void SendPolicy(long peer, string nonce, bool native = false) => helper.Multiplayer.SendMessage(
         new PolicyReply { Nonce = nonce, Session = session, Creative = config.EnableCreativeMode,
