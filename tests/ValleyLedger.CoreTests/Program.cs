@@ -41,7 +41,8 @@ if (args.Length == 1 && args[0] == "--knowledge-only")
 if (args.Length == 1 && args[0] == "--layout-only")
 {
     LayoutChecks.Register(Test, Check);
-    Console.WriteLine(JsonSerializer.Serialize(new { checks = checks.Count, failures, scope = "compact menu geometry plus repository-source wiring checks only; not native rendering or input validation" }));
+    SelectionChecks.Register(Test, Check);
+    Console.WriteLine(JsonSerializer.Serialize(new { checks = checks.Count, failures, scope = "compact menu geometry, filtered selection decisions and repository-source wiring checks only; not native rendering or input validation" }));
     return failures == 0 ? 0 : 1;
 }
 var stacks = new TestStacks();
@@ -213,6 +214,7 @@ SnapshotChecks.Register(Test, Check);
 PeerTransferChecks.Register(Test, Check);
 KnowledgeChecks.Register(Test, Check);
 LayoutChecks.Register(Test, Check);
+SelectionChecks.Register(Test, Check);
 var report = new { suite = "ValleyLedger.CoreTests", evidenceScope = "game-independent core only; not game adapter or multiplayer validation", total = checks.Count, failures, randomMoves, durationMilliseconds = started.ElapsedMilliseconds, checks };
 string reportJson = JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true });
 if (args.Length == 2 && args[0] == "--report")

@@ -140,7 +140,6 @@ internal sealed partial class LedgerMenu : IClickableMenu
     private int PackPages => Math.Max(1, (BackpackCapacity + packSlotsPerPage - 1) / packSlotsPerPage);
     private void Refilter()
     {
-        bool hadSelection = selected is not null;
         IEnumerable<LedgerItem> source = catalogMode ? session.Catalog.Items : session.Stock;
         if (categoryIndex > 0) source = source.Where(row => row.Category == ItemCategories.Names[categoryIndex]);
         string text = search.Text.Trim();
@@ -153,17 +152,31 @@ internal sealed partial class LedgerMenu : IClickableMenu
         }
         filtered = source.ToList(); page = Math.Clamp(page, 0, Pages - 1); packPage = Math.Clamp(packPage, 0, PackPages - 1);
         observedRevision = session.Revision; lastSearch = search.Text;
-        if (selectedPackSlot >= 0)
+        bool backpackValid = selectedPackSlot >= 0 && selectedBackpackItem is not null
+            && selectedPackSlot < Game1.player.Items.Count
+            && ReferenceEquals(Game1.player.Items[selectedPackSlot], selectedBackpackItem);
+        if (selectedPackSlot >= 0 && !backpackValid)
+        { selected = null; selectedPackSlot = -1; selectedBackpackItem = null; }
+        switch (FilteredSelection.Resolve(backpackValid, selected?.Key, filtered.Select(row => row.Key)))
         {
-            if (selectedPackSlot >= Game1.player.Items.Count || !ReferenceEquals(Game1.player.Items[selectedPackSlot], selectedBackpackItem))
-            { selected = null; selectedPackSlot = -1; selectedBackpackItem = null; }
-            else if (selectedBackpackItem is not null)
-                selected = new LedgerItem { Key = "backpack:" + selectedPackSlot, ItemId = selectedBackpackItem.QualifiedItemId,
-                    Name = selectedBackpackItem.DisplayName, InternalName = selectedBackpackItem.Name, Description = selectedBackpackItem.getDescription(),
-                    Quality = selectedBackpackItem.Quality, Category = ItemCategories.For(selectedBackpackItem.QualifiedItemId, selectedBackpackItem.Category, ItemRegistry.GetData(selectedBackpackItem.QualifiedItemId)?.ObjectType), Count = selectedBackpackItem.Stack, Icon = selectedBackpackItem.getOne() };
+            case FilteredSelectionOutcome.KeepBackpack:
+            {
+                Item item = selectedBackpackItem!;
+                selected = new LedgerItem { Key = "backpack:" + selectedPackSlot, ItemId = item.QualifiedItemId,
+                    Name = item.DisplayName, InternalName = item.Name, Description = item.getDescription(),
+                    Quality = item.Quality, Category = ItemCategories.For(item.QualifiedItemId, item.Category, ItemRegistry.GetData(item.QualifiedItemId)?.ObjectType), Count = item.Stack, Icon = item.getOne() };
+                break;
+            }
+            case FilteredSelectionOutcome.KeepCurrent:
+                selected = filtered.First(row => row.Key == selected!.Key);
+                break;
+            case FilteredSelectionOutcome.SelectFirst:
+                Select(filtered[0]);
+                break;
+            default:
+                selected = null;
+                break;
         }
-        else if (selected is not null) selected = filtered.FirstOrDefault(row => row.Key == selected.Key);
-        if (selected is null && !hadSelection && filtered.Count > 0) Select(filtered[0]);
     }
     private void Select(LedgerItem item, int packSlot = -1, Item? backpackItem = null)
     { selected = item; selectedPackSlot = packSlot; selectedBackpackItem = backpackItem; qualityIndex = 0; infoLine = 0; notice = ""; }
