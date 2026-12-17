@@ -6,7 +6,7 @@
 
 [下载中文安装包](https://github.com/4evour/Valley-Ledger/releases/download/v0.1.1/ValleyLedger-0.1.1-zh-CN.zip) · [安装说明](docs/INSTALL.zh-CN.md) · [更新记录](docs/CHANGELOG.md) · [反馈问题](https://github.com/4evour/Valley-Ledger/issues)
 
-**当前版本：0.1.1 正式版。** 下载下方安装包，解压到 Mods 后即可使用。
+**当前版本：0.1.1 官方修复版。** 这是正式发布的修复更新，不等同于完成全部稳定门槛的认证（本版未重测联机，详见[更新记录](docs/CHANGELOG.md)）。下载下方安装包，解压到 Mods 后即可使用。
 
 ## 三步开始
 

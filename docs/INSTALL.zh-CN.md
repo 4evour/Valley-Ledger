@@ -1,6 +1,6 @@
 # 星谷万物簿 · 安装与使用
 
-**Valley Ledger 0.1.1 — 正式版**
+**Valley Ledger 0.1.1 — 官方修复版**
 
 先看包内 **先读我.txt**，用 Windows 记事本即可打开。成品 ZIP 含 `ValleyLedger.dll`；GitHub 的 **Code → Download ZIP** 是源码，不能直接放进 Mods。
 
@@ -13,7 +13,7 @@
 3. 把 ZIP 中整个 **ValleyLedger** 文件夹解压进去，确认是 `Mods/ValleyLedger/manifest.json`，不要多套一层文件夹。
 4. 从你原本的 SMAPI 启动方式进入游戏。加载农场后按 **B** 打开星谷万物簿。
 
-当前版本为 0.1.1 正式版。安装或更新前备份存档。
+当前版本为 0.1.1 官方修复版：正式发布的修复更新，本版未重测联机，不宣称覆盖全部稳定门槛。安装或更新前备份存档。
 
 ## 2. 基本操作
 

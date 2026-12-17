@@ -1,3 +1,9 @@
+# 0.1.1 发布证据校正（2026-12-17）
+
+- `release-0.1.1.json` 是 0.1.1 发布验证摘要：Windows 上游回归记录 Core 125、installedAssembly 18、nativeRoot 30、Python 85、bridge 4、failures 0；成品 ZIP 在隔离单人游戏中的 26 项程序化冒烟通过。未重测本版联机，物理键鼠/IME 未验收。本次文档校正没有修改 Release 资产或 tag。
+- 2026-12-17 在当前 `main` 源码（与 `v0.1.1` tag 的代码相同，tag 后只有文档/证据提交）实际重跑了无需游戏程序集的 Core（125/125）与知识桥接（4/4）测试；已刷新 `core-tests.json`、`knowledge-bridge-provenance.json` 与 `core-tests-provenance.json`，并把 CoreTests 实际链接的 `src/ValleyLedger/Catalog/ItemCategories.cs` 纳入 `Test-All.ps1` 的 core/bridge 溯源路径。本机没有 Stardew Valley/SMAPI 程序集，没有重跑 GameAdapter/NativeSync，也没有重跑原生游戏。
+- `game-adapter-tests.json`、`native-sync-tests.json`、`verification.json`、`source-state.json` 及其 provenance 仍是 2026-12-05 的历史报告，不应当作 0.1.1 的当前重验结果；0.1.1 的 Windows 回归见 `release-0.1.1.json`。本次校正后 `Check-Docs.ps1` 只剩 1 条错误：`native-sync-tests-provenance.json` 的 `src/ValleyLedger/Core/PeerTransferClient.cs` 历史指纹过期；需在有游戏程序集的环境重跑 NativeSync 后刷新。
+
 alpha.7新增 `distribution-alpha7.json`：干净b7462b4源码的Release构建/生产reader读取1,824条/白名单与哈希，ZIP 1,161,384字节；两项针对性身份/共用表格回归与相关Python Ruff通过。未启动本版游戏，不冒充双人实测或完整百科。`knowledge-coverage.json`与随包book版本和SHA256一致。
 
 alpha.6新增 `native-settings-alpha6.json`：隔离静音真实游戏中原生设置/帮助及配置保存快速冒烟；`knowledge-coverage.json`更新为1,490条，仍未完成全部栏目覆盖。报告不包含存档或完整原始日志。
@@ -10,15 +16,15 @@ alpha.5新增 `knowledge-coverage.json`（1,486个随包物品条目，完整覆
 
 | 文件 | 证据边界 |
 | --- | --- |
-| core-tests.json | 84项通过；640,000次固定种子搬运；假物品适配器、批次协调/取消/锁、RequestFence、CreativeGate、分页快照模型和客机事务故障状态机 |
-| game-adapter-tests.json | 18项通过；本机合法游戏DLL+原创合成内容/最小身份夹具；实际Inventory、getOne品质/modData/preserve/颜色、成对Inventory根内存增量、原版箱锁与真实箱子适配 |
-| native-sync-tests.json | 30项实际Farmer/NetFarmerRoot、原版箱批次到远端镜像、显式原生回包、正常插值收据及冻结补丁、同一份生产协议/原生后端联动检查；四项夹具初始化被跳过；无真实传输/保存/断线 |
+| core-tests.json | 125项通过（2026-12-17在当前源码重跑，.NET 8以`DOTNET_ROLL_FORWARD=Major`运行net6.0目标）；640,000次固定种子搬运；纯核心状态机、UI布局/选择/打开键策略与快照原子发布；不证明游戏、SMAPI或联机 |
+| game-adapter-tests.json | 2026-12-05历史报告：18项通过；本机合法游戏DLL+原创合成内容/最小身份夹具；实际Inventory、getOne品质/modData/preserve/颜色、成对Inventory根内存增量、原版箱锁与真实箱子适配。0.1.1发布摘要记录18项通过，但标准报告与provenance没有在本次环境重跑 |
+| native-sync-tests.json | 2026-12-05历史报告：30项实际Farmer/NetFarmerRoot、原版箱批次到远端镜像、显式原生回包、正常插值收据及冻结补丁、同一份生产协议/原生后端联动检查；四项夹具初始化被跳过；无真实传输/保存/断线。0.1.1发布摘要记录30项通过，但标准报告与provenance没有在本次环境重跑 |
 | *-provenance.json | 对应测试的源文件SHA-256，用于发现过期证据，不是数字签名或正确性证明 |
-| verification.json | 整体构建、知识回归/Ruff和文档检查的有限自动验证结果；gameProcessTested/twoComputerTested/completeEncyclopedia均false |
-| source-state.json | 汇总执行时的源码指纹；不含游戏资源、存档或Wiki缓存 |
+| verification.json | 2026-12-05的历史综合验证快照（Core 101等旧计数）；不代表0.1.1当前状态，当前发布验证摘要见`release-0.1.1.json` |
+| source-state.json | 2026-12-05历史源码指纹汇总；未在本次文档校正中刷新，不含游戏资源、存档或Wiki缓存 |
 | package-filecheck.json | 干净提交17ff4c2的alpha.4包，101+18+30及桥接4项检查、六文件白名单/哈希/独立目录解压与manifest/DLL核对；不是游戏内安装/升级/卸载实测 |
 | wiki-license-review.json | 英文Wiki通用版权页/许可的核对记录；不等于所有页面/图像或BWIKI获得分发许可，当前未附百科数据 |
-| knowledge-bridge.json | 4项Python编译产物到实际C# reader的原创合成桥接检查；不证明Wiki事实、授权或UI渲染 |
+| knowledge-bridge.json | 4项Python编译产物到实际C# reader的原创合成桥接检查（2026-12-17在当前源码重跑并通过）；不证明Wiki事实、授权或UI渲染 |
 | knowledge-bridge-provenance.json | 桥接生产模块/测试/脚本指纹，发现过期证据 |
 | wiki-rendered-research.json | 3页本地真实缓存提取的8项有限检查和来源元数据；无正文；可分发/完整条目均0；HTTP567停止记录 |
 | documentation-checks.json | 基线、映射、局部链接和报告源码一致性，不证明功能正确 |
