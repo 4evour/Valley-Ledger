@@ -1,10 +1,10 @@
 {
   "suite": "ValleyLedger.CoreTests",
   "evidenceScope": "game-independent core only; not game adapter or multiplayer validation",
-  "total": 101,
+  "total": 125,
   "failures": 0,
   "randomMoves": 640000,
-  "durationMilliseconds": 14731,
+  "durationMilliseconds": 13642,
   "checks": [
     {
       "name": "empty source and null slot are no-ops",
@@ -312,6 +312,36 @@
       "error": null
     },
     {
+      "name": "failed host scan leaves previous stock count groups and revision intact",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "failed snapshot row preparation leaves previous host state and revision intact",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "duplicate tokens fail before any host field changes",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "successful snapshot scan publishes groups rows count and revision in one step",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "oversized snapshot scan is rejected without touching host view or revision",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "normal refresh still publishes and refresh failure clear keeps previous groups",
+      "passed": true,
+      "error": null
+    },
+    {
       "name": "peer transfer complete handshake waits for native receipt and ACK",
       "passed": true,
       "error": null
@@ -427,6 +457,21 @@
       "error": null
     },
     {
+      "name": "peer native receipt timeout never emits a query on the transition tick or later",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer uncertain stops querying a cached multi-page host result",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "peer later uncertain or rejection cannot overwrite the first uncertain detail",
+      "passed": true,
+      "error": null
+    },
+    {
       "name": "knowledge validates all columns and renders source text without a game",
       "passed": true,
       "error": null
@@ -508,6 +553,81 @@
     },
     {
       "name": "knowledge covered state cannot contain unclassified unknown blocks",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "compact threshold protects short standard layouts and keeps minimum sizes usable",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "previously blocked logical viewports now produce usable compact geometry",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "compact list view stays inside the menu and keeps active controls separate",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "compact detail view keeps tabs controls and readable text independent",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "compact reading expands the article area and hides transfer controls",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "menu wiring keeps compact input enabled and routes both compact views",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "open key normalization replaces undefined, None and Escape with fallback",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "open key normalization preserves legal custom keys",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "open key UI validation still rejects invalid, None and Escape",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "persisted config wiring normalizes before copying and retains creative mode",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "filtered selection keeps a matching row and falls back to the first for a removed row",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "filtered selection selects the first row on initial load and clears an empty result",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "a valid backpack selection keeps priority over list fallback until the live slot stops matching",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "filtered selection matching is ordinal and does not treat a missing key as a match",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "filtered selection stays stable across search and filter result changes",
       "passed": true,
       "error": null
     }

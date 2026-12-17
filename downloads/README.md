@@ -1,6 +1,6 @@
 # 下载安装包
 
-当前版本：**0.1.1 正式版**。
+当前版本：**0.1.1 官方修复版**（正式发布的修复更新；本版未重测联机，不宣称覆盖全部稳定门槛）。
 
 - [下载中文安装包](https://github.com/4evour/Valley-Ledger/releases/download/v0.1.1/ValleyLedger-0.1.1-zh-CN.zip)
 - [SHA256校验文件](https://github.com/4evour/Valley-Ledger/releases/download/v0.1.1/ValleyLedger-0.1.1-zh-CN.zip.sha256)
