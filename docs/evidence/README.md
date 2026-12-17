@@ -1,7 +1,7 @@
 # 0.1.1 发布证据校正（2026-12-17）
 
 - `release-0.1.1.json` 是 0.1.1 发布验证摘要：Windows 上游回归记录 Core 125、installedAssembly 18、nativeRoot 30、Python 85、bridge 4、failures 0；成品 ZIP 在隔离单人游戏中的 26 项程序化冒烟通过。未重测本版联机，物理键鼠/IME 未验收。本次文档校正没有修改 Release 资产或 tag。
-- 2026-12-17 在当前 `main` 源码（与 `v0.1.1` tag 的代码相同，tag 后只有文档/证据提交）实际重跑了无需游戏程序集的 Core（125/125）与知识桥接（4/4）测试；已刷新 `core-tests.json`、`knowledge-bridge-provenance.json` 与 `core-tests-provenance.json`。本机没有 Stardew Valley/SMAPI 程序集，没有重跑 GameAdapter/NativeSync，也没有重跑原生游戏。
+- 2026-12-17 在当前 `main` 源码（与 `v0.1.1` tag 的代码相同，tag 后只有文档/证据提交）实际重跑了无需游戏程序集的 Core（125/125）与知识桥接（4/4）测试；已刷新 `core-tests.json`、`knowledge-bridge-provenance.json` 与 `core-tests-provenance.json`，并把 CoreTests 实际链接的 `src/ValleyLedger/Catalog/ItemCategories.cs` 纳入 `Test-All.ps1` 的 core/bridge 溯源路径。本机没有 Stardew Valley/SMAPI 程序集，没有重跑 GameAdapter/NativeSync，也没有重跑原生游戏。
 - `game-adapter-tests.json`、`native-sync-tests.json`、`verification.json`、`source-state.json` 及其 provenance 仍是 2026-12-05 的历史报告，不应当作 0.1.1 的当前重验结果；0.1.1 的 Windows 回归见 `release-0.1.1.json`。本次校正后 `Check-Docs.ps1` 只剩 1 条错误：`native-sync-tests-provenance.json` 的 `src/ValleyLedger/Core/PeerTransferClient.cs` 历史指纹过期；需在有游戏程序集的环境重跑 NativeSync 后刷新。
 
 alpha.7新增 `distribution-alpha7.json`：干净b7462b4源码的Release构建/生产reader读取1,824条/白名单与哈希，ZIP 1,161,384字节；两项针对性身份/共用表格回归与相关Python Ruff通过。未启动本版游戏，不冒充双人实测或完整百科。`knowledge-coverage.json`与随包book版本和SHA256一致。

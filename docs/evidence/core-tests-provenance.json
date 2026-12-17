@@ -1,96 +1,100 @@
 {
-    "recordedDate":  "2026-12-17",
-    "report":  "docs/evidence/core-tests.json",
-    "scope":  "game-independent core only; not game or multiplayer proof",
-    "files":  [
-                  {
-                      "path":  "scripts/Test-Core.ps1",
-                      "sha256":  "acb02f900fbe297c4f23b709a61b65627e1234e6e8d94a8f74f7158f0fe4459c"
-                  },
-                  {
-                      "path":  "src/ValleyLedger/Core/CompactMenuLayout.cs",
-                      "sha256":  "617b19defa420fac80c49a5e4eb469f6d7c0d0b2f8ffb82e9b1e5cd21cb3616e"
-                  },
-                  {
-                      "path":  "src/ValleyLedger/Core/CreativeGate.cs",
-                      "sha256":  "994fed6e79a9f345fe09f57eafd227962506d9a9ab8d13aad3a4026369b2cfd0"
-                  },
-                  {
-                      "path":  "src/ValleyLedger/Core/FilteredSelection.cs",
-                      "sha256":  "b0da188aaafe2aea88a5b491298ae474418770032a31b2497515c5a6a8eb37e1"
-                  },
-                  {
-                      "path":  "src/ValleyLedger/Core/Knowledge.cs",
-                      "sha256":  "3358b147bfb92414a73770108c214d1d39449f615610895cce6386c03baceecb"
-                  },
-                  {
-                      "path":  "src/ValleyLedger/Core/OpenKeyPolicy.cs",
-                      "sha256":  "5fdc5b4ea35594fb8e1487adf5c83704f977e2f7fc0278e520c16daff0534ee5"
-                  },
-                  {
-                      "path":  "src/ValleyLedger/Core/PeerTransferClient.cs",
-                      "sha256":  "daec4dbffc7d7f365083620faeb8a3c101a8b81787be06d0fc059a109ab48da9"
-                  },
-                  {
-                      "path":  "src/ValleyLedger/Core/PeerTransferProtocol.cs",
-                      "sha256":  "c74283f2e3e20f8cb7702e4dae8074dcc6f7c0fdbeba554ea3b4f8de6ebcfb5f"
-                  },
-                  {
-                      "path":  "src/ValleyLedger/Core/StockSnapshot.cs",
-                      "sha256":  "c907b2a694c9edc700fc639d89cca5f5e3015104515c473c600adf67ea5958aa"
-                  },
-                  {
-                      "path":  "src/ValleyLedger/Core/StockView.cs",
-                      "sha256":  "1cdb62a3d216c519a7b4ce1d03830e692fa08c7d092cb019515a57d9197f2ff4"
-                  },
-                  {
-                      "path":  "src/ValleyLedger/Core/Transfer.cs",
-                      "sha256":  "2f36c0550da517d2472b054d6268e18e80c9885c5b2643822a7d4de3f5b40548"
-                  },
-                  {
-                      "path":  "src/ValleyLedger/Core/TransferBatch.cs",
-                      "sha256":  "fbe93289a0df8405c4a7ff475fc4aa1aa9d7fa6859a263bd1b6553ccd53f94c3"
-                  },
-                  {
-                      "path":  "tests/ValleyLedger.CoreTests/BatchChecks.cs",
-                      "sha256":  "f54ad3e623cfe21556855ee77d87a0293cd856ce6d675d06f4cf0badd73fc48f"
-                  },
-                  {
-                      "path":  "tests/ValleyLedger.CoreTests/CategoryChecks.cs",
-                      "sha256":  "6e2fb31c2d7d5cdfbd9c38eb87a815e8098389ed315ac395a5d695f98ac04bba"
-                  },
-                  {
-                      "path":  "tests/ValleyLedger.CoreTests/KnowledgeChecks.cs",
-                      "sha256":  "7063da2ad7e8e09ebd0607ccd2cd44810e1428c15d772382ba4451da82bdf6bd"
-                  },
-                  {
-                      "path":  "tests/ValleyLedger.CoreTests/LayoutChecks.cs",
-                      "sha256":  "10e43ad6d0712723aa54dbf07916ec8535421219ecfd84a7cb20cf1595216f26"
-                  },
-                  {
-                      "path":  "tests/ValleyLedger.CoreTests/OpenKeyChecks.cs",
-                      "sha256":  "44e9ff42954c236d85a06bae900fc431904ba9d93a827e2bc8af8b0bf9fa6a2d"
-                  },
-                  {
-                      "path":  "tests/ValleyLedger.CoreTests/PeerTransferChecks.cs",
-                      "sha256":  "54df7af4ee9ce5eea8714bb59023710105b9821d55c89c23f0626e786ee63cf7"
-                  },
-                  {
-                      "path":  "tests/ValleyLedger.CoreTests/Program.cs",
-                      "sha256":  "9c3c838b93b91ee84630242a0aeb7bf6afe646329be5713df2c71dea21802b94"
-                  },
-                  {
-                      "path":  "tests/ValleyLedger.CoreTests/SelectionChecks.cs",
-                      "sha256":  "5db1887568d1959aad1505933927a4fa18b8ed56c87a510612c255fb02eae93e"
-                  },
-                  {
-                      "path":  "tests/ValleyLedger.CoreTests/SnapshotChecks.cs",
-                      "sha256":  "19fdf23d36bd6faa888749eb2925bbd16c857f9e229a8ae46b509358ce4d806b"
-                  },
-                  {
-                      "path":  "tests/ValleyLedger.CoreTests/ValleyLedger.CoreTests.csproj",
-                      "sha256":  "3c5eca828c347988ecc4785f65545483f52d7ae78e8c732fb46808ecc7d1659d"
-                  }
-              ],
-    "normalization":  "UTF-8 text without BOM; CRLF normalized to LF"
+  "recordedDate": "2026-12-17",
+  "report": "docs/evidence/core-tests.json",
+  "scope": "game-independent core only; not game or multiplayer proof",
+  "files": [
+    {
+      "path": "scripts/Test-Core.ps1",
+      "sha256": "acb02f900fbe297c4f23b709a61b65627e1234e6e8d94a8f74f7158f0fe4459c"
+    },
+    {
+      "path": "src/ValleyLedger/Catalog/ItemCategories.cs",
+      "sha256": "16a5f8beb69f84a6d39dd81aabca0183bd4b8ffa1f3042eb5d3e1afe1907c2f5"
+    },
+    {
+      "path": "src/ValleyLedger/Core/CompactMenuLayout.cs",
+      "sha256": "617b19defa420fac80c49a5e4eb469f6d7c0d0b2f8ffb82e9b1e5cd21cb3616e"
+    },
+    {
+      "path": "src/ValleyLedger/Core/CreativeGate.cs",
+      "sha256": "994fed6e79a9f345fe09f57eafd227962506d9a9ab8d13aad3a4026369b2cfd0"
+    },
+    {
+      "path": "src/ValleyLedger/Core/FilteredSelection.cs",
+      "sha256": "b0da188aaafe2aea88a5b491298ae474418770032a31b2497515c5a6a8eb37e1"
+    },
+    {
+      "path": "src/ValleyLedger/Core/Knowledge.cs",
+      "sha256": "3358b147bfb92414a73770108c214d1d39449f615610895cce6386c03baceecb"
+    },
+    {
+      "path": "src/ValleyLedger/Core/OpenKeyPolicy.cs",
+      "sha256": "5fdc5b4ea35594fb8e1487adf5c83704f977e2f7fc0278e520c16daff0534ee5"
+    },
+    {
+      "path": "src/ValleyLedger/Core/PeerTransferClient.cs",
+      "sha256": "daec4dbffc7d7f365083620faeb8a3c101a8b81787be06d0fc059a109ab48da9"
+    },
+    {
+      "path": "src/ValleyLedger/Core/PeerTransferProtocol.cs",
+      "sha256": "c74283f2e3e20f8cb7702e4dae8074dcc6f7c0fdbeba554ea3b4f8de6ebcfb5f"
+    },
+    {
+      "path": "src/ValleyLedger/Core/StockSnapshot.cs",
+      "sha256": "c907b2a694c9edc700fc639d89cca5f5e3015104515c473c600adf67ea5958aa"
+    },
+    {
+      "path": "src/ValleyLedger/Core/StockView.cs",
+      "sha256": "1cdb62a3d216c519a7b4ce1d03830e692fa08c7d092cb019515a57d9197f2ff4"
+    },
+    {
+      "path": "src/ValleyLedger/Core/Transfer.cs",
+      "sha256": "2f36c0550da517d2472b054d6268e18e80c9885c5b2643822a7d4de3f5b40548"
+    },
+    {
+      "path": "src/ValleyLedger/Core/TransferBatch.cs",
+      "sha256": "fbe93289a0df8405c4a7ff475fc4aa1aa9d7fa6859a263bd1b6553ccd53f94c3"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/BatchChecks.cs",
+      "sha256": "f54ad3e623cfe21556855ee77d87a0293cd856ce6d675d06f4cf0badd73fc48f"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/CategoryChecks.cs",
+      "sha256": "6e2fb31c2d7d5cdfbd9c38eb87a815e8098389ed315ac395a5d695f98ac04bba"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/KnowledgeChecks.cs",
+      "sha256": "7063da2ad7e8e09ebd0607ccd2cd44810e1428c15d772382ba4451da82bdf6bd"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/LayoutChecks.cs",
+      "sha256": "10e43ad6d0712723aa54dbf07916ec8535421219ecfd84a7cb20cf1595216f26"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/OpenKeyChecks.cs",
+      "sha256": "44e9ff42954c236d85a06bae900fc431904ba9d93a827e2bc8af8b0bf9fa6a2d"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/PeerTransferChecks.cs",
+      "sha256": "54df7af4ee9ce5eea8714bb59023710105b9821d55c89c23f0626e786ee63cf7"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/Program.cs",
+      "sha256": "9c3c838b93b91ee84630242a0aeb7bf6afe646329be5713df2c71dea21802b94"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/SelectionChecks.cs",
+      "sha256": "5db1887568d1959aad1505933927a4fa18b8ed56c87a510612c255fb02eae93e"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/SnapshotChecks.cs",
+      "sha256": "19fdf23d36bd6faa888749eb2925bbd16c857f9e229a8ae46b509358ce4d806b"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/ValleyLedger.CoreTests.csproj",
+      "sha256": "3c5eca828c347988ecc4785f65545483f52d7ae78e8c732fb46808ecc7d1659d"
+    }
+  ],
+  "normalization": "UTF-8 text without BOM; CRLF normalized to LF"
 }
