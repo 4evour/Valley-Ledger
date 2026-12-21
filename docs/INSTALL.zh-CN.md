@@ -6,9 +6,20 @@
 
 一个包包含 Mod 与离线百科。玩家不需要 Python、Docker、编译器、百科下载器或额外服务器；游戏内不打开网页、不联网抓取资料。
 
+## 0. 首次使用：先安装 SMAPI
+
+已经装过 SMAPI、能从 SMAPI 启动游戏的，直接看下一节。第一次装模组：
+
+1. 先正常启动一次《星露谷物语》，让它完成首次设置，然后退出。
+2. 打开 [smapi.io](https://smapi.io/)，下载 SMAPI，把 ZIP 解压到一个普通文件夹。
+3. 双击解压出来的 `install on Windows.bat`，按窗口里的提示操作；先不要关闭安装器窗口。
+4. 回到 Steam，右键《星露谷物语》→「属性」→「启动选项」，把 SMAPI 安装器窗口里给出的那一行完整粘贴进去（连同两边的引号和 `%command%` 一起）。以后从 Steam 正常启动游戏，就是通过 SMAPI 启动。
+
+这四步的原始说明见 [SMAPI 官方 Windows 安装指南](https://stardewvalleywiki.com/Modding:Installing_SMAPI_on_Windows)。
+
 ## 1. 安装（房主与使用功能的队友都安装同一版本）
 
-1. 先安装 SMAPI。本包面向 Windows Steam；本地开发环境为星露谷物语 1.6.15、SMAPI 4.5.2。
+1. 确认已经能通过 SMAPI 启动游戏；没有的话先看上面的第 0 步。本包面向 Windows Steam；本地验证环境为星露谷物语 1.6.15、SMAPI 4.5.2。
 2. 退出游戏。Steam 库右键星露谷物语 → 管理 → 浏览本地文件，打开 `Mods` 文件夹。
 3. 把 ZIP 中整个 **ValleyLedger** 文件夹解压进去，确认是 `Mods/ValleyLedger/manifest.json`，不要多套一层文件夹。
 4. 从你原本的 SMAPI 启动方式进入游戏。加载农场后按 **B** 打开星谷万物簿。

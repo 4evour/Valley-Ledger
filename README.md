@@ -10,7 +10,7 @@
 
 ## 三步开始
 
-前提：Windows Steam 版《星露谷物语》并已安装 [SMAPI](https://smapi.io/)。本项目目前使用的环境为游戏 **1.6.15**、SMAPI **4.5.2**。
+前提：Windows Steam 版《星露谷物语》并已安装 [SMAPI](https://smapi.io/)。本项目目前使用的环境为游戏 **1.6.15**、SMAPI **4.5.2**。没装过 SMAPI 的，先按[中文安装说明](docs/INSTALL.zh-CN.md)的第 0 步操作。
 
 1. **下载成品 ZIP**：[ValleyLedger-0.1.1-zh-CN.zip](https://github.com/4evour/Valley-Ledger/releases/download/v0.1.1/ValleyLedger-0.1.1-zh-CN.zip)。
 2. **退出游戏并解压到 Mods**：把 ZIP 内整个 `ValleyLedger` 文件夹放进游戏的 `Mods` 文件夹。
@@ -45,15 +45,15 @@ Stardew Valley/
 
 ## 界面预览
 
-**库存与取放**：左侧查看箱内物品，下方选择背包物品，右侧阅读百科并执行取放。
+**库存与取放**：左侧查看箱内物品，下方查看背包，右侧阅读百科并执行取放。
 
-![库存与取放界面，右侧展示防风草种子百科](docs/images/inventory-preview.png)
+![库存与取放界面，左侧汇总箱内物品，右侧展示木材百科](docs/images/inventory-preview.png)
 
-**物品百科**：搜索物品后，在不同栏目查看其获取、用途和加工资料。
+**物品百科**：搜索“果酒”，切到“加工”栏目查看处理用时和陈酿资料。
 
-![物品目录与百科界面，选中上古水果](docs/images/encyclopedia-preview.png)
+![物品百科界面，搜索果酒并查看加工栏目](docs/images/encyclopedia-preview.png)
 
-截图由使用者提供。界面排布和按钮名称随版本调整，实际界面以当前安装版本为准。
+截图为 0.1.1 隔离测试存档中的游戏实机界面。界面排布和按钮名称随版本调整，实际界面以当前安装版本为准。
 
 ## 百科目前有哪些内容
 
@@ -80,6 +80,6 @@ Stardew Valley/
 
 ## 开发与许可
 
-项目路径和需求接续入口见 [开发文档](docs/README.md)，各版本与提交见 [开发历程](docs/VERSION-HISTORY.md)，构建方式见 [开发说明](docs/08-development.md)。仓库保留源码、必要验证与正式安装包；游戏／SMAPI DLL、游戏贴图、存档及原始 Wiki 缓存不随仓库分发。两张预览图是用户授权展示的游戏界面截图。
+项目路径和需求接续入口见 [开发文档](docs/README.md)，各版本与提交见 [开发历程](docs/VERSION-HISTORY.md)，构建方式见 [开发说明](docs/08-development.md)。仓库保留源码、必要验证与正式安装包；游戏／SMAPI DLL、游戏贴图、存档及原始 Wiki 缓存不随仓库分发。两张预览图是 0.1.1 隔离测试存档的实机界面截图。
 
 原创代码采用 [MIT](LICENSE)。百科文字来自星露谷物语官方中文维基贡献者，衍生文字按 **CC BY-SA 3.0** 分发，与代码许可分开；逐条来源和修改说明随资料保留。详情见 [百科许可](docs/KNOWLEDGE-LICENSE.md) 与 [第三方声明](THIRD-PARTY-NOTICES.md)。
