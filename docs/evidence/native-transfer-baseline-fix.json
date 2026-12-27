@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-28",
+  "state": "passed",
+  "requirements": ["INV-03", "MP-01"],
+  "scope": "Minimal fix for non-host chest/backpack transfers rejected with baseline-changed; native in-memory checks, Release build and two-process localhost game/SMAPI smoke only.",
+  "userFeedback": {
+    "videos": [
+      {
+        "file": "4251a27f1b50679b2fe9c6e1cfa9d137.mp4",
+        "bytes": 1170374,
+        "sha256": "519fcf3ded5c679ead6691fd33450f037d8393eeea125bbb00235adc9ba51068"
+      },
+      {
+        "file": "a4123b993a656c2e9de84e238b043fcf.mp4",
+        "bytes": 579718,
+        "sha256": "93db9de858dde1b71f47fa6583be855459f31c158edbbb668049df89087874dd"
+      }
+    ],
+    "observedError": "未提交实物移动或已明确拒绝：baseline-changed。可刷新库存后重试。",
+    "bothDirections": ["chest to non-host backpack", "non-host backpack to chest"],
+    "clientBackpackShownInVideos": "36 slots, with real tools"
+  },
+  "rootCause": [
+    "The peer baseline fingerprint used SaveSerializer XML. That includes local-only values such as Tool.swingTicker and Object.scale, which vanilla never synchronizes. A host's mirror of a farmhand carrying tools therefore has a different XML fingerprint even when the backpack is logically identical, so every request is rejected before any item moves.",
+    "Hashing the complete inventory NetFields stream directly is not sufficient either: NetArray.WriteFull includes unused backing-list capacity, which can differ after the guest backpack grows. The final fingerprint hashes MaxItems, the logical item count, then for each logical slot null/non-null, the item type and that item's NetFields.WriteFull state. It ignores local-only fields and unused capacity while retaining synchronized quantity, quality, modData, preserve data, tool upgrades and slot order."
+  ],
+  "changedFiles": [
+    "src/ValleyLedger/Storage/NativeInventorySync.cs",
+    "tests/ValleyLedger.NativeSyncTests/NativeSyncChecks.cs",
+    "tests/ValleyLedger.NativeSyncTests/NativePeerProtocolChecks.cs"
+  ],
+  "fixBoundary": {
+    "onlyFingerprintComparisonChanged": true,
+    "protocolOrPermissionsChanged": false,
+    "uiOrPersistenceOrNetworkMessagesChanged": false,
+    "inventoryMovementChanged": false
+  },
+  "nativeChecks": {
+    "suite": "ValleyLedger.NativeSyncTests",
+    "total": 33,
+    "failures": 0,
+    "added": [
+      "inventory fingerprint ignores local-only fields but still tracks synchronized tool state",
+      "inventory fingerprint ignores backing-list capacity after guest inventory growth",
+      "shared protocol accepts a real tool inventory with client-only swing history"
+    ],
+    "scope": "Actual Farmer/NetFarmerRoot and native inventory serializers in memory with the four documented test-only initialization suppressions; no game process or network."
+  },
+  "build": {
+    "configuration": "Release",
+    "baseCommit": "a93ed24044e85cf5130bc0c1192c7bc83211cdbda4e0b6ce4ace33b0656f0277",
+    "source": "Clean isolated worktree of the base commit plus the three changed files",
+    "warnings": 0,
+    "errors": 0,
+    "testedDllSha256": "49a8aafe4e8cd5bc6d944c3139067e377bf8027167f0f478efb402e88748a4f7"
+  },
+  "postMergeCheck": {
+    "head": "10b94ef2ff0f213c6f875e75bc5dfaa88b02688df2040b3c6830d1a6d7bce540",
+    "note": "Re-ran the same native suite and Release build after the independent 0.1.2 calendar commits landed; the localhost game evidence above remains the clean-base run.",
+    "nativeChecks": 33,
+    "failures": 0,
+    "warnings": 0,
+    "errors": 0
+  },
+  "localhostMultiplayer": {
+    "gameVersion": "1.6.15",
+    "smapiVersion": "4.5.2",
+    "locale": "zh-CN",
+    "privateDesktop": true,
+    "mutedTestProcessOnly": true,
+    "isolatedModsAndSaves": true,
+    "twoSeparateGameProcesses": true,
+    "transport": "native LAN client to localhost",
+    "hostStock": "80 wood across Farm and Forest",
+    "clientBackpack": "5 wood plus six real tools at slots 30-35: Axe, Pickaxe, Hoe, WateringCan, FishingRod, Shears",
+    "operations": [
+      {
+        "action": "client withdraw",
+        "requested": 7,
+        "moved": 7,
+        "hostStockAfter": 73,
+        "clientWoodAfter": 12,
+        "combinedWoodAfter": 85,
+        "clientToolsRetained": true,
+        "hostMirrorToolsRetained": true
+      },
+      {
+        "action": "client deposit",
+        "requested": 3,
+        "moved": 3,
+        "hostStockAfter": 76,
+        "clientWoodAfter": 9,
+        "combinedWoodAfter": 85,
+        "clientToolsRetained": true,
+        "hostMirrorToolsRetained": true
+      }
+    ],
+    "clientProductionMenuDraws": 119,
+    "bothResultStates": "passed",
+    "bothProcessesExited": true,
+    "hostResultFile": "work/runtime-multiplayer-toolfix/host/result.json",
+    "clientResultFile": "work/runtime-multiplayer-toolfix/client/result.json",
+    "harnessSourceSha256": "9508a3f2362a9f894e4a924dd971d7a28fe21cf8355e987cc6c98848e2c41459",
+    "harnessCompatibilityNote": "The old harness generation step was outside this fix and its UI selection flow no longer matches 0.1.1/0.1.2, so the focused smoke ends after the transfer operations; generation is not claimed by this evidence."
+  },
+  "notTested": [
+    "two separate computers or Steam relay",
+    "simultaneous conflicting transfers",
+    "disconnect or reconnect while a request is pending",
+    "save/reload during a transfer",
+    "physical mouse, keyboard or IME inspection",
+    "creative item generation"
+  ],
+  "doesNotProve": "This does not replace the full T-MP matrix. It proves the reported non-host blocker is removed on localhost when the guest carries real tools and that the two transfers preserve wood totals and tools."
+}

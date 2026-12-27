@@ -6,27 +6,27 @@
   "checks": [
     {
       "expectedExitCode": 0,
+      "name": "valid",
       "passed": true,
-      "actualExitCode": 0,
-      "name": "valid"
+      "actualExitCode": 0
     },
     {
       "expectedExitCode": 0,
+      "name": "conflict",
       "passed": true,
-      "actualExitCode": 0,
-      "name": "conflict"
+      "actualExitCode": 0
     },
     {
       "expectedExitCode": 2,
+      "name": "unreviewed",
       "passed": true,
-      "actualExitCode": 2,
-      "name": "unreviewed"
+      "actualExitCode": 2
     },
     {
       "expectedExitCode": 2,
+      "name": "missing-column",
       "passed": true,
-      "actualExitCode": 2,
-      "name": "missing-column"
+      "actualExitCode": 2
     }
   ],
   "evidenceScope": "Same Python DOM compiler and C# offline book reader, original synthetic fixtures only. Not Wiki fact truth, source license permission, native menu rendering, game or transport validation."

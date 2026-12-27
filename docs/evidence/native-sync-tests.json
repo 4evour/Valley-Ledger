@@ -9,12 +9,22 @@
   ],
   "gameAssemblyVersion": "1.6.15.24356",
   "gameAssemblySha256": "7f1e5b8e58d2758b78570ba771bbeb03d33522f62188bf6c32edf0cf626deaee",
-  "total": 30,
+  "total": 33,
   "failures": 0,
-  "durationMilliseconds": 6522,
+  "durationMilliseconds": 7093,
   "checks": [
     {
       "name": "actual Farmer connection packet preserves inventory fingerprint without a running game",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "inventory fingerprint ignores local-only fields but still tracks synchronized tool state",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "inventory fingerprint ignores backing-list capacity after guest inventory growth",
       "passed": true,
       "error": null
     },
@@ -160,6 +170,11 @@
     },
     {
       "name": "shared protocol native full backpack reports zero movement with unchanged source",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "shared protocol accepts a real tool inventory with client-only swing history",
       "passed": true,
       "error": null
     }

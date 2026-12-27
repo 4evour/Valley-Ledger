@@ -226,7 +226,7 @@
     },
     {
       "path": "src/ValleyLedger/Storage/NativeInventorySync.cs",
-      "sha256": "201c7a8240e1d2871d06747671964a35343f4b7a15cb3a2a010ee40b133f71ce"
+      "sha256": "009103ff2087f10c94e598fcc12dc24495daebe366b03d75b46df1a2612333b6"
     },
     {
       "path": "src/ValleyLedger/Storage/NativePeerTransfer.cs",
@@ -370,11 +370,11 @@
     },
     {
       "path": "tests/ValleyLedger.NativeSyncTests/NativePeerProtocolChecks.cs",
-      "sha256": "02cd4c952afaf49b5ee57520a45512fc275d89270554e7e7febe9f9f00676216"
+      "sha256": "134d47e08968a16f09edb7e06f1fef54c4cddb0c25a80bb3c94456acf0edb73c"
     },
     {
       "path": "tests/ValleyLedger.NativeSyncTests/NativeSyncChecks.cs",
-      "sha256": "6cee488dfaf24e8a60a518a0571709f4263bc6f36cfb30d9b454b015976b8479"
+      "sha256": "c50fa8a46718ed7b0848df6e976c5f502ce74b057fbf11ddc9376d36399db2ea"
     },
     {
       "path": "tests/ValleyLedger.NativeSyncTests/Program.cs",

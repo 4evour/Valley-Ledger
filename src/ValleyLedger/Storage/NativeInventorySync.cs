@@ -1,6 +1,5 @@
 using System.Security.Cryptography;
 using System.Text;
-using System.Xml;
 using Netcode;
 using StardewValley;
 
@@ -15,14 +14,26 @@ namespace ValleyLedger.Storage;
 internal static class NativeInventorySync
 {
     public const int MaximumDeltaBytes = 4 * 1024 * 1024;
+    /// <summary>
+    /// Fingerprint the inventory state that vanilla actually synchronizes. Do not hash the save
+    /// serializer XML here: it also contains local-only fields such as Tool.swingTicker and
+    /// Object.scale, which legitimately differ between the client's inventory and the host's mirror.
+    /// </summary>
     public static string Fingerprint(Farmer farmer)
     {
         using MemoryStream stream = new();
-        using (BinaryWriter prefix = new(stream, Encoding.UTF8, leaveOpen: true))
-        { prefix.Write("ValleyLedger.Inventory.v1"); prefix.Write(farmer.MaxItems); }
-        using (XmlWriter writer = XmlWriter.Create(stream, new XmlWriterSettings { Encoding = new UTF8Encoding(false), Indent = false, CloseOutput = false }))
+        using (BinaryWriter writer = new(stream, Encoding.UTF8, leaveOpen: true))
         {
-            writer.WriteStartElement("items"); farmer.Items.WriteXml(writer); writer.WriteEndElement();
+            writer.Write("ValleyLedger.Inventory.Network.v1");
+            writer.Write(farmer.MaxItems);
+            writer.Write(farmer.Items.Count);
+            foreach (Item? item in farmer.Items)
+            {
+                writer.Write(item is not null);
+                if (item is null) continue;
+                writer.Write(item.GetType().AssemblyQualifiedName ?? item.GetType().FullName ?? "");
+                item.NetFields.WriteFull(writer);
+            }
         }
         using SHA256 hash = SHA256.Create();
         return Convert.ToHexString(hash.ComputeHash(stream.ToArray())).ToLowerInvariant();

@@ -18,14 +18,17 @@ internal static class NativePeerProtocolChecks
         public PeerTransferClient Client;
         private IDisposable? lease;
         public int Executions, Applies;
-        public Rig(bool deposit = false, int count = 8, int capacity = 12, int existing = 0)
+        public Rig(bool deposit = false, int count = 8, int capacity = 12, int existing = 0, Item? extraBackpack = null)
         {
             Item original = HeadlessFarmerFixture.Item(count, 4); original.modData["ValleyLedger.fixture/native-protocol"] = "kept";
             ((StardewValley.Object)original).preserve.Value = StardewValley.Object.PreserveType.Wine;
             ((StardewValley.Object)original).preservedParentSheetIndex.Value = "900002";
             Item? backpack = deposit ? original : existing > 0 ? original.getOne() : null;
             if (backpack is not null && !deposit) backpack.Stack = existing;
-            Pair = backpack is null ? new FarmerPair() : new FarmerPair(backpack);
+            var initial = new List<Item?>();
+            if (backpack is not null) initial.Add(backpack);
+            if (extraBackpack is not null) initial.Add(extraBackpack);
+            Pair = new FarmerPair(initial.ToArray());
             Pair.Host.Value.MaxItems = capacity; Pair.ResultToGuest(); Pair.Host.MarkClean(); Pair.Guest.MarkClean();
             if (!deposit) Chest.Items.Add(original);
             ChestRoot = new(Chest); Pair.Guest.Clock.InterpolationTicks = 15;
@@ -137,6 +140,22 @@ internal static class NativePeerProtocolChecks
             check(result.Kind == "rejected" && r.Client.State == "rejected" && r.Client.Moved == 0
                 && !PeerInventoryGuard.IsFrozen(r.Pair.Guest.Value) && ReferenceEquals(original, r.Chest.Items[0]) && original.Stack == 8,
                 "full inventory mutated or retained an unnecessary guard");
+        });
+        test("shared protocol accepts a real tool inventory with client-only swing history", () =>
+        {
+            using Rig r = new(extraBackpack: new StardewValley.Tools.Axe { UpgradeLevel = 1 });
+            var localAxe = (StardewValley.Tools.Axe)r.Pair.Guest.Value.Items[0]!;
+            var hostAxe = (StardewValley.Tools.Axe)r.Pair.Host.Value.Items[0]!;
+            localAxe.swingTicker = 222; hostAxe.swingTicker = 777;
+            r.Pair.BaselineToHost();
+            var commit = r.Commit("withdraw", 5);
+            check(commit is not null && commit.Kind == "commit", "client with a tool was rejected before commit by baseline-changed");
+            foreach (var page in r.Server.Receive(HeadlessFarmerFixture.Guest, commit!, 3)) r.Client.Receive(Host, page, 4);
+            var ack = r.Advance()!;
+            r.Client.Receive(Host, r.Server.Receive(HeadlessFarmerFixture.Guest, ack, 100).Single(), 101);
+            check(r.Client.State == "completed" && r.Client.Moved == 5
+                && localAxe.UpgradeLevel == 1 && r.Pair.Guest.Value.Items[1]?.Stack == 5
+                && r.Chest.Items[0]?.Stack == 3, "tool inventory transfer did not preserve the tool and move real wood");
         });
     }
 }

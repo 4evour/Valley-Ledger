@@ -33,6 +33,39 @@ internal static class NativeSyncChecks
             Check(NativeInventorySync.Fingerprint(pair.Host.Value) == NativeInventorySync.Fingerprint(pair.Guest.Value), "full packet fingerprint mismatch");
             Check(pair.Guest.Value.Items[0]!.Quality == 4 && pair.Guest.Value.Items[0]!.modData["ValleyLedger.fixture"] == "original", "native serialization lost metadata");
         });
+        Test("inventory fingerprint ignores local-only fields but still tracks synchronized tool state", () =>
+        {
+            var axe = new StardewValley.Tools.Axe { UpgradeLevel = 2 }; axe.swingTicker = 17;
+            var scaled = Item(3); scaled.scale = new Vector2(1f, 1f);
+            var pair = new FarmerPair(axe, scaled);
+            var localAxe = (StardewValley.Tools.Axe)pair.Guest.Value.Items[0]!;
+            var hostAxe = (StardewValley.Tools.Axe)pair.Host.Value.Items[0]!;
+            var localObject = (SObject)pair.Guest.Value.Items[1]!;
+            var hostObject = (SObject)pair.Host.Value.Items[1]!;
+            localAxe.swingTicker = 101; hostAxe.swingTicker = 909;
+            localObject.scale = new Vector2(4f, 0f); hostObject.scale = new Vector2(1f, 1f);
+            Check(NativeInventorySync.Fingerprint(pair.Host.Value) == NativeInventorySync.Fingerprint(pair.Guest.Value),
+                "client-local animation fields caused a false baseline mismatch for a tool or scaled object");
+            string baseline = NativeInventorySync.Fingerprint(pair.Guest.Value);
+            localAxe.UpgradeLevel = 4;
+            Check(NativeInventorySync.Fingerprint(pair.Guest.Value) != baseline, "fingerprint ignored a synchronized tool upgrade");
+            pair.BaselineToHost();
+            Check(NativeInventorySync.Fingerprint(pair.Host.Value) == NativeInventorySync.Fingerprint(pair.Guest.Value),
+                "updated tool state did not establish a matching host baseline");
+        });
+        Test("inventory fingerprint ignores backing-list capacity after guest inventory growth", () =>
+        {
+            Item?[] initial = Enumerable.Range(0, 12).Select(_ => (Item?)null).ToArray(); initial[0] = Item(5);
+            var pair = new FarmerPair(initial);
+            pair.Guest.Value.MaxItems = 36;
+            pair.Guest.Value.Items.Clear();
+            while (pair.Guest.Value.Items.Count < 36) pair.Guest.Value.Items.Add(null);
+            pair.Guest.Value.Items[0] = Item(5);
+            pair.BaselineToHost();
+            Check(pair.Host.Value.Items.Count == 36 && pair.Guest.Value.Items.Count == 36, "fixture list count mismatch");
+            Check(NativeInventorySync.Fingerprint(pair.Host.Value) == NativeInventorySync.Fingerprint(pair.Guest.Value),
+                "backing capacity caused a false baseline mismatch after guest inventory growth");
+        });
         Test("incoming guest Farmer delta establishes a clean matching host baseline", () =>
         {
             var pair = new FarmerPair(Item(8)); pair.Guest.Value.Items[0]!.Stack = 6; pair.BaselineToHost();

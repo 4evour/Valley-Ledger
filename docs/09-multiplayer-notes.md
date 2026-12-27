@@ -72,3 +72,11 @@
 已在本机启动两个独立的星露谷 1.6.15 / SMAPI 4.5.2 进程，通过原版 Lidgren LAN 客户端加入 localhost，非分屏、非纯内存模拟。均使用隔离 Mods/新测试存档并强制本进程静音，无 Docker。初始 Farm/Forest 箱内80木材，客机背包5；客机通过生产原生菜单取7后73+12，存3后76+9，总量85且房主与客机一致。房主显式开启生成后，客机生成4，箱内仍76、背包13。SMAPI日志确认两次 prepare/commit/receipt/ack，客机菜单实际绘制243次，测试进程均已退出。
 
 证据见 evidence/local-multiplayer-alpha8.json，含当时DLL及源码指纹；测试时为alpha.7开发程序集，后续alpha.8仅更新版本/资料/文档时，不冒充alpha.8成品ZIP已重新启动。首次同时启动触发SMAPI日志命名竞争，错开启动后成功，失败日志本地保留。不同电脑/Steam转发、并发、断线保存重连、物理键鼠目视验收均未测，不据此扩大验证。原始存档、完整日志和辅助Mod仅在ignored work，不推送。
+
+## 2026-12-28：非房主双向取放 `baseline-changed`（INV-03、MP-01）
+
+用户录像显示，非房主点击“箱子→背包”和“背包→箱子”都会得到“未提交实物移动或已明确拒绝：baseline-changed”。这条错误来自房主在 prepare/commit 前比较镜像背包与客机 `Before` 指纹；不是箱子权限、按钮或消息路由问题。
+
+根因是指纹算法使用了存档序列化 XML。XML 包含只存在于本机、不会被原版联机同步的字段（例如 `Tool.swingTicker`、`Object.scale`），所以只要客机带回工具，房主镜像的 XML 就必然与客机本地不同。只改成整组 `NetFields.WriteFull` 也不行：`NetArray.WriteFull` 会写未使用的底层容量，客机扩容背包后该容量可与房主镜像不同。最终 `NativeInventorySync.Fingerprint` 只序列化最大背包格、逻辑槽数、每槽是否为空、物品类型及该物品的 `NetFields.WriteFull`，从而排除本机字段和底层容量，同时继续校验真正同步的数量、品质、modData、保存基底、工具升级与槽位顺序。只改该指纹实现；传输协议、权限、消息、UI、持久化与取放逻辑不变。
+
+验证：NativeSync 33/33（新增三项：本机字段不影响指纹但工具升级仍影响；扩容后底层容量不影响指纹；共享协议接受带真实工具和不同 `swingTicker` 的客机）。干净检出 Release 0 警告 0 错误。隔离静音本机双进程 localhost 中，客机带 5 木材和 6 件真实工具（Axe、Pickaxe、Hoe、WateringCan、FishingRod、Shears），取 7 后箱 73／背包 12，存 3 后箱 76／背包 9，木总 85；房主镜像和客机均保留工具，双方结果 passed，客机原生菜单绘制 119 次。详见 [修复证据](evidence/native-transfer-baseline-fix.json)。不同电脑、并发、断线重连、存读档中取放及物理键鼠仍未测；本次没有重测生成。
