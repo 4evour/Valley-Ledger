@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "recordedAtUtc": "2026-12-27T16:41:22.5897512Z",
+  "recordedAtUtc": "2026-12-27T16:51:00.7384486Z",
   "coreChecks": 128,
   "coreFailures": 0,
   "installedAssemblyChecks": 18,
@@ -10,7 +10,7 @@
   "knowledgeChecksPassed": true,
   "knowledgeBridgeChecks": 4,
   "knowledgeBridgeFailures": 0,
-  "modAssemblySha256": "f87ea33c3a8c581429fe78f0bf37203cde2a4803a71eb23dc30606601caf1fdf",
+  "modAssemblySha256": "d631f65feb56773af0d94d35809442473dde977f64b354b7733cbb208440efcb",
   "gameProcessTested": false,
   "twoComputerTested": false,
   "completeEncyclopedia": false,

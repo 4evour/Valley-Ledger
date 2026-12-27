@@ -190,7 +190,7 @@
     },
     {
       "path": "src/ValleyLedger/manifest.json",
-      "sha256": "21aa0ac351435e6f082829bac521f4cac3cd92858cd511d2ec8c86f234a65382"
+      "sha256": "c87834e8947d6898d8e99ff17b746cc377fba8d935230808945f7ced5b5ae73e"
     },
     {
       "path": "src/ValleyLedger/ModEntry.cs",
@@ -262,7 +262,7 @@
     },
     {
       "path": "src/ValleyLedger/ValleyLedger.csproj",
-      "sha256": "e5f887a8be35b34a6d8520a8b5bd8bd31776ac33059a90edfa3d1fd3dad74e2e"
+      "sha256": "ebc57ec8dd2fdb9ed113aa60e7d97f4bbbf13b471811962cf88ae4e647dd39f7"
     },
     {
       "path": "tests/knowledge/test_collections.py",

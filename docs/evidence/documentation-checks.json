@@ -2,7 +2,7 @@
   "evidenceScope": "documentation consistency only; not implementation correctness",
   "baselineVersion": "0.2",
   "markdownFilesChecked": 27,
-  "localLinksChecked": 81,
+  "localLinksChecked": 87,
   "requirementsChecked": 15,
   "acceptanceTestsReferenced": 30,
   "problems": []

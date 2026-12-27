@@ -6,6 +6,7 @@
 - 最小修复只改 `NativeInventorySync.Fingerprint`：覆盖最大格数、逻辑槽位数、每个槽位是否为空、物品类型和该物品的同步字段，忽略本机显示／动画字段与底层容量。传输协议、权限、消息、UI、持久化与物品移动均未改。
 - 验证：NativeSync 33/33（新增 3 项）；完整自动回归 Core 128 / 安装程序集 18 / 原生根 33 / Python 知识 85 / 桥接 4 通过；隔离静音、本机双进程 localhost 中，带 6 件真实工具的客机取 7／存 3 成功，木材总数保持 85、工具保留，双方结果 `passed`。详见 [联机基线修复证据](evidence/native-transfer-baseline-fix.json)。
 - 边界：仅验证本机双进程 localhost 与程序化菜单回调；不同电脑、并发、断线重连、存读档中取放、物理键鼠和生成模式未测。0.1.3 保留 0.1.2 的游戏原生日历入口和 1,901 条离线百科。
+- 0.1.3 中文安装包由干净提交 `6a2bcb0` 构建：1,472,373 字节，SHA-256 `55238db99c6461831b4570987ef8daa62d76dc7257991bab6dac49b519ff968c`，白名单、逐文件哈希、BUILD-INFO 哈希与生产 reader 检查通过；ZIP 本身未重新安装到游戏启动。见 [分发证据](evidence/distribution-0.1.3.json) 与 `downloads/ValleyLedger-0.1.3-zh-CN.zip`。
 
 ## 2026-12-28：0.1.2 原生日历入口（UI-01）
 

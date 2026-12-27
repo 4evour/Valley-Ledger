@@ -2,6 +2,7 @@
 
 - `native-transfer-baseline-fix.json`：非房主双向取放 `baseline-changed` 的最小修复。旧指纹包含本机独有字段（如工具 `swingTicker`、物品 `scale`）和列表底层容量；现只比对逻辑槽位与真正同步字段。NativeSync 33/33；隔离静音本机双进程 localhost 中，带 6 件真实工具的客机取 7／存 3，木总 85，工具保留。未验证不同电脑、并发、断线与物理键鼠。
 - 2026-12-28 0.1.3 版本再次完整自动回归：Core 128 / 安装程序集 18 / 原生根 33 / Python 知识 85 / 知识桥接 4 全部通过；`core-tests*.json`、`game-adapter-tests*.json`、`native-sync-tests*.json`、`knowledge-bridge*.json`、`verification.json` 与 `source-state.json` 已按本轮源码刷新。
+- [`distribution-0.1.3.json`](distribution-0.1.3.json)：从干净提交 `6a2bcb0` 构建的中文成品 ZIP 为 1,472,373 字节，SHA-256 `55238db99c6461831b4570987ef8daa62d76dc7257991bab6dac49b519ff968c`；白名单、逐文件哈希、BUILD-INFO 哈希和生产 reader 检查通过。0.1.3 ZIP 本身未重新安装或启动，实机结论边界见该证据的 runtime 字段。安装包位于 `downloads/ValleyLedger-0.1.3-zh-CN.zip`。
 
 # 0.1.2 原生日历入口与验证（2026-12-28）
 

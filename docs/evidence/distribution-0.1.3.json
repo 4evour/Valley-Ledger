@@ -1,0 +1,34 @@
+{
+  "version": "0.1.3",
+  "sourceCommit": "6a2bcb0cb35cc7d054b3e319e1ee3121b5aef232f0cf26bb321efceb9cbeb51b",
+  "sourceTreeDirty": false,
+  "builtAtUtc": "2026-12-27T16:49:10.3374137Z",
+  "distribution": {
+    "filename": "ValleyLedger-0.1.3-zh-CN.zip",
+    "bytes": 1472373,
+    "sha256": "55238db99c6461831b4570987ef8daa62d76dc7257991bab6dac49b519ff968c",
+    "sha256File": "ValleyLedger-0.1.3-zh-CN.zip.sha256",
+    "repositoryPath": "downloads/ValleyLedger-0.1.3-zh-CN.zip",
+    "dllSha256": "d631f65feb56773af0d94d35809442473dde977f64b354b7733cbb208440efcb",
+    "knowledgeItems": 1901,
+    "knowledgeSha256": "14f75f93188170264da4cbe75e5d7c8bb8714ce9fb23a4e1aa26fec823f37b9e",
+    "zipEntryCount": 15
+  },
+  "checks": [
+    "Release build (0 warnings, 0 errors)",
+    "Bundled 1,901-item dataset accepted by the production C# reader",
+    "ZIP allowlist, per-entry SHA-256 and BUILD-INFO hash verification",
+    "ZIP built from clean source commit 6a2bcb0; sourceTreeDirty=false",
+    "ZIP SHA-256 sidecar written and copied to downloads"
+  ],
+  "runtime": {
+    "testedDllSha256": "d631f65feb56773af0d94d35809442473dde977f64b354b7733cbb208440efcb",
+    "tested": false,
+    "note": "The 0.1.3 ZIP/DLL was built from the version-bump commit but not installed or relaunched in-game. Earlier source-level runtime evidence remains separate: native-transfer-baseline-fix.json used a clean base-plus-fix DLL, and native-calendar-0.1.2.json used the 0.1.2 calendar build. The combined 0.1.3 binary has the passing Release build, native 33/33 and full automatic regression, but no new live game run."
+  },
+  "scope": [
+    "Release build and package file integrity only.",
+    "Combines the 0.1.2 vanilla calendar shortcut with the 0.1.3 guest transfer baseline fingerprint fix; no new UI, settings, persistence or network protocol.",
+    "Multiplayer claim remains limited to the documented localhost source-level test; two computers, concurrency, disconnect/reconnect, physical input and complete encyclopedia remain out of scope."
+  ]
+}
