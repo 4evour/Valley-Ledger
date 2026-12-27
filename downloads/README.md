@@ -1,11 +1,13 @@
 # 下载安装包
 
-当前版本：**0.1.1 官方修复版**（正式发布的修复更新；本版未重测联机，不宣称覆盖全部稳定门槛）。
+当前版本：**0.1.2**（新增游戏原生日历入口；本版未重测联机，不宣称覆盖全部稳定门槛）。
 
-- [下载中文安装包](https://github.com/4evour/Valley-Ledger/releases/download/v0.1.1/ValleyLedger-0.1.1-zh-CN.zip)
-- [SHA256校验文件](https://github.com/4evour/Valley-Ledger/releases/download/v0.1.1/ValleyLedger-0.1.1-zh-CN.zip.sha256)
+- [下载中文安装包](ValleyLedger-0.1.2-zh-CN.zip)
+- [SHA256校验文件](ValleyLedger-0.1.2-zh-CN.zip.sha256)
 - [安装与使用](../docs/INSTALL.zh-CN.md)
 
 退出游戏，将ZIP里的整个ValleyLedger文件夹放到游戏Mods内，通过SMAPI启动后按B打开。房主和使用功能的队友安装相同版本。
+
+打开万物簿后点击右上角“日历”，即可直接查看游戏原版日历，不用前往商店；关闭后回到万物簿。
 
 包含原创Mod程序集、已审查离线百科、许可与中文说明；不包含游戏或SMAPI程序集、存档和原始网页缓存。

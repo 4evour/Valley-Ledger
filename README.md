@@ -1,18 +1,18 @@
 # 星谷万物簿 · Valley Ledger
 
-**在游戏里查物品、看百科，把箱子里的实物直接取到背包。**
+**在游戏里查物品、看百科，把箱子里的实物直接取到背包；也能直接打开游戏原生日历。**
 
-适用于《星露谷物语》的 SMAPI 模组，使用游戏原生菜单，支持中文搜索、跨箱真实取放、离线物品百科，以及独立的物品生成模式。
+适用于《星露谷物语》的 SMAPI 模组，使用游戏原生菜单，支持中文搜索、跨箱真实取放、离线物品百科、游戏原生日历入口，以及独立的物品生成模式。
 
-[下载中文安装包](https://github.com/4evour/Valley-Ledger/releases/download/v0.1.1/ValleyLedger-0.1.1-zh-CN.zip) · [安装说明](docs/INSTALL.zh-CN.md) · [更新记录](docs/CHANGELOG.md) · [反馈问题](https://github.com/4evour/Valley-Ledger/issues)
+[下载中文安装包](downloads/ValleyLedger-0.1.2-zh-CN.zip) · [安装说明](docs/INSTALL.zh-CN.md) · [更新记录](docs/CHANGELOG.md) · [反馈问题](https://github.com/4evour/Valley-Ledger/issues)
 
-**当前版本：0.1.1 官方修复版。** 这是正式发布的修复更新，不等同于完成全部稳定门槛的认证（本版未重测联机，详见[更新记录](docs/CHANGELOG.md)）。下载下方安装包，解压到 Mods 后即可使用。
+**当前版本：0.1.2。** 新增不用去商店的游戏原生日历入口；联机验证边界沿用 0.1.1，本版未重测联机，详见[更新记录](docs/CHANGELOG.md)。下载下方安装包，解压到 Mods 后即可使用。
 
 ## 三步开始
 
 前提：Windows Steam 版《星露谷物语》并已安装 [SMAPI](https://smapi.io/)。本项目目前使用的环境为游戏 **1.6.15**、SMAPI **4.5.2**。没装过 SMAPI 的，先按[中文安装说明](docs/INSTALL.zh-CN.md)的第 0 步操作。
 
-1. **下载成品 ZIP**：[ValleyLedger-0.1.1-zh-CN.zip](https://github.com/4evour/Valley-Ledger/releases/download/v0.1.1/ValleyLedger-0.1.1-zh-CN.zip)。
+1. **下载成品 ZIP**：[ValleyLedger-0.1.2-zh-CN.zip](downloads/ValleyLedger-0.1.2-zh-CN.zip)（同目录附 SHA256 校验文件）。
 2. **退出游戏并解压到 Mods**：把 ZIP 内整个 `ValleyLedger` 文件夹放进游戏的 `Mods` 文件夹。
 3. **通过 SMAPI 启动游戏**，加载农场后按 **B** 打开星谷万物簿。
 
@@ -38,6 +38,7 @@ Stardew Valley/
 | 跨箱搜索 | 汇总普通木箱、石箱及其大号版本中的物品，支持按名称、物品 ID、分类与品质查找。支持的箱子默认共享。 |
 | 真实取放 | 选择箱内物品和数量，点击“箱子 → 背包”；选择本人背包物品，点击“背包 → 箱子”。移动真实物品，保留品质和实例属性。 |
 | 离线百科 | 在“物品百科”中按25个分类查物品，阅读获取、用途、加工、送礼等栏目，支持滚动与展开阅读。 |
+| 游戏日历 | 点击右上角“日历”，直接打开游戏原版日历，不用前往商店；显示当前年份与季节的生日、节日与活动，关闭后回到万物簿。 |
 | 独立生成 | 默认关闭，由房主在“设置 / 帮助”里开启；“生成到背包”不扣除箱内物品。 |
 | 快捷键与帮助 | 在“设置 / 帮助”修改打开按键；B 冲突时可在 SMAPI 控制台输入 `valleyledger_open`。 |
 
@@ -53,7 +54,7 @@ Stardew Valley/
 
 ![物品百科界面，搜索果酒并查看加工栏目](docs/images/encyclopedia-preview.png)
 
-截图为 0.1.1 隔离测试存档中的游戏实机界面。界面排布和按钮名称随版本调整，实际界面以当前安装版本为准。
+库存与百科截图为 0.1.1 隔离测试存档中的游戏实机界面；0.1.2 新增的日历入口直接复用游戏原版日历。界面排布和按钮名称随版本调整，实际界面以当前安装版本为准。
 
 ## 百科目前有哪些内容
 

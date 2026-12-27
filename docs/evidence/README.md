@@ -2,6 +2,7 @@
 
 - `native-calendar-0.1.2.json`：3 项接线检查与隔离静音真实游戏 37 项程序化检查通过；覆盖从标准万物簿打开原版日历、28 个日期格、当前季节生日与活动由游戏加载、渲染、关闭后回到同一万物簿、公告板首次提醒标记不变，以及原有标准／紧凑布局与取 7 存 3 快速流程。未验收物理键鼠、输入法或联机。
 - 2026-12-28 重新执行完整自动回归：Core 128 / 安装程序集 18 / 原生根 30 / Python 知识 85 / 知识桥接 4，全部通过；`core-tests*.json`、`game-adapter-tests*.json`、`native-sync-tests*.json`、`knowledge-bridge*.json`、`verification.json` 与 `source-state.json` 已按本轮源码刷新。这些检查不启动游戏或网络，不替代上方实机证据。
+- [`distribution-0.1.2.json`](distribution-0.1.2.json)：从干净提交 `dcb5f6f` 构建的中文成品 ZIP 为 1,472,285 字节，SHA-256 `8e6069b0de14ac2e9bf8f6c888360d8396305a7a4c68ba2b20c7467c506fcbd0`；白名单、逐文件哈希和生产 reader 检查通过。包内 DLL 的 SHA-256 与上述隔离实机测试一致；ZIP 本身未解压安装或重新启动。安装包位于 `downloads/ValleyLedger-0.1.2-zh-CN.zip`。
 
 # 0.1.1 发布证据校正（2026-12-17）
 

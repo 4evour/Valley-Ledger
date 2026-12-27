@@ -1,0 +1,34 @@
+{
+  "version": "0.1.2",
+  "sourceCommit": "dcb5f6f1fa98de7e95d56e7d4ba20587029de8c5a07b146d21f0eb3359248ce3",
+  "sourceTreeDirty": false,
+  "builtAtUtc": "2026-12-27T16:33:35.3838709Z",
+  "distribution": {
+    "filename": "ValleyLedger-0.1.2-zh-CN.zip",
+    "bytes": 1472285,
+    "sha256": "8e6069b0de14ac2e9bf8f6c888360d8396305a7a4c68ba2b20c7467c506fcbd0",
+    "sha256File": "ValleyLedger-0.1.2-zh-CN.zip.sha256",
+    "repositoryPath": "downloads/ValleyLedger-0.1.2-zh-CN.zip",
+    "dllSha256": "5ba4440fc386a5edc24b64884185df9199ad2f0fd9c09bebbb19e25b391ff721",
+    "knowledgeItems": 1901,
+    "knowledgeSha256": "14f75f93188170264da4cbe75e5d7c8bb8714ce9fb23a4e1aa26fec823f37b9e",
+    "zipEntryCount": 15
+  },
+  "checks": [
+    "Release build (0 warnings, 0 errors)",
+    "Bundled 1,901-item dataset accepted by the production C# reader",
+    "ZIP allowlist, per-entry SHA-256 and BUILD-INFO hash verification",
+    "ZIP SHA-256 sidecar written and copied to downloads"
+  ],
+  "runtime": {
+    "testedDllSha256": "5ba4440fc386a5edc24b64884185df9199ad2f0fd9c09bebbb19e25b391ff721",
+    "tested": true,
+    "testedBy": "docs/evidence/native-calendar-0.1.2.json",
+    "note": "The isolated game smoke exercised the same source build and matching DLL SHA-256 before packaging. The ZIP itself was not installed or relaunched."
+  },
+  "scope": [
+    "Release build and package file integrity only.",
+    "The new vanilla calendar shortcut wraps the installed game menu; no new data, settings, persistence or network protocol.",
+    "0.1.2 does not re-test multiplayer; complete encyclopedia and physical input/IME remain out of scope."
+  ]
+}
