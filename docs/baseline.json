@@ -25,9 +25,9 @@
       "chineseQuickStartIncluded": true,
       "nativeSettingsAndHelp": true,
       "manualConfigEditingRequiredForCommonSettings": false,
-      "directDownloadPath": "https://github.com/4evour/Valley-Ledger/raw/main/downloads/ValleyLedger-0.1.2-zh-CN.zip"
+      "directDownloadPath": "https://github.com/4evour/Valley-Ledger/raw/main/downloads/ValleyLedger-0.1.3-zh-CN.zip"
     },
-    "currentVersion": "0.1.2",
+    "currentVersion": "0.1.3",
     "releaseDesignation": "official_user_confirmed",
     "preserveVersionedCommits": true
   },

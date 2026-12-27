@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "version": "0.1.3",
   "recordedAt": "2026-12-28",
   "state": "passed",
   "requirements": ["INV-03", "MP-01"],
