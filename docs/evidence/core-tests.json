@@ -1,10 +1,10 @@
 {
   "suite": "ValleyLedger.CoreTests",
   "evidenceScope": "game-independent core only; not game adapter or multiplayer validation",
-  "total": 125,
+  "total": 128,
   "failures": 0,
   "randomMoves": 640000,
-  "durationMilliseconds": 13642,
+  "durationMilliseconds": 33953,
   "checks": [
     {
       "name": "empty source and null slot are no-ops",
@@ -628,6 +628,21 @@
     },
     {
       "name": "filtered selection stays stable across search and filter result changes",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "vanilla calendar is reachable from every ledger header without a setting",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "closing the vanilla calendar returns to the ledger and saves do not reopen it",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "calendar shortcut does not consume the first bulletin-board notification",
       "passed": true,
       "error": null
     }

@@ -51,6 +51,12 @@ if (args.Length == 1 && args[0] == "--openkey-only")
     Console.WriteLine(JsonSerializer.Serialize(new { checks = checks.Count, failures, scope = "open-key normalization and validation rules plus repository-source wiring checks only; not game or SMAPI runtime validation" }));
     return failures == 0 ? 0 : 1;
 }
+if (args.Length == 1 && args[0] == "--calendar-only")
+{
+    CalendarChecks.Register(Test, Check);
+    Console.WriteLine(JsonSerializer.Serialize(new { checks = checks.Count, failures, scope = "vanilla calendar wrapper and repository-source wiring checks only; not game runtime validation" }));
+    return failures == 0 ? 0 : 1;
+}
 var stacks = new TestStacks();
 List<TestItem?> Items(params TestItem?[] values) => values.ToList();
 int Move(IList<TestItem?> from, int slot, IList<TestItem?> to, int capacity, int amount) => Transfer.Move(from, slot, to, capacity, amount, stacks);
@@ -222,6 +228,7 @@ KnowledgeChecks.Register(Test, Check);
 LayoutChecks.Register(Test, Check);
 OpenKeyChecks.Register(Test, Check);
 SelectionChecks.Register(Test, Check);
+CalendarChecks.Register(Test, Check);
 var report = new { suite = "ValleyLedger.CoreTests", evidenceScope = "game-independent core only; not game adapter or multiplayer validation", total = checks.Count, failures, randomMoves, durationMilliseconds = started.ElapsedMilliseconds, checks };
 string reportJson = JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true });
 if (args.Length == 2 && args[0] == "--report")

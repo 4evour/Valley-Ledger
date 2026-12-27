@@ -1,5 +1,5 @@
 {
-  "recordedDate": "2026-12-05",
+  "recordedDate": "2026-12-27",
   "report": "docs/evidence/native-sync-tests.json",
   "scope": "native Farmer roots and guard patch checks in memory; four fixture-only initialization suppressions; no game process or transport",
   "files": [
@@ -13,7 +13,7 @@
     },
     {
       "path": "src/ValleyLedger/Core/PeerTransferClient.cs",
-      "sha256": "1e902b83f86ac0223ea509012c3acdfcc49b1f1a9b3a32a195da99575af80f5c"
+      "sha256": "daec4dbffc7d7f365083620faeb8a3c101a8b81787be06d0fc059a109ab48da9"
     },
     {
       "path": "src/ValleyLedger/Core/PeerTransferProtocol.cs",

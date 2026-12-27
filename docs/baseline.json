@@ -25,9 +25,9 @@
       "chineseQuickStartIncluded": true,
       "nativeSettingsAndHelp": true,
       "manualConfigEditingRequiredForCommonSettings": false,
-      "directDownloadPath": "https://github.com/4evour/Valley-Ledger/releases/download/v0.1.1/ValleyLedger-0.1.1-zh-CN.zip"
+      "directDownloadPath": "https://github.com/4evour/Valley-Ledger/raw/main/downloads/ValleyLedger-0.1.2-zh-CN.zip"
     },
-    "currentVersion": "0.1.1",
+    "currentVersion": "0.1.2",
     "releaseDesignation": "official_user_confirmed",
     "preserveVersionedCommits": true
   },
@@ -48,6 +48,7 @@
     "fullEncyclopediaColumns": true,
     "wikiBatchReuseFirst": true,
     "nativeUiNotWebView": true,
+    "vanillaCalendarShortcut": true,
     "creativeSpawningSeparateFromTransfers": true,
     "currentQuestOrBundleProgressJudgments": false
   },
@@ -111,6 +112,15 @@
         "evidence": "docs/evidence/knowledge-priority-alpha12.json",
         "clothingFurnitureExpansionDeferred": true
       }
+    },
+    "nativeCalendarShortcut": {
+      "reusesVanillaCalendar": true,
+      "dataOwner": "installed_game_content",
+      "scope": "current year and season; same data and layout as the vanilla calendar",
+      "newSetting": false,
+      "newPersistentData": false,
+      "newNetworkMessages": false,
+      "returnsToLedgerOnClose": true
     }
   },
   "safety": {

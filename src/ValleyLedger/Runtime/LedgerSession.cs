@@ -44,6 +44,7 @@ internal sealed partial class LedgerSession
     private IReadOnlyDictionary<string, StockGroup> groups => stockView.Groups;
     public bool TransferBusy => transfer is not null || peers.Busy;
     public bool CanTransfer => Context.IsWorldReady && !peers.Suspended && (Context.IsMainPlayer || peers.Available) && !TransferBusy;
+    public void LogUiFailure(string message, Exception error) => monitor.Log($"{message}: {error}", LogLevel.Error);
     public ItemCatalog Catalog { get; }
     public KnowledgeBook Knowledge { get; private set; } = KnowledgeBook.Empty;
     public string KnowledgeLoadWarning { get; private set; } = "";

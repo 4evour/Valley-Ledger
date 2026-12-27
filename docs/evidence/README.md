@@ -1,3 +1,8 @@
+# 0.1.2 原生日历入口与验证（2026-12-28）
+
+- `native-calendar-0.1.2.json`：3 项接线检查与隔离静音真实游戏 37 项程序化检查通过；覆盖从标准万物簿打开原版日历、28 个日期格、当前季节生日与活动由游戏加载、渲染、关闭后回到同一万物簿、公告板首次提醒标记不变，以及原有标准／紧凑布局与取 7 存 3 快速流程。未验收物理键鼠、输入法或联机。
+- 2026-12-28 重新执行完整自动回归：Core 128 / 安装程序集 18 / 原生根 30 / Python 知识 85 / 知识桥接 4，全部通过；`core-tests*.json`、`game-adapter-tests*.json`、`native-sync-tests*.json`、`knowledge-bridge*.json`、`verification.json` 与 `source-state.json` 已按本轮源码刷新。这些检查不启动游戏或网络，不替代上方实机证据。
+
 # 0.1.1 发布证据校正（2026-12-17）
 
 - `release-0.1.1.json` 是 0.1.1 发布验证摘要：Windows 上游回归记录 Core 125、installedAssembly 18、nativeRoot 30、Python 85、bridge 4、failures 0；成品 ZIP 在隔离单人游戏中的 26 项程序化冒烟通过。未重测本版联机，物理键鼠/IME 未验收。本次文档校正没有修改 Release 资产或 tag。
@@ -16,12 +21,12 @@ alpha.5新增 `knowledge-coverage.json`（1,486个随包物品条目，完整覆
 
 | 文件 | 证据边界 |
 | --- | --- |
-| core-tests.json | 125项通过（2026-12-17在当前源码重跑，.NET 8以`DOTNET_ROLL_FORWARD=Major`运行net6.0目标）；640,000次固定种子搬运；纯核心状态机、UI布局/选择/打开键策略与快照原子发布；不证明游戏、SMAPI或联机 |
-| game-adapter-tests.json | 2026-12-05历史报告：18项通过；本机合法游戏DLL+原创合成内容/最小身份夹具；实际Inventory、getOne品质/modData/preserve/颜色、成对Inventory根内存增量、原版箱锁与真实箱子适配。0.1.1发布摘要记录18项通过，但标准报告与provenance没有在本次环境重跑 |
-| native-sync-tests.json | 2026-12-05历史报告：30项实际Farmer/NetFarmerRoot、原版箱批次到远端镜像、显式原生回包、正常插值收据及冻结补丁、同一份生产协议/原生后端联动检查；四项夹具初始化被跳过；无真实传输/保存/断线。0.1.1发布摘要记录30项通过，但标准报告与provenance没有在本次环境重跑 |
+| core-tests.json | 128项通过（2026-12-28在当前源码重跑）；含3项原生日历接线检查；640,000次固定种子搬运；纯核心状态机、UI布局/选择/打开键策略与快照原子发布；不证明游戏、SMAPI或联机 |
+| game-adapter-tests.json | 18项通过（2026-12-28重跑）；本机合法游戏DLL+原创合成内容/最小身份夹具；实际Inventory、getOne品质/modData/preserve/颜色、成对Inventory根内存增量、原版箱锁与真实箱子适配；不启动游戏或打开真实存档 |
+| native-sync-tests.json | 30项通过（2026-12-28重跑）：实际Farmer/NetFarmerRoot、原版箱批次到远端镜像、显式原生回包、正常插值收据及冻结补丁、同一份生产协议/原生后端联动检查；四项夹具初始化被跳过；无真实传输、保存或断线 |
 | *-provenance.json | 对应测试的源文件SHA-256，用于发现过期证据，不是数字签名或正确性证明 |
-| verification.json | 2026-12-05的历史综合验证快照（Core 101等旧计数）；不代表0.1.1当前状态，当前发布验证摘要见`release-0.1.1.json` |
-| source-state.json | 2026-12-05历史源码指纹汇总；未在本次文档校正中刷新，不含游戏资源、存档或Wiki缓存 |
+| verification.json | 2026-12-28综合验证快照：Core 128、安装程序集18、原生根30、知识桥接4、失败0；不证明游戏、双人或百科完整；当前界面实机摘要见`native-calendar-0.1.2.json` |
+| source-state.json | 2026-12-28源码指纹汇总；不含游戏资源、存档或Wiki缓存 |
 | package-filecheck.json | 干净提交17ff4c2的alpha.4包，101+18+30及桥接4项检查、六文件白名单/哈希/独立目录解压与manifest/DLL核对；不是游戏内安装/升级/卸载实测 |
 | wiki-license-review.json | 英文Wiki通用版权页/许可的核对记录；不等于所有页面/图像或BWIKI获得分发许可，当前未附百科数据 |
 | knowledge-bridge.json | 4项Python编译产物到实际C# reader的原创合成桥接检查（2026-12-17在当前源码重跑并通过）；不证明Wiki事实、授权或UI渲染 |

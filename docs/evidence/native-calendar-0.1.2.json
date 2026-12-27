@@ -1,0 +1,222 @@
+{
+  "version": "0.1.2",
+  "recordedAtUtc": "2026-12-27T16:29:06.7773453Z",
+  "requirementIds": [
+    "UI-01"
+  ],
+  "feature": "Direct header shortcut to the game-owned vanilla calendar from the native ledger",
+  "implementation": {
+    "newNetworkMessages": false,
+    "newSetting": false,
+    "newSaveField": false,
+    "entry": "Ledger calendar button opens StardewValley.Menus.Billboard(false) without going to a shop",
+    "newPersistentData": false,
+    "wrapper": "Preserves the first bulletin-board notification flag during construction; closes back to the same ledger state; handles resize and save/no-return exit",
+    "dataOwner": "installed game content and vanilla Billboard behavior; no copied birthdays/festivals"
+  },
+  "validation": {
+    "releaseBuild": {
+      "warnings": 0,
+      "configuration": "Release",
+      "errors": 0,
+      "target": "net6.0"
+    },
+    "runtime": {
+      "language": "zh",
+      "doesNotProve": [
+        "physical keyboard/mouse or IME input",
+        "multiplayer on this version",
+        "two-computer concurrency, disconnect or reconnect",
+        "full UI acceptance or full encyclopedia coverage"
+      ],
+      "failures": 0,
+      "ledgerDraws": 255,
+      "checks": [
+        {
+          "name": "save path is isolated before world creation",
+          "passed": true
+        },
+        {
+          "name": "SMAPI loaded release candidate 0.1.2",
+          "passed": true
+        },
+        {
+          "name": "assembly and manifest versions agree",
+          "passed": true
+        },
+        {
+          "name": "invalid persisted Escape falls back to B",
+          "passed": true
+        },
+        {
+          "name": "four ordinary chest variants scanned across Farm/FarmHouse/Town/Forest",
+          "passed": true
+        },
+        {
+          "name": "synthetic fixture quantities are exact",
+          "passed": true
+        },
+        {
+          "name": "registered mod opens its native menu",
+          "passed": true
+        },
+        {
+          "name": "native menu uses full layout at actual viewport",
+          "passed": true
+        },
+        {
+          "name": "standard native menu renders in the installed game",
+          "passed": true
+        },
+        {
+          "name": "real transfers enabled without opt-in",
+          "passed": true
+        },
+        {
+          "name": "ledger calendar button opens the wrapped vanilla calendar",
+          "passed": true
+        },
+        {
+          "name": "calendar wrapper is not a vanilla Billboard",
+          "passed": true
+        },
+        {
+          "name": "the ledger should be replaced while the calendar is open",
+          "passed": true
+        },
+        {
+          "name": "vanilla calendar exposes 28 day cells",
+          "passed": true
+        },
+        {
+          "name": "vanilla calendar loaded this season's events from the game",
+          "passed": true
+        },
+        {
+          "name": "vanilla calendar loaded current-season birthdays",
+          "passed": true
+        },
+        {
+          "name": "vanilla calendar renders in the installed game",
+          "passed": true
+        },
+        {
+          "name": "opening the calendar preserves the first bulletin-board notification flag",
+          "passed": true
+        },
+        {
+          "name": "closing the calendar returns to the same ledger menu",
+          "passed": true
+        },
+        {
+          "name": "closing the calendar preserves the first bulletin-board notification flag",
+          "passed": true
+        },
+        {
+          "name": "ledger re-renders after returning from the calendar",
+          "passed": true
+        },
+        {
+          "name": "resizing the game window reduces the logical viewport",
+          "passed": true
+        },
+        {
+          "name": "resizing switches open menu to usable compact layout",
+          "passed": true
+        },
+        {
+          "name": "compact layout opens on list page",
+          "passed": true
+        },
+        {
+          "name": "native list dispatch selects (O)348",
+          "passed": true
+        },
+        {
+          "name": "catalog click opens detail page",
+          "passed": true
+        },
+        {
+          "name": "compact Sources tab displays article metadata",
+          "passed": true
+        },
+        {
+          "name": "expanded reading ignores hidden take control",
+          "passed": true
+        },
+        {
+          "name": "compact detail rendered in the installed game",
+          "passed": true
+        },
+        {
+          "name": "native list dispatch selects (O)388",
+          "passed": true
+        },
+        {
+          "name": "compact all-quantity preset uses real stock count",
+          "passed": true
+        },
+        {
+          "name": "compact one-quantity preset works",
+          "passed": true
+        },
+        {
+          "name": "compact take moves seven wood and preserves total 85",
+          "passed": true
+        },
+        {
+          "name": "backpack slot opens compact deposit details",
+          "passed": true
+        },
+        {
+          "name": "compact deposit moves three wood and preserves total 85",
+          "passed": true
+        },
+        {
+          "name": "independent item generation remains disabled by default",
+          "passed": true
+        },
+        {
+          "name": "resizing back restores usable standard layout state",
+          "passed": true
+        }
+      ],
+      "state": "passed",
+      "scope": "Actual installed game and SMAPI in an isolated private desktop, muted by test-only patches, with a new world and isolated save paths. Native menu received programmatic callbacks. Existing fixture also completed the prior standard-to-compact-to-standard, real take 7 / deposit 3, and category/search smoke flow.",
+      "game": "1.6.15.24356",
+      "smapi": "4.5.2",
+      "totalChecks": 37,
+      "ticks": 560
+    },
+    "automaticRegression": {
+      "installedAssemblyFailures": 0,
+      "coreChecks": 128,
+      "knowledgeBridgeFailures": 0,
+      "knowledgeBridgeChecks": 4,
+      "pythonKnowledgeChecksPassed": true,
+      "nativeRootFailures": 0,
+      "note": "See docs/evidence/core-tests.json, game-adapter-tests.json, native-sync-tests.json, knowledge-bridge.json and verification.json.",
+      "coreFailures": 0,
+      "nativeRootChecks": 30,
+      "installedAssemblyChecks": 18
+    },
+    "calendarWiringChecks": {
+      "scope": "Repository-source wiring checks for header reachability, return-to-ledger lifecycle, and notification-flag protection. Not game runtime proof.",
+      "total": 3,
+      "failures": 0
+    }
+  },
+  "testedDllSha256": "5ba4440fc386a5edc24b64884185df9199ad2f0fd9c09bebbb19e25b391ff721",
+  "sourceSha256": {
+    "src/ValleyLedger/UI/LedgerCalendarMenu.cs": "7ffc9c33ba84e98691ffbaf6ef8cce562288d84abf31b6c20dab2c5112bc3249",
+    "src/ValleyLedger/UI/LedgerMenu.Calendar.cs": "29ebc343f1201634de00a76f946d4d61cab257b95781c6bae2d617a45e9a723c",
+    "src/ValleyLedger/UI/LedgerMenu.cs": "a2e6d4ffbb1d1dbabe7f407ff30c10e038e493f253b1508514cd705c8cae69d0",
+    "src/ValleyLedger/UI/LedgerMenu.Options.cs": "45b32c48b343a63e7edf583293597bf72ea208cf1901f2cd9f0fb791e36df3fc",
+    "src/ValleyLedger/ModEntry.cs": "2ab2ba5f2690e3bdea9f2395ca1e9e90f904f6ab3a2b8b4d6e4a3a28c280e8f4",
+    "src/ValleyLedger/Runtime/LedgerSession.cs": "57bd5cf89ba28354b2e7e1c017f8cd590671c0d4cbf983d11ed59f56e5c7fc50",
+    "src/ValleyLedger/manifest.json": "21aa0ac351435e6f082829bac521f4cac3cd92858cd511d2ec8c86f234a65382",
+    "tests/ValleyLedger.CoreTests/CalendarChecks.cs": "bc8cfe8ee87cd40511cac803b4aa3b6f0a8ad40a7f03fbdc3f443abea2a2a2fc"
+  },
+  "runtimeHarnessSha256": "c458881d6eccca4401cabe287fb7c7c6f287a2701f7e73f7e8ee88ed83c78425",
+  "scope": "One new read-only vanilla-calendar shortcut. Does not add encyclopedia data, sets, saves, network protocol or gameplay mechanics."
+}

@@ -5,26 +5,26 @@
   "failures": 0,
   "checks": [
     {
-      "passed": true,
       "expectedExitCode": 0,
+      "passed": true,
       "actualExitCode": 0,
       "name": "valid"
     },
     {
-      "passed": true,
       "expectedExitCode": 0,
+      "passed": true,
       "actualExitCode": 0,
       "name": "conflict"
     },
     {
-      "passed": true,
       "expectedExitCode": 2,
+      "passed": true,
       "actualExitCode": 2,
       "name": "unreviewed"
     },
     {
-      "passed": true,
       "expectedExitCode": 2,
+      "passed": true,
       "actualExitCode": 2,
       "name": "missing-column"
     }

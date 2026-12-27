@@ -1,40 +1,112 @@
 {
   "files": [
     {
+      "path": "scripts/Build-Distribution.ps1",
+      "sha256": "0ca58ccc82758bc10b936b481370baf9ad7062d0161c256665331d64b0aa4ea1"
+    },
+    {
       "path": "scripts/Build-TestPackage.ps1",
-      "sha256": "85f70e95990c7cab3a852833f68c05c6a0031ce670318c08ddc25eac65beb545"
+      "sha256": "5e316af6a8a6702b39f630ad3c0661bdae08e0773abf4eca6b3ac2971bff0468"
     },
     {
       "path": "scripts/Check-Docs.ps1",
-      "sha256": "6a8a57325d5fb26e8e4c181fef0666d0f5db180001ae381188e5f82486b3c280"
+      "sha256": "d424f7a93e8fc653a57517b1dd8e12d28dbbdf552646f246704b4c8a7c8b48aa"
+    },
+    {
+      "path": "scripts/knowledge/audit_priority_book.py",
+      "sha256": "463541aced503d0b5c781a8f389d499f1aad11d1e0a920a31873abb1cebe0d9d"
     },
     {
       "path": "scripts/knowledge/capture_mediawiki.py",
       "sha256": "ed64de1835c96179f20722d173cc02947d36d2d0bb4b84f6bec0872897dbf312"
     },
     {
+      "path": "scripts/knowledge/collection_articles.py",
+      "sha256": "d60b534b94c9544ee3ca372ef09d0bd9705ef1cf193e608be8effdb9879abd3e"
+    },
+    {
       "path": "scripts/knowledge/compile_book.py",
       "sha256": "f6ed531c9927ebb7dadbc1747bb14beb89f42853c1166b053cb051c551ea5914"
     },
     {
+      "path": "scripts/knowledge/compile_offline_snapshot.py",
+      "sha256": "68b894228b8966f331629f21fa7b0799bc076cdbafbd839d2f29fee3e5db09ed"
+    },
+    {
+      "path": "scripts/knowledge/fingerprint_decor.py",
+      "sha256": "71a6de3c24ecc85c71a33fa2d241f5a768d2ca799fe2c46d4b3f02bec25d9a95"
+    },
+    {
+      "path": "scripts/knowledge/fingerprint_subjects.py",
+      "sha256": "11a0bb2bfea1ec4211dfb5e74ff0b7a81fc8b54cd64c0b7842e704b429058207"
+    },
+    {
+      "path": "scripts/knowledge/import_offline_snapshot.py",
+      "sha256": "3df6edf40cdb78646549dd7bd5517aa40f1b5428b89c424a0be4cc577a83a915"
+    },
+    {
+      "path": "scripts/knowledge/item_identity.py",
+      "sha256": "1ae6537bc980ed6555ae1790c056f2bc17a2ca40f830917a60a153a2eefe860a"
+    },
+    {
       "path": "scripts/knowledge/lua_literal.py",
-      "sha256": "7f0dd1f7681be85cd66af12203d0765e5b7cef064df8c4cf57802c02dc7bc184"
+      "sha256": "4f9aa81f65438a801ebed7d11501980b1c34aac364bbc65be4426893085ae103"
+    },
+    {
+      "path": "scripts/knowledge/machine_articles.py",
+      "sha256": "3b130802174822b0f97396dc02bd93c63d6f4abd2cf3eb9d179f88a35a912f4a"
     },
     {
       "path": "scripts/knowledge/normalize_snapshot.py",
-      "sha256": "ddc0cc37c84ce2cd31e3b0e2cf9619b0a50921ef41f7c2dfccf6d9e56fb565a9"
+      "sha256": "a18bc86c1f265cab9a1f0662b5615e054cda179c0a59060fd25915d8580358a7"
+    },
+    {
+      "path": "scripts/knowledge/official_zh_identities.json",
+      "sha256": "6927eedec2b678b416b1309274a3b46b8da15d5605ac63e10483ae27f6f59cae"
+    },
+    {
+      "path": "scripts/knowledge/official_zh_subject_bindings.json",
+      "sha256": "3aa225324078480195003a80cc10cc2a503ba81b1be4f3ece1fac15c525c7df2"
+    },
+    {
+      "path": "scripts/knowledge/planting_articles.py",
+      "sha256": "4df04ab772eec77063999000294f9f1d8b80b1a238a4405e05e2c8e36b85fe5c"
+    },
+    {
+      "path": "scripts/knowledge/recipe_articles.py",
+      "sha256": "c020a0e0c706123e9e5fa637ce076de5df50366c691b66fc95f4d1fe3d587213"
+    },
+    {
+      "path": "scripts/knowledge/shared_output_articles.py",
+      "sha256": "0951971a6f7e1e3cbd108a892c96df510dbfe2f29d04ad9cbeb9b01ae08e968b"
     },
     {
       "path": "scripts/knowledge/source_reviews.json",
       "sha256": "217711180f817330836e41d8c6f88944f9d1f834b9c2fa4e0f4705643564d0cd"
     },
     {
+      "path": "scripts/knowledge/subject_articles.py",
+      "sha256": "7aba8bc053c4733d596145501bcdda12218dbe988e058fed2ea65f59303380c9"
+    },
+    {
+      "path": "scripts/knowledge/subject_images.py",
+      "sha256": "4da3daffbcbc4bee9394986e6244bba946062ab71a477fbff959693ea860506f"
+    },
+    {
+      "path": "scripts/knowledge/table_data.py",
+      "sha256": "665e5a07ba067974b6a629666e31c08c2ac864221aa091b97e89a0a6974a6e59"
+    },
+    {
+      "path": "scripts/knowledge/topic_articles.py",
+      "sha256": "325a4fa18f97d042cd5357e5c1167a89b27e468afa47c404095b6c0264a773a3"
+    },
+    {
       "path": "scripts/knowledge/wiki_document.py",
-      "sha256": "9807de9306432e3e4d24c540d222026b4386c952ef6f51723f30a18acf4a4930"
+      "sha256": "23d8988f0e8e6381195a2ae054a44eaabc4db0c2ce826a5f3c30b6ebc6681b8b"
     },
     {
       "path": "scripts/Test-All.ps1",
-      "sha256": "c04a42bc388299b3be6e36233ba31cf6900acd4b3024dfc596908092b8abcc63"
+      "sha256": "02886cc6416d96261c9240fd5ae8a2f99841257c156aaa7dee50417fa3824b36"
     },
     {
       "path": "scripts/Test-Core.ps1",
@@ -61,20 +133,40 @@
       "sha256": "36686ac8700401c32929d8b8daf9f18b2d57267661a6693e2d599a124244d7fd"
     },
     {
+      "path": "src/ValleyLedger/assets/knowledge/ledger.json",
+      "sha256": "36f82d574388bd1f5f0ca52526c49bf5e7a532bc6b5b1d2931548075014c78ee"
+    },
+    {
       "path": "src/ValleyLedger/Catalog/ItemCatalog.cs",
-      "sha256": "20165f1ef9faf8a9116566a48315cd3c8223242132927d1a5d87794e92d9595f"
+      "sha256": "84174a8f89d7d4a23fa3f5cfeb84db2b3a72b77555caffa73848655058438159"
+    },
+    {
+      "path": "src/ValleyLedger/Catalog/ItemCategories.cs",
+      "sha256": "16a5f8beb69f84a6d39dd81aabca0183bd4b8ffa1f3042eb5d3e1afe1907c2f5"
+    },
+    {
+      "path": "src/ValleyLedger/Core/CompactMenuLayout.cs",
+      "sha256": "617b19defa420fac80c49a5e4eb469f6d7c0d0b2f8ffb82e9b1e5cd21cb3616e"
     },
     {
       "path": "src/ValleyLedger/Core/CreativeGate.cs",
       "sha256": "994fed6e79a9f345fe09f57eafd227962506d9a9ab8d13aad3a4026369b2cfd0"
     },
     {
+      "path": "src/ValleyLedger/Core/FilteredSelection.cs",
+      "sha256": "b0da188aaafe2aea88a5b491298ae474418770032a31b2497515c5a6a8eb37e1"
+    },
+    {
       "path": "src/ValleyLedger/Core/Knowledge.cs",
-      "sha256": "6ed55dc012bf1a02a48b5f4c99004a6ac275918bcdfd9007ab750499801b2085"
+      "sha256": "3358b147bfb92414a73770108c214d1d39449f615610895cce6386c03baceecb"
+    },
+    {
+      "path": "src/ValleyLedger/Core/OpenKeyPolicy.cs",
+      "sha256": "5fdc5b4ea35594fb8e1487adf5c83704f977e2f7fc0278e520c16daff0534ee5"
     },
     {
       "path": "src/ValleyLedger/Core/PeerTransferClient.cs",
-      "sha256": "1e902b83f86ac0223ea509012c3acdfcc49b1f1a9b3a32a195da99575af80f5c"
+      "sha256": "daec4dbffc7d7f365083620faeb8a3c101a8b81787be06d0fc059a109ab48da9"
     },
     {
       "path": "src/ValleyLedger/Core/PeerTransferProtocol.cs",
@@ -83,6 +175,10 @@
     {
       "path": "src/ValleyLedger/Core/StockSnapshot.cs",
       "sha256": "c907b2a694c9edc700fc639d89cca5f5e3015104515c473c600adf67ea5958aa"
+    },
+    {
+      "path": "src/ValleyLedger/Core/StockView.cs",
+      "sha256": "1cdb62a3d216c519a7b4ce1d03830e692fa08c7d092cb019515a57d9197f2ff4"
     },
     {
       "path": "src/ValleyLedger/Core/Transfer.cs",
@@ -94,19 +190,23 @@
     },
     {
       "path": "src/ValleyLedger/manifest.json",
-      "sha256": "7145f6c31dd1025ccb5ca2a251d6345ac5a2d4809ed2e7839f7c1e7947e9fded"
+      "sha256": "21aa0ac351435e6f082829bac521f4cac3cd92858cd511d2ec8c86f234a65382"
     },
     {
       "path": "src/ValleyLedger/ModEntry.cs",
-      "sha256": "ddde9543cd30d85a3e64af55845a9a01d78e0ffbaebee2ae9ce02a45260354fb"
+      "sha256": "2ab2ba5f2690e3bdea9f2395ca1e9e90f904f6ab3a2b8b4d6e4a3a28c280e8f4"
     },
     {
       "path": "src/ValleyLedger/Protocol.cs",
-      "sha256": "6aa237a142d6dcda3a6fefbb414d2f4b3b9ec71aa05a5b35f8fa700a9b94c74f"
+      "sha256": "f204e5b02c40750f39aa479a5b9a750d906c1eb750427f669b5e157a6537e3e7"
     },
     {
       "path": "src/ValleyLedger/Runtime/LedgerSession.cs",
-      "sha256": "d7bdec9cf43bf8af0eb8f1aa321e46e8e190a3615ea97a3774dd817b40859c3e"
+      "sha256": "57bd5cf89ba28354b2e7e1c017f8cd590671c0d4cbf983d11ed59f56e5c7fc50"
+    },
+    {
+      "path": "src/ValleyLedger/Runtime/LedgerSession.Preferences.cs",
+      "sha256": "de50ebc789bd8b9846b1c346c75c64d5d49b4a562cf4da6f3be1117a39eaf0c2"
     },
     {
       "path": "src/ValleyLedger/Runtime/PeerInventoryGuard.cs",
@@ -114,7 +214,7 @@
     },
     {
       "path": "src/ValleyLedger/Runtime/PeerTransferRuntime.cs",
-      "sha256": "8fbdae7a7caae52c0c883ed8b6dd919f08ae69494e45ffd5fd91b9cab84a93f4"
+      "sha256": "1766443969ac70a31dc4e17812fd73a8a9d699f7e96a6cbc55564f893c72102c"
     },
     {
       "path": "src/ValleyLedger/Storage/GameStacks.cs",
@@ -141,20 +241,60 @@
       "sha256": "79c8864deb384fa80a7a28a3f93fb8b4a5f1006144f1fb32aee79cc737e1fa5d"
     },
     {
+      "path": "src/ValleyLedger/UI/LedgerCalendarMenu.cs",
+      "sha256": "7ffc9c33ba84e98691ffbaf6ef8cce562288d84abf31b6c20dab2c5112bc3249"
+    },
+    {
+      "path": "src/ValleyLedger/UI/LedgerMenu.Calendar.cs",
+      "sha256": "29ebc343f1201634de00a76f946d4d61cab257b95781c6bae2d617a45e9a723c"
+    },
+    {
       "path": "src/ValleyLedger/UI/LedgerMenu.cs",
-      "sha256": "c857721364246bd22be2750e655277f80b51cd03446613c1ba17ff52123a9956"
+      "sha256": "a2e6d4ffbb1d1dbabe7f407ff30c10e038e493f253b1508514cd705c8cae69d0"
+    },
+    {
+      "path": "src/ValleyLedger/UI/LedgerMenu.Options.cs",
+      "sha256": "45b32c48b343a63e7edf583293597bf72ea208cf1901f2cd9f0fb791e36df3fc"
+    },
+    {
+      "path": "src/ValleyLedger/UI/LedgerMenu.Presentation.cs",
+      "sha256": "48891c96dc6717b939c26a74038f81253b4241e882d1defbd47f9c0fa4fa985a"
     },
     {
       "path": "src/ValleyLedger/ValleyLedger.csproj",
-      "sha256": "3519f27bd3ecc8ac4d460369f395f7299c42461483be364d6a1f08c3f6da1ca1"
+      "sha256": "e5f887a8be35b34a6d8520a8b5bd8bd31776ac33059a90edfa3d1fd3dad74e2e"
+    },
+    {
+      "path": "tests/knowledge/test_collections.py",
+      "sha256": "61c0c371746eb952450193911fafa9b37630c1cade6d475e3d1e9e159669551f"
+    },
+    {
+      "path": "tests/knowledge/test_enrichment.py",
+      "sha256": "481560e722bc52abe61e582ac70e800d3173aceb883c749f47a12e10c5124728"
     },
     {
       "path": "tests/knowledge/test_knowledge.py",
-      "sha256": "a77dfdc58101488b98de4a4a29b40a4deeb871d5ace9184436dfe1f5b1f3b845"
+      "sha256": "3b859a8c3ebf2634c224f79303786d67d261f896d3c13a6fab03426bd8e3b768"
+    },
+    {
+      "path": "tests/knowledge/test_machines.py",
+      "sha256": "45f152156a3e08e6eaf899260a771865a2dd382f5dab9ee821d4f6bb673b1546"
+    },
+    {
+      "path": "tests/knowledge/test_planting.py",
+      "sha256": "20a84743ee276c45ee2fc81fd84913f334616e076159d57c84abe261cc337349"
+    },
+    {
+      "path": "tests/knowledge/test_recipes.py",
+      "sha256": "78027b800466d08e25ffc338ac82a04b274705ae393746dfc7a68e70a24e775d"
     },
     {
       "path": "tests/knowledge/test_rendered_book.py",
       "sha256": "0bbe0f94f445d6c73bb2a286f6be9bb23146813dab82322aea5b11b8dbbddbcb"
+    },
+    {
+      "path": "tests/knowledge/test_subjects.py",
+      "sha256": "23b2775f514a4cd460ff8f9cf00468984aa3d5b3a7657e8a9c48893024c3f315"
     },
     {
       "path": "tests/knowledge/write_bridge_fixture.py",
@@ -165,24 +305,44 @@
       "sha256": "f54ad3e623cfe21556855ee77d87a0293cd856ce6d675d06f4cf0badd73fc48f"
     },
     {
+      "path": "tests/ValleyLedger.CoreTests/CalendarChecks.cs",
+      "sha256": "bc8cfe8ee87cd40511cac803b4aa3b6f0a8ad40a7f03fbdc3f443abea2a2a2fc"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/CategoryChecks.cs",
+      "sha256": "6e2fb31c2d7d5cdfbd9c38eb87a815e8098389ed315ac395a5d695f98ac04bba"
+    },
+    {
       "path": "tests/ValleyLedger.CoreTests/KnowledgeChecks.cs",
-      "sha256": "6a044db2d97abee29bd08d592ac9e02d07204b830eb3433fab6c6a8872b815e0"
+      "sha256": "7063da2ad7e8e09ebd0607ccd2cd44810e1428c15d772382ba4451da82bdf6bd"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/LayoutChecks.cs",
+      "sha256": "10e43ad6d0712723aa54dbf07916ec8535421219ecfd84a7cb20cf1595216f26"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/OpenKeyChecks.cs",
+      "sha256": "44e9ff42954c236d85a06bae900fc431904ba9d93a827e2bc8af8b0bf9fa6a2d"
     },
     {
       "path": "tests/ValleyLedger.CoreTests/PeerTransferChecks.cs",
-      "sha256": "b18253c87250fca1cd7bd430982e222d998f24f77252874a5e644040bfe1fe9b"
+      "sha256": "54df7af4ee9ce5eea8714bb59023710105b9821d55c89c23f0626e786ee63cf7"
     },
     {
       "path": "tests/ValleyLedger.CoreTests/Program.cs",
-      "sha256": "2165b45e93b5dda2c6e1bdc93ea1e3d6c776c148d0a36ae97e65d7021e47cc0c"
+      "sha256": "b10f2a1c96a47cb892111184c9ab503c6d8046f2ac5aa19fe149b0dcba1d8261"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/SelectionChecks.cs",
+      "sha256": "5db1887568d1959aad1505933927a4fa18b8ed56c87a510612c255fb02eae93e"
     },
     {
       "path": "tests/ValleyLedger.CoreTests/SnapshotChecks.cs",
-      "sha256": "0b8eab7bb2838909eca4dc1dbc193ea89ee0e8744ee2cc1434cc146e675114ab"
+      "sha256": "19fdf23d36bd6faa888749eb2925bbd16c857f9e229a8ae46b509358ce4d806b"
     },
     {
       "path": "tests/ValleyLedger.CoreTests/ValleyLedger.CoreTests.csproj",
-      "sha256": "62073f267cd28506bc3fb73693787baa50fa76e4acffcac64e22c5bbf999d29d"
+      "sha256": "3c5eca828c347988ecc4785f65545483f52d7ae78e8c732fb46808ecc7d1659d"
     },
     {
       "path": "tests/ValleyLedger.GameAdapterTests/AdapterChecks.cs",

@@ -385,7 +385,7 @@
         "T-UI-01",
         "T-UI-02"
       ],
-      "implementationStatus": "partial_native_menu",
+      "implementationStatus": "partial_native_menu_with_vanilla_calendar_shortcut",
       "verificationStatus": "not_verified",
       "evidence": [
         {
@@ -397,9 +397,14 @@
           "path": "docs/evidence/item-category-audit.json",
           "scope": "vanilla_categories_and_full_registered_id_reconciliation_article_presence_gaps",
           "doesNotProve": "complete_encyclopedia_or_new_category_picker_gameplay_validation"
+        },
+        {
+          "path": "docs/evidence/native-calendar-0.1.2.json",
+          "scope": "vanilla_calendar_shortcut_and_existing_regression_flow_in_isolated_running_game",
+          "doesNotProve": "physical_keyboard_mouse_ime_full_ui_or_multiplayer_acceptance"
         }
       ],
-      "latestChange": "alpha11 categories, visible quantities, directional selection, always-enabled real transfers; incomplete broader acceptance remains."
+      "latestChange": "0.1.2 adds a direct header shortcut to the game's own calendar without duplicating its data, settings, persistence or network messages; broader UI acceptance remains partial."
     },
     {
       "id": "REL-01",

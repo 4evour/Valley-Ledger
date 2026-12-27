@@ -1,5 +1,5 @@
 {
-  "recordedDate": "2026-12-05",
+  "recordedDate": "2026-12-27",
   "report": "docs/evidence/game-adapter-tests.json",
   "scope": "installed game assemblies with synthetic content only; no running game, saves or transport",
   "files": [

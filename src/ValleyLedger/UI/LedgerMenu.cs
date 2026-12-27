@@ -23,6 +23,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
     private readonly TextBox quantity;
     private Rectangle listRect, detailRect, infoRect, packRect, statusRect;
     private Rectangle modeButton, stockButton, qualityButton, refreshButton, prevButton, nextButton;
+    private Rectangle calendarButton;
     private Rectangle amountOne, amountAll;
     private Rectangle readButton, backButton, generateButton, qualityPick, withdrawButton, depositButton, packPrev, packNext;
     private Rectangle[] tabRects = Array.Empty<Rectangle>();
@@ -65,7 +66,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
                 search.Selected = false; quantity.Selected = false;
                 return;
             }
-            compactLayout = layout; ApplyCompactLayout(layout); LayoutOptions();
+            compactLayout = layout; ApplyCompactLayout(layout); LayoutOptions(); LayoutCalendarButton();
             if (compactDetail || reading) search.Selected = false;
             if (!compactDetail || reading) quantity.Selected = false;
             return;
@@ -100,7 +101,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
         packRect = new(x, packY + 28, packColumns * 56, packRows * 56);
         packPrev = new(packRect.Right + 16, packRect.Y, 104, 48); packNext = new(packPrev.Right + 12, packRect.Y, 104, 48);
         statusRect = new(x, y + height - 40, width - 64, 28);
-        LayoutOptions(); LayoutCategories();
+        LayoutOptions(); LayoutCategories(); LayoutCalendarButton();
     }
     private static Rectangle ToRectangle(LayoutRect rect) => new(rect.X, rect.Y, rect.Width, rect.Height);
     private void ApplyCompactLayout(CompactMenuLayout layout)
@@ -211,6 +212,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
         if (tooSmall) return;
         if (HandleOptionsClick(x, y)) return;
         if (HandleCategoryClick(x, y)) return;
+        if (calendarButton.Contains(x, y)) { OpenCalendar(); return; }
         if (compact && compactDetail && backButton.Contains(x, y))
         {
             compactDetail = false; reading = false; search.Selected = false; quantity.Selected = false;
@@ -365,6 +367,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
         int x = xPositionOnScreen + 24, y = yPositionOnScreen;
         Label(b, "星谷万物簿", x, y + 22); Label(b, "VALLEY LEDGER", x + 240, y + 28, Muted, .7f);
         Button(b, optionsButton, "设置 / 帮助");
+        Button(b, calendarButton, "日历");
         Button(b, modeButton, "箱子库存", !catalogMode);
         Button(b, stockButton, "物品百科", catalogMode);
         Button(b, qualityButton, catalogMode ? (onlyStock ? "仅看箱内" : "全部物品") : qualityFilter < 0 ? "全部品质" : QualityName(qualityFilter), catalogMode && onlyStock);
@@ -433,6 +436,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
         int x = xPositionOnScreen + CompactMenuLayout.Padding, y = yPositionOnScreen;
         Label(b, "星谷万物簿", x, y + 14);
         Button(b, optionsButton, "设置/帮助");
+        Button(b, calendarButton, "日历");
         Button(b, modeButton, "库存", !catalogMode);
         Button(b, stockButton, "百科", catalogMode);
         Button(b, qualityButton, catalogMode ? (onlyStock ? "仅看箱内" : "全部物品") : qualityFilter < 0 ? "全部品质" : QualityName(qualityFilter), catalogMode && onlyStock);
@@ -483,6 +487,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
         int x = xPositionOnScreen + CompactMenuLayout.Padding, y = yPositionOnScreen;
         Label(b, "星谷万物簿", x, y + 14);
         Button(b, optionsButton, "设置/帮助");
+        Button(b, calendarButton, "日历");
         Button(b, backButton, "返回列表");
         Button(b, readButton, reading ? "收起" : "展开阅读", reading);
         int iconSize = layout.DetailIconSize;

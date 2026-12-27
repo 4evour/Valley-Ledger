@@ -1,5 +1,5 @@
 {
-  "recordedDate": "2026-12-17",
+  "recordedDate": "2026-12-27",
   "report": "docs/evidence/core-tests.json",
   "scope": "game-independent core only; not game or multiplayer proof",
   "files": [
@@ -60,6 +60,10 @@
       "sha256": "f54ad3e623cfe21556855ee77d87a0293cd856ce6d675d06f4cf0badd73fc48f"
     },
     {
+      "path": "tests/ValleyLedger.CoreTests/CalendarChecks.cs",
+      "sha256": "bc8cfe8ee87cd40511cac803b4aa3b6f0a8ad40a7f03fbdc3f443abea2a2a2fc"
+    },
+    {
       "path": "tests/ValleyLedger.CoreTests/CategoryChecks.cs",
       "sha256": "6e2fb31c2d7d5cdfbd9c38eb87a815e8098389ed315ac395a5d695f98ac04bba"
     },
@@ -81,7 +85,7 @@
     },
     {
       "path": "tests/ValleyLedger.CoreTests/Program.cs",
-      "sha256": "9c3c838b93b91ee84630242a0aeb7bf6afe646329be5713df2c71dea21802b94"
+      "sha256": "b10f2a1c96a47cb892111184c9ab503c6d8046f2ac5aa19fe149b0dcba1d8261"
     },
     {
       "path": "tests/ValleyLedger.CoreTests/SelectionChecks.cs",

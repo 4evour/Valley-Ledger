@@ -27,7 +27,13 @@ public sealed class ModEntry : Mod
         helper.Events.GameLoop.UpdateTicked += (_, _) => session.Tick();
         helper.Events.GameLoop.SaveLoaded += (_, _) => session.Begin();
         helper.Events.GameLoop.ReturnedToTitle += (_, _) => session.Reset();
-        helper.Events.GameLoop.Saving += (_, _) => { session.SetSaving(true); if (!session.BlockMenuExit && Game1.activeClickableMenu is LedgerMenu menu) menu.exitThisMenuNoSound(); };
+        helper.Events.GameLoop.Saving += (_, _) =>
+        {
+            session.SetSaving(true);
+            if (session.BlockMenuExit) return;
+            if (Game1.activeClickableMenu is LedgerMenu menu) menu.exitThisMenuNoSound();
+            else if (Game1.activeClickableMenu is LedgerCalendarMenu calendar) calendar.CloseWithoutReturn();
+        };
         helper.Events.GameLoop.Saved += (_, _) => session.SetSaving(false);
         helper.Events.Input.ButtonPressed += OnButton;
         helper.Events.Multiplayer.ModMessageReceived += (_, e) => session.Receive(e);
