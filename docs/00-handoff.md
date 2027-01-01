@@ -6,7 +6,7 @@
 - 修复：逐箱标签关闭 X 不再压字（标签预留关闭按钮宽度、短描述区分）；来源条名称与逐箱数量分开绘制，数量不再被省略号截断，箭头加大；选箱卡片改为标题/容量与适配/内容三行并按物品种类聚合，搜索占位和地图说明重新对齐不截断，标题/副标题/搜索行不再遮挡，增加“已选”标识；紧凑工具栏使用短标签/窄内边距，数量框 86×44、金额按钮加宽、操作按钮高 44，修复“1/全部/数字”裁切；空箱面板按钮不再压说明，极窄紧凑列表用横向空态；无匹配与空箱文案区分；最小标准窗口在逐箱模式与汇总来源条下都保留文章首行；禁用按钮提高文字对比度。
 - README 预览图全部替换为 0.2.1 实机截图（从实机 UI 层渲染目标裁剪/压平，不包含个人路径或真实存档）：`docs/images/box-summary-preview.png`、`box-partial-preview.png`、`box-picker-preview.png`、`box-tabs-preview.png`、`box-compact-preview.png`、`encyclopedia-preview.png`。实测环境 1.6.15 / SMAPI 4.5.2，测试 DLL `f5dc17ee…`。完整审查记录 [ui-audit-0.2.1.json](evidence/ui-audit-0.2.1.json)。
 - 回归：Core 132/132（补紧凑控件最小尺寸断言）、GameAdapter 18/18、NativeSync 33/33、知识 85、桥接 4；官方单人实机 78 项通过；本机双进程 localhost 主机 8 项/客机 26 项通过（目标存入/取出、跨箱自动 30+5 与自动存入，守恒）。0.2.1 功能与协议较 0.2.0 未变。800×480 逻辑窗口只有 Core 几何测试，没有实机截图；不同电脑、并发、断线重连、存读档中取放、物理键鼠/输入法仍未测。OCR runner 在 0.2.0 PR 因模型调用 30 分钟超时被取消，0.2.1 未重跑 OCR。
-- 分发：0.2.1 ZIP 待按干净提交构建后写入文末 release 记录（见 `downloads/`、`evidence/distribution-0.2.1.json`）。
+- 分发：从干净提交 `455ffe3` 构建 `ValleyLedger-0.2.1-zh-CN.zip`：1,500,128 字节，SHA-256 `5f816962a473b995d06926475db3cbe2fdaec3877a6bfa65bd603dcf2a7053fa`。ZIP 白名单 15 个条目、逐文件哈希、BUILD-INFO 哈希、生产 reader 均通过；`sourceTreeDirty=false`、`localMultiplayerSourcesMatch=true`，包内 DLL 哈希 `f5dc17ee…` 与 30 个 UI 审查状态、官方单人 78 项及双进程测试 DLL 一致；ZIP 自身未另行解压安装/启动。线上标签 `v0.2.1` 与 Release 发布见 [分发证据](evidence/distribution-0.2.1.json)、`downloads/` 与 https://github.com/4evour/Valley-Ledger/releases/tag/v0.2.1。
 
 ## 2027-01-01：0.2.0 跨箱汇总与逐箱工作区（INV-07、UI-01、MP-01/02、REL-01）
 

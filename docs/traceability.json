@@ -533,9 +533,14 @@
           "path": "docs/evidence/distribution-0.2.0.json",
           "scope": "clean_commit_0.2.0_zip_allowlist_hashes_reader_and_runtime_tested_dll_match",
           "doesNotProve": "fresh_zip_install_two_computer_concurrency_or_complete_encyclopedia"
+        },
+        {
+          "path": "docs/evidence/distribution-0.2.1.json",
+          "scope": "clean_commit_0.2.1_zip_allowlist_hashes_reader_and_runtime_tested_dll_match_after_ui_readability_fixes",
+          "doesNotProve": "fresh_zip_install_two_computer_concurrency_or_complete_encyclopedia"
         }
       ],
-      "latestChange": "0.2.0 packages the box-summary/per-box workspace release from clean commit 71c2c42 with verified ZIP/DLL hashes and current runtime evidence; online tag/Release recorded in handoff."
+      "latestChange": "0.2.1 packages the UI readability fixes and real runtime screenshots from clean commit 455ffe3 with verified ZIP/DLL hashes and current runtime evidence; online tag/Release recorded in handoff."
     },
     {
       "id": "GEN-01",

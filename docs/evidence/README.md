@@ -2,7 +2,7 @@
 
 - [`ui-audit-0.2.1.json`](ui-audit-0.2.1.json)：在隔离静音真实游戏中检查 1440×900 标准、1280×720 紧凑与 1148×728 最小标准窗口，共 30 个捕获状态：汇总/来源条、分类、百科、展开阅读、逐箱空态、多标签与溢出、选箱默认/选中/只看放得下/翻页、空箱、无匹配、设置/帮助、紧凑列表/详情/选箱、最小窗口汇总/逐箱/选箱。发现并修复标签关闭按钮压字、来源条数量截断、选箱卡片三行拥挤、紧凑按钮和输入框裁切、空状态按钮压字、无匹配提示不准确、最小窗口文章区无线等问题。原始截图保留在 ignored 的 `work/runtime-ui-audit-20270101/screenshots/`；README 预览图取自最终 0.2.1 实机捕获。
 - 0.2.1 重新执行：Core 132/132、安装程序集 18/18、原生根 33/33、知识 85 项、桥接 4/4；隔离单人实机 78 项；本机双进程 localhost 主机 8 项、客机 26 项，全部通过。`box-workspace-runtime.json`、`box-workspace-localhost.json`、`core-tests*.json`、`game-adapter-tests*.json`、`native-sync-tests*.json`、`knowledge-bridge*.json`、`verification.json`、`documentation-checks.json` 与 `source-state.json` 已按本轮源码刷新。
-- `box-workspace-runtime.json` 与 `box-workspace-localhost.json` 记录当前源码的规范化哈希以及实机测试 DLL `f5dc17ee…`；本轮 `distribution-0.2.1.json` 在干净构建后记录最终 ZIP 哈希和校验结果。界面截图仅含原创合成测试箱和游戏原生 UI，不含真实存档或个人路径。
+- `box-workspace-runtime.json` 与 `box-workspace-localhost.json` 记录当前源码的规范化哈希以及实机测试 DLL `f5dc17ee…`；[`distribution-0.2.1.json`](distribution-0.2.1.json) 记录从干净提交 `455ffe3` 构建的 ZIP（1,500,128 字节，SHA-256 `5f816962a473b995d06926475db3cbe2fdaec3877a6bfa65bd603dcf2a7053fa`）及白名单/逐文件哈希/生产 reader/测试 DLL 一致性检查。界面截图仅含原创合成测试箱和游戏原生 UI，不含真实存档或个人路径。
 - 边界：程序化原生菜单回调，未验收物理键鼠、输入法或双人不同电脑、并发、断线重连；800×480 最小逻辑窗口只有 Core 几何回归，没有实机截图（高 UI 缩放试探得到 1707×1067 画布，不当作最小窗口证据）。
 
 # 0.2.0 跨箱汇总与逐箱工作区（2027-01-01）
