@@ -187,16 +187,19 @@ internal sealed class CompactMenuLayout
             };
         }
 
-        int controlsTop = detail.Bottom - 78;
-        var quantity = new LayoutRect(detail.X + 46, controlsTop, 78, 36);
-        var amountOne = new LayoutRect(quantity.Right + 8, controlsTop, 44, 36);
-        var amountAll = new LayoutRect(amountOne.Right + 8, controlsTop, 56, 36);
-        var qualityPick = new LayoutRect(amountAll.Right + 8, controlsTop, 86, 36);
-        int actionY = controlsTop + 42;
+        // Keep text boxes and buttons tall enough for the game's readable font scale;
+        // the previous 36-pixel rows clipped numeric and Chinese labels in compact mode.
+        const int quantityHeight = 44, actionGap = 6, actionHeight = 44;
+        int controlsTop = detail.Bottom - quantityHeight - actionGap - actionHeight;
+        var quantity = new LayoutRect(detail.X + 46, controlsTop, 86, quantityHeight);
+        var amountOne = new LayoutRect(quantity.Right + 8, controlsTop, 52, quantityHeight);
+        var amountAll = new LayoutRect(amountOne.Right + 8, controlsTop, 80, quantityHeight);
+        var qualityPick = new LayoutRect(amountAll.Right + 8, controlsTop, 104, quantityHeight);
+        int actionY = controlsTop + quantityHeight + actionGap;
         int actionWidth = (detail.Width - 8) / 2;
-        var withdraw = new LayoutRect(detail.X, actionY, actionWidth, 36);
-        var deposit = new LayoutRect(withdraw.Right + 8, actionY, actionWidth, 36);
-        var generate = new LayoutRect(deposit.X, actionY, actionWidth, 36);
+        var withdraw = new LayoutRect(detail.X, actionY, actionWidth, actionHeight);
+        var deposit = new LayoutRect(withdraw.Right + 8, actionY, actionWidth, actionHeight);
+        var generate = new LayoutRect(deposit.X, actionY, actionWidth, actionHeight);
 
         return new CompactMenuLayout
         {

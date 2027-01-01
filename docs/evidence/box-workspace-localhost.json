@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "0.2.0",
-  "recordedAt": "2027-01-01T12:03:22+00:00",
+  "version": "0.2.1",
+  "recordedAt": "2027-01-01T13:46:26+00:00",
   "requirementIds": [
     "INV-07",
     "INV-03",
@@ -9,14 +9,14 @@
     "MP-02",
     "UI-01"
   ],
-  "feature": "Two-process localhost targeted per-box deposit/withdraw and automatic cross-box transfers through the native menu and version-2 peer protocol",
+  "feature": "Two-process localhost targeted per-box deposit/withdraw and automatic cross-box transfers through the native menu and version-2 peer protocol after UI readability polish",
   "gameVersion": "1.6.15.24356",
   "smapiVersion": "4.5.2",
   "language": "zh",
-  "testedDllSha256": "87b83d65a0c1e2da0730caafa5bc7bc2c6ded199b80d3863ca9723d91878edc9",
+  "testedDllSha256": "f5dc17eebd0451995e68d0f69811446a4e8548940f27193c332b0ae8b42f30c2",
   "sourceSha256": {
-    "src/ValleyLedger/manifest.json": "658baa0ecbb2439fbb541195e2efd7ab50e6320263e408fdb7433692fb7ce949",
-    "src/ValleyLedger/ValleyLedger.csproj": "0e0a332563df8af288bf4ceb34deae9d8bf7e55750af45d2fc55a5d9539f97a4",
+    "src/ValleyLedger/manifest.json": "0281a0a16e778c203e728cbf9219e67e2c9df52c9511474dce440d8e407e5ac4",
+    "src/ValleyLedger/ValleyLedger.csproj": "f0d0aceb9b9ff56f63e161f77a162bf043137f5c0613faacb707d8cd40fec2ad",
     "src/ValleyLedger/Core/BoxDirectory.cs": "1eed2525b3164f8af116e64a5288c8aa9b4c261d1de0c8f449f0c72b75e15bc7",
     "src/ValleyLedger/Core/PeerTransferProtocol.cs": "04a3bd76017683504911e5b84810a56f6d41ff94d562f6eb9eca34ab86e0b02b",
     "src/ValleyLedger/Core/PeerTransferClient.cs": "af8269bb52c93ff37422c0c23eabfc6d4eadedf3c3bb558de2c64df179e367d0",
@@ -24,7 +24,7 @@
     "src/ValleyLedger/Core/TransferBatch.cs": "fbe93289a0df8405c4a7ff475fc4aa1aa9d7fa6859a263bd1b6553ccd53f94c3",
     "src/ValleyLedger/Core/CreativeGate.cs": "994fed6e79a9f345fe09f57eafd227962506d9a9ab8d13aad3a4026369b2cfd0",
     "src/ValleyLedger/Core/Transfer.cs": "2f36c0550da517d2472b054d6268e18e80c9885c5b2643822a7d4de3f5b40548",
-    "src/ValleyLedger/Core/CompactMenuLayout.cs": "0bb9a5adb0140423b20f4f853a09e4a2544961ff988de8f515fc9c8bfae9cfff",
+    "src/ValleyLedger/Core/CompactMenuLayout.cs": "3007c9b7922d3a583cd36f6b674c7e017cc99cca17de31e8bdb854d57833dd8a",
     "src/ValleyLedger/Runtime/LedgerSession.cs": "cabfb67ad2d7185fa7d313563e531d864c4bfb28eaab5bc8d1b901f937ccf259",
     "src/ValleyLedger/Runtime/LedgerSession.Boxes.cs": "42ee035d1e32d8c7b38b1921de703836bd83ca883c6278c6160bce5c176e7ec3",
     "src/ValleyLedger/Runtime/PeerTransferRuntime.cs": "777e7de81246bf73264d21a51f9a6cddd3609704b4c4f63808b8100fa318018e",
@@ -34,8 +34,8 @@
     "src/ValleyLedger/Storage/NativeInventorySync.cs": "009103ff2087f10c94e598fcc12dc24495daebe366b03d75b46df1a2612333b6",
     "src/ValleyLedger/Storage/GameStacks.cs": "b147b8f978c50bb967acd82d9560e254d3686ac11d6ca6214c7b36c9ee30ea8c",
     "src/ValleyLedger/Runtime/PeerInventoryGuard.cs": "1315f081ff563ce0f6514ebd0d5a353f381918ffab7fb585276fc17fc37db5c0",
-    "src/ValleyLedger/UI/LedgerMenu.cs": "0fca50481bde1805e239249cb4e1c4f42479c2f3d46d9a943c5cf47352db4722",
-    "src/ValleyLedger/UI/LedgerMenu.Boxes.cs": "0a650a8df577b80d9f7f1e81d22207569fb5d4f20aab7b1b34021d70ba63f840",
+    "src/ValleyLedger/UI/LedgerMenu.cs": "260288223266b84671bb78f6f84fadfe70357d2dc2ad4abd7f4d918d9a3caebe",
+    "src/ValleyLedger/UI/LedgerMenu.Boxes.cs": "ace07fc42e00074ca1b13934f31eb1e4c7fb68d16036ec5c11fa9cbfd3b4bc97",
     "src/ValleyLedger/UI/LedgerMenu.Presentation.cs": "6cfbb0144d100e992eba20bbdebeee17e13c80ef20c535526800e3e4ffa9877f",
     "src/ValleyLedger/UI/LedgerMenu.Options.cs": "46cfd24f21c9655d1cb441a62d1034d388b29923a98063ce875221e4f9f95f40"
   },
@@ -52,7 +52,7 @@
   "host": {
     "state": "passed",
     "stage": 5,
-    "ticks": 1968,
+    "ticks": 1916,
     "checks": [
       {
         "name": "isolated saves",
@@ -92,7 +92,7 @@
     "state": "passed",
     "stage": 17,
     "ticks": 1265,
-    "draws": 484,
+    "draws": 483,
     "checks": [
       {
         "name": "isolated saves",

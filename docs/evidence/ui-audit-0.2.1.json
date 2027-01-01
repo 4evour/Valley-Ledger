@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "version": "0.2.1",
+  "recordedAt": "2027-01-01T13:46:26+00:00",
+  "requirementIds": [
+    "UI-01",
+    "INV-07"
+  ],
+  "feature": "Comprehensive real-runtime UI audit and readability fixes after 0.2.0",
+  "gameVersion": "1.6.15",
+  "smapiVersion": "4.5.2",
+  "language": "zh",
+  "testedDllSha256": "f5dc17eebd0451995e68d0f69811446a4e8548940f27193c332b0ae8b42f30c2",
+  "sourceSha256": {
+    "src/ValleyLedger/manifest.json": "0281a0a16e778c203e728cbf9219e67e2c9df52c9511474dce440d8e407e5ac4",
+    "src/ValleyLedger/ValleyLedger.csproj": "f0d0aceb9b9ff56f63e161f77a162bf043137f5c0613faacb707d8cd40fec2ad",
+    "src/ValleyLedger/Core/CompactMenuLayout.cs": "3007c9b7922d3a583cd36f6b674c7e017cc99cca17de31e8bdb854d57833dd8a",
+    "src/ValleyLedger/UI/LedgerMenu.cs": "260288223266b84671bb78f6f84fadfe70357d2dc2ad4abd7f4d918d9a3caebe",
+    "src/ValleyLedger/UI/LedgerMenu.Boxes.cs": "ace07fc42e00074ca1b13934f31eb1e4c7fb68d16036ec5c11fa9cbfd3b4bc97",
+    "src/ValleyLedger/UI/LedgerMenu.Presentation.cs": "6cfbb0144d100e992eba20bbdebeee17e13c80ef20c535526800e3e4ffa9877f",
+    "src/ValleyLedger/UI/LedgerMenu.Options.cs": "46cfd24f21c9655d1cb441a62d1034d388b29923a98063ce875221e4f9f95f40"
+  },
+  "sourceHashNormalization": "UTF-8 text without BOM; CRLF normalized to LF (same convention as test provenance)",
+  "scope": "Isolated muted game/SMAPI process with redirected save/AppData paths, original synthetic chest fixtures and programmatic native menu interactions. Captures are real runtime UI frames; no physical keyboard/mouse or two-computer session.",
+  "testedSizes": [
+    "1440x900 standard",
+    "1280x720 compact",
+    "1148x728 minimum standard (menu 1100x680)"
+  ],
+  "statesCaptured": 30,
+  "screenshotsLocal": [
+    "audit-01-summary-sources-ui.png",
+    "audit-02-category-panel-ui.png",
+    "audit-03-encyclopedia-ui.png",
+    "audit-04-encyclopedia-reading-ui.png",
+    "audit-05-boxes-empty-ui.png",
+    "audit-06-picker-default-ui.png",
+    "audit-07-picker-fits-ui.png",
+    "audit-08-picker-page2-ui.png",
+    "audit-09-boxes-five-tabs-ui.png",
+    "audit-10-boxes-empty-chest-ui.png",
+    "audit-11-boxes-no-match-ui.png",
+    "audit-12-summary-no-match-ui.png",
+    "audit-13-options-settings-ui.png",
+    "audit-14-options-help-ui.png",
+    "audit-15-compact-summary-list-ui.png",
+    "audit-16-compact-category-ui.png",
+    "audit-17-compact-detail-ui.png",
+    "audit-18-compact-reading-ui.png",
+    "audit-19-compact-boxes-list-ui.png",
+    "audit-20-compact-picker-default-ui.png",
+    "audit-21-compact-picker-selected-ui.png",
+    "audit-22-compact-boxes-detail-ui.png",
+    "audit-23-min-window-boxes-ui.png",
+    "audit-24-min-window-summary-ui.png",
+    "audit-25-min-window-picker-ui.png",
+    "audit-26-compact-options-settings-ui.png",
+    "audit-27-compact-options-help-ui.png",
+    "audit-28-ui-scale-summary-ui.png",
+    "audit-29-ui-scale-detail-ui.png",
+    "audit-30-ui-scale-picker-ui.png"
+  ],
+  "statesCovered": [
+    "default cross-box summary with source strip (3 and 7 sources)",
+    "category panel",
+    "encyclopedia search/result",
+    "expanded reading",
+    "per-box empty state",
+    "chest picker default/selected/only-fit/page 2",
+    "box tabs with overflow arrows",
+    "empty chest",
+    "no-match search (summary and boxes)",
+    "settings",
+    "help text",
+    "compact summary list",
+    "compact category panel",
+    "compact summary detail and reading",
+    "compact box workspace",
+    "compact picker and selected preview",
+    "compact bins detail",
+    "minimum standard window box workspace, summary and picker",
+    "high UI-scale re-layout probe"
+  ],
+  "issuesFoundAndFixed": [
+    "Per-box tab close X overlaid long tab labels; now labels reserve close-button width and use unique short descriptors.",
+    "Source-strip chips truncated per-box counts; now names and counts are laid out separately with fixed visible counts, 4-5 chips and paging arrows.",
+    "Source-strip page arrows were small; enlarged navigation buttons.",
+    "Picker cards had three cramped text rows and preview/fit overlap; card height increased, metadata and fit status share a row, preview uses its own row and aggregates by item type.",
+    "Picker search placeholder sat against the border; shifted down and rechecked.",
+    "Picker subtitle was hidden behind the search row; header height/search row re-laid out and subtitle is visible.",
+    "Picker map help text was ellipsized; split into short lines that fit the pane.",
+    "Compact toolbar buttons and quality/refresh labels were truncated; compact-only short labels with reduced padding now fit.",
+    "Compact quantity fields/amount buttons/action buttons clipped numbers and Chinese labels; compact controls enlarged and layout offsets adjusted (guarded by Core layout checks).",
+    "Empty-box panel button overlapped its description; responsive full/horizontal empty layout now spaces title, description and button.",
+    "Minimum standard window showed no article line in per-box mode and no line with source strip; vertical offsets and strip reservation adjusted so one line is visible and source strip retains spacing.",
+    "No-match searches were labeled as empty; contextual empty messages now distinguish empty chest, no matches and no selection.",
+    "Disabled buttons were very low-contrast; warm disabled fill/ink improves legibility while preserving state.",
+    "Default fit preview was not visible; added visible selected state and fit status rows."
+  ],
+  "checks": [
+    {
+      "name": "isolated saves",
+      "passed": true
+    },
+    {
+      "name": "nine fixture boxes",
+      "passed": true
+    },
+    {
+      "name": "ledger menu opened",
+      "passed": true
+    },
+    {
+      "name": "compact layout at 1280x720",
+      "passed": true
+    },
+    {
+      "name": "compact layout for options audit",
+      "passed": true
+    }
+  ],
+  "result": "passed",
+  "harnessBoundary": "Isolated muted game/SMAPI process with redirected save/AppData paths; original synthetic chest fixtures; programmatic menu state/callbacks; screenshots are from the actual runtime UI render target.",
+  "doesNotProve": [
+    "physical keyboard/mouse or IME input",
+    "minimum 800x480 logical-window visual capture (geometry is covered by Core layout tests)",
+    "multiplayer behavior in this audit",
+    "full encyclopedia content completeness or stable-final acceptance"
+  ],
+  "publishedPreviews": [
+    "docs/images/box-summary-preview.png",
+    "docs/images/box-partial-preview.png",
+    "docs/images/box-picker-preview.png",
+    "docs/images/box-tabs-preview.png",
+    "docs/images/box-compact-preview.png",
+    "docs/images/encyclopedia-preview.png"
+  ],
+  "note": "Raw audit captures are kept in ignored work/runtime-ui-audit-20270101/screenshots; published README previews are flattened/cropped from the final 0.2.1 captures and committed as docs/images/*.png. The high-scale probe changed the canvas to 1707x1067 and was not a 800x480 logical capture."
+}

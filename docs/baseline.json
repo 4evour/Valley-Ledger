@@ -25,9 +25,9 @@
       "chineseQuickStartIncluded": true,
       "nativeSettingsAndHelp": true,
       "manualConfigEditingRequiredForCommonSettings": false,
-      "directDownloadPath": "https://github.com/4evour/Valley-Ledger/raw/main/downloads/ValleyLedger-0.2.0-zh-CN.zip"
+      "directDownloadPath": "https://github.com/4evour/Valley-Ledger/raw/main/downloads/ValleyLedger-0.2.1-zh-CN.zip"
     },
-    "currentVersion": "0.2.0",
+    "currentVersion": "0.2.1",
     "releaseDesignation": "official_user_confirmed",
     "preserveVersionedCommits": true
   },
@@ -140,7 +140,8 @@
       "resultTextListsActualBoxesAndCounts": true,
       "evidence": [
         "docs/evidence/box-workspace-runtime.json",
-        "docs/evidence/box-workspace-localhost.json"
+        "docs/evidence/box-workspace-localhost.json",
+        "docs/evidence/ui-audit-0.2.1.json"
       ]
     }
   },

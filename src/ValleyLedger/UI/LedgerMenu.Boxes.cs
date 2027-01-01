@@ -29,7 +29,7 @@ internal sealed partial class LedgerMenu
     private Texture2D? worldMap;
     private bool worldMapUnavailable;
 
-    private readonly List<(Rectangle Rect, string Token, string Label)> sourceHitRects = new();
+    private readonly List<(Rectangle Rect, string Token, string Name, string Count)> sourceHitRects = new();
     private Rectangle sourcePrev, sourceNext;
     private int sourceOffset;
 
@@ -51,6 +51,14 @@ internal sealed partial class LedgerMenu
     }
 
     private static string TabLabel(BoxRow box) => box.Location + "·" + BoxNaming.Descriptor(box.Kind, box.Color);
+    private string BoxTabTitle(BoxRow box)
+    {
+        string descriptor = BoxNaming.Descriptor(box.Kind, box.Color);
+        List<BoxRow> sameLook = session.Boxes.Where(other => BoxNaming.Descriptor(other.Kind, other.Color) == descriptor).ToList();
+        if (sameLook.Count <= 1) return descriptor;
+        if (sameLook.Count(other => other.Location == box.Location) == 1) return box.Location + "·" + descriptor;
+        return $"{box.Location}·{descriptor} ({box.X},{box.Y})";
+    }
 
     private bool PruneBoxes()
     {
@@ -135,7 +143,10 @@ internal sealed partial class LedgerMenu
         if (openBoxes.Count == 0)
         {
             int bw = compact ? 140 : 168, bh = compact ? 38 : 44;
-            boxEmptyOpen = new(listRect.X + Math.Max(0, (listRect.Width - bw) / 2), listRect.Y + 74, bw, bh);
+            Rectangle panel = BoxEmptyPanel();
+            boxEmptyOpen = BoxEmptyCompact
+                ? new Rectangle(panel.Right - bw - 12, panel.Y + (panel.Height - bh) / 2, bw, bh)
+                : new Rectangle(panel.X + (panel.Width - bw) / 2, panel.Y + 96, bw, bh);
             return;
         }
         int maxVisible = 4;
@@ -193,10 +204,10 @@ internal sealed partial class LedgerMenu
     private void DrawMiniButton(SpriteBatch b, Rectangle rect, string label, bool active = false, bool enabled = true)
     {
         drawTextureBox(b, rect.X, rect.Y, rect.Width, rect.Height,
-            enabled ? (active ? new Color(242, 204, 142) : Color.White) : new Color(185, 177, 163));
+            enabled ? (active ? new Color(242, 204, 142) : Color.White) : DisabledFill);
         string fitted = Fit(label, rect.Width - 8, .8f);
         Vector2 size = Game1.smallFont.MeasureString(fitted) * (.8f * TextScale);
-        Label(b, fitted, rect.X + (rect.Width - (int)size.X) / 2, rect.Y + (rect.Height - (int)size.Y) / 2, enabled ? Ink : Muted, .8f);
+        Label(b, fitted, rect.X + (rect.Width - (int)size.X) / 2, rect.Y + (rect.Height - (int)size.Y) / 2, enabled ? Ink : DisabledInk, .8f);
     }
 
     private void Panel(SpriteBatch b, Rectangle rect, Color? fill = null)
@@ -220,8 +231,14 @@ internal sealed partial class LedgerMenu
             if (box is null) continue;
             bool active = hit.Token == activeBox;
             Rectangle tab = new(hit.Rect.X, hit.Rect.Y + 4, hit.Rect.Width, hit.Rect.Height - 8);
-            Button(b, tab, TabLabel(box), active);
-            b.Draw(Game1.staminaRect, new Rectangle(tab.X + 4, tab.Y + tab.Height - 4, tab.Width - 8, 3),
+            int closeSize = hit.Close.Width;
+            int labelWidth = Math.Max(12, tab.Width - closeSize - 12);
+            drawTextureBox(b, tab.X, tab.Y, tab.Width, tab.Height, active ? new Color(242, 204, 142) : Color.White);
+            string label = Fit(BoxTabTitle(box), labelWidth, .78f);
+            Vector2 labelSize = Game1.smallFont.MeasureString(label) * (.78f * TextScale);
+            Label(b, label, tab.X + 6 + Math.Max(0, (labelWidth - (int)labelSize.X) / 2),
+                tab.Y + (tab.Height - (int)labelSize.Y) / 2, Ink, .78f);
+            b.Draw(Game1.staminaRect, new Rectangle(tab.X + 4, tab.Y + tab.Height - 4, labelWidth, 3),
                 active ? new Color(122, 64, 27) : new Color(180, 130, 83));
             DrawMiniButton(b, hit.Close, "×", active: true);
         }
@@ -230,18 +247,36 @@ internal sealed partial class LedgerMenu
         if (boxTabNext != default) DrawMiniButton(b, boxTabNext, ">", enabled: boxTabOffset + Math.Min(4, openBoxes.Count) < openBoxes.Count);
     }
 
+    private Rectangle BoxEmptyPanel()
+    {
+        int height = Math.Min(166, Math.Max(64, listRect.Height - 24));
+        return new(listRect.X + 8, listRect.Y + 12, Math.Max(1, listRect.Width - 16), height);
+    }
+    private bool BoxEmptyCompact => BoxEmptyPanel().Height < 144;
+
     private void DrawBoxEmpty(SpriteBatch b)
     {
-        if (!boxesMode || reading || openBoxes.Count > 0 || boxEmptyOpen == default) return;
+        if (!boxesMode || reading || openBoxes.Count > 0) return;
         if (compact && compactDetail) return;
         LayoutBoxTabs();
-        Rectangle panel = new(listRect.X + 8, listRect.Y + 12, Math.Max(1, listRect.Width - 16), Math.Min(150, Math.Max(84, listRect.Height - 24)));
+        if (boxEmptyOpen == default) return;
+        Rectangle panel = BoxEmptyPanel();
         Panel(b, panel, new Color(248, 224, 187));
         string title = "还没有打开箱子";
-        Vector2 size = Game1.smallFont.MeasureString(title) * TextScale;
-        Label(b, title, panel.X + (panel.Width - (int)size.X) / 2, panel.Y + 18);
-        Label(b, Fit("点下方按钮，按地点、颜色或箱内物品选一个。", panel.Width - 24, .75f), panel.X + 12, panel.Y + 48, Muted, .75f);
-        Button(b, boxEmptyOpen, "打开箱子", active: true);
+        if (BoxEmptyCompact)
+        {
+            int textHeight = (int)(Game1.smallFont.MeasureString("测").Y * .85f * TextScale);
+            Label(b, Fit(title, Math.Max(20, boxEmptyOpen.X - (panel.X + 12) - 8), .85f), panel.X + 12,
+                panel.Y + (panel.Height - textHeight) / 2, Ink, .85f);
+            Button(b, boxEmptyOpen, "打开箱子", active: true);
+        }
+        else
+        {
+            Vector2 size = Game1.smallFont.MeasureString(title) * TextScale;
+            Label(b, title, panel.X + (panel.Width - (int)size.X) / 2, panel.Y + 16);
+            Label(b, Fit("点下方按钮，按地点、颜色或箱内物品选一个。", panel.Width - 24, .75f), panel.X + 12, panel.Y + 50, Muted, .75f);
+            Button(b, boxEmptyOpen, "打开箱子", active: true);
+        }
     }
 
     private List<LedgerItem> BoxItems(BoxRow box)
@@ -277,13 +312,14 @@ internal sealed partial class LedgerMenu
         int total = infoRect.Right - x0;
         if (total < 80) return;
         int gap = 6;
-        int navW = 34;
-        bool overflow = sources.Count * 132 + (sources.Count - 1) * gap > total;
+        int navW = 40;
+        const int desiredChip = 128;
+        bool overflow = sources.Count * desiredChip + (sources.Count - 1) * gap > total;
         int avail = total - (overflow ? navW * 2 + gap * 2 : 0);
-        int maxChips = Math.Max(1, (avail + gap) / (104 + gap));
+        int maxChips = Math.Max(1, (avail + gap) / (desiredChip + gap));
         int shown = Math.Min(sources.Count, maxChips);
         sourceOffset = Math.Clamp(sourceOffset, 0, Math.Max(0, sources.Count - shown));
-        int chipW = Math.Min(150, Math.Max(76, (avail - (shown - 1) * gap) / Math.Max(1, shown)));
+        int chipW = Math.Min(150, Math.Max(96, (avail - (shown - 1) * gap) / Math.Max(1, shown)));
         int tx = x0;
         for (int i = 0; i < shown; i++)
         {
@@ -295,15 +331,15 @@ internal sealed partial class LedgerMenu
                 BoxRow? r = BoxByToken(other.BoxToken);
                 return r is not null && BoxNaming.Descriptor(r.Kind, r.Color) == desc;
             }) > 1;
-            string label = (duplicate && row is not null ? row.Location + "·" : "") + desc + " ×" + source.Count;
-            sourceHitRects.Add((new Rectangle(tx, infoRect.Bottom - 32, chipW, 30), source.BoxToken, label));
+            string name = (duplicate && row is not null ? row.Location + "·" : "") + desc;
+            sourceHitRects.Add((new Rectangle(tx, SourceStripY, chipW, 30), source.BoxToken, name, "×" + source.Count));
             tx += chipW + gap;
         }
         if (overflow)
         {
             int ax = x0 + shown * chipW + (shown - 1) * gap + gap;
-            sourcePrev = new(ax, infoRect.Bottom - 32, navW, 30);
-            sourceNext = new(ax + navW + gap, infoRect.Bottom - 32, navW, 30);
+            sourcePrev = new(ax, SourceStripY, navW, 30);
+            sourceNext = new(ax + navW + gap, SourceStripY, navW, 30);
         }
     }
 
@@ -312,7 +348,7 @@ internal sealed partial class LedgerMenu
         if (!ShowSourceStrip) return;
         LayoutSourceStrip();
         if (sourceHitRects.Count == 0) return;
-        int y = infoRect.Bottom - 32;
+        int y = SourceStripY;
         Label(b, "所在箱子：", infoRect.X, y + 5, Muted, .75f);
         foreach (var hit in sourceHitRects)
         {
@@ -322,7 +358,10 @@ internal sealed partial class LedgerMenu
             b.Draw(Game1.staminaRect, new Rectangle(hit.Rect.X, hit.Rect.Bottom - 2, hit.Rect.Width, 2), border);
             b.Draw(Game1.staminaRect, new Rectangle(hit.Rect.X, hit.Rect.Y, 2, hit.Rect.Height), border);
             b.Draw(Game1.staminaRect, new Rectangle(hit.Rect.Right - 2, hit.Rect.Y, 2, hit.Rect.Height), border);
-            Label(b, Fit(hit.Label, hit.Rect.Width - 8, .75f), hit.Rect.X + 4, hit.Rect.Y + 5, Ink, .75f);
+            int countWidth = (int)Math.Ceiling(Game1.smallFont.MeasureString(hit.Count).X * .75f * TextScale);
+            int nameWidth = Math.Max(12, hit.Rect.Width - 12 - countWidth);
+            Label(b, Fit(hit.Name, nameWidth, .75f), hit.Rect.X + 4, hit.Rect.Y + 5, Ink, .75f);
+            Label(b, hit.Count, hit.Rect.Right - 4 - countWidth, hit.Rect.Y + 5, Ink, .75f);
         }
         if (sourcePrev != default)
         {
@@ -458,11 +497,11 @@ internal sealed partial class LedgerMenu
         int ph = Math.Min(690, Math.Max(320, height - 24));
         pickerPanel = new(xPositionOnScreen + (width - pw) / 2, yPositionOnScreen + (height - ph) / 2, pw, ph);
         int pad = 16;
-        int headerH = 96;
+        int headerH = 114;
         int footerH = 56;
         pickerClose = new(pickerPanel.Right - pad - 86, pickerPanel.Y + 12, 86, 38);
         int searchW = Math.Min(390, Math.Max(150, (int)(pw * 0.38)));
-        pickerSearch.X = pickerPanel.X + pad; pickerSearch.Y = pickerPanel.Y + 50;
+        pickerSearch.X = pickerPanel.X + pad; pickerSearch.Y = pickerPanel.Y + 66;
         pickerSearch.Width = searchW; pickerSearch.Height = 38;
         pickerSearchRect = new(pickerSearch.X, pickerSearch.Y, pickerSearch.Width, pickerSearch.Height);
         pickerFit = new(pickerSearchRect.Right + 10, pickerSearchRect.Y, 158, 38);
@@ -499,7 +538,7 @@ internal sealed partial class LedgerMenu
         List<BoxRow> candidates = PickerCandidates();
         if (pickerSelected.Length > 0 && !candidates.Any(box => box.Token == pickerSelected)) pickerSelected = "";
         if (pickerOnlyFit && !PickerBagReady) pickerOnlyFit = false;
-        int cardH = 70;
+        int cardH = 84;
         int perPage = Math.Max(2, (Math.Max(1, pickerCardsRect.Height - 42) + 6) / (cardH + 6));
         pickerPageCount = Math.Max(1, (candidates.Count + perPage - 1) / perPage);
         pickerPage = Math.Clamp(pickerPage, 0, pickerPageCount - 1);
@@ -569,11 +608,14 @@ internal sealed partial class LedgerMenu
         LayoutPicker();
         drawTextureBox(b, pickerPanel.X, pickerPanel.Y, pickerPanel.Width, pickerPanel.Height, Color.White);
         Label(b, "打开箱子", pickerPanel.X + 20, pickerPanel.Y + 12);
-        Label(b, "只打开标签页，不移动物品；每箱只能操作自己的内容", pickerPanel.X + 20, pickerPanel.Y + 44, Muted, .75f);
+        Label(b, "只打开标签页，不移动物品；每箱只能操作自己的内容", pickerPanel.X + 20, pickerPanel.Y + 42, Muted, .75f);
         Button(b, pickerClose, "关闭");
         pickerSearch.Draw(b);
         if (pickerSearch.Text.Length == 0 && !pickerSearch.Selected)
-            Label(b, Fit("搜索地点 / 颜色 / 箱内物品", pickerSearchRect.Width - 32, .75f), pickerSearchRect.X + TextPadding, pickerSearchRect.Y + 10, Muted, .75f);
+        {
+            int searchTextY = pickerSearchRect.Y + (pickerSearchRect.Height - (int)(Game1.smallFont.MeasureString("测").Y * .75f * TextScale)) / 2 + 9;
+            Label(b, Fit("搜索地点 / 颜色 / 箱内物品", pickerSearchRect.Width - 32, .75f), pickerSearchRect.X + TextPadding, searchTextY, Muted, .75f);
+        }
         Button(b, pickerFit, pickerOnlyFit ? "只看放得下：开" : "只看放得下", pickerOnlyFit, PickerBagReady);
         Label(b, PickerBagReady ? $"按背包所选 {selectedBackpackItem!.DisplayName} ×{PickerRequested} 判断" : "先选中背包物品，才能判断放不放得下",
             pickerFit.Right + 10, pickerFit.Y + 10, Muted, .7f);
@@ -622,24 +664,26 @@ internal sealed partial class LedgerMenu
         bool selected = chosen;
         drawTextureBox(b, rect.X, rect.Y, rect.Width, rect.Height, selected ? new Color(242, 204, 142) : Color.White);
         int x = rect.X + 12, w = rect.Width - 24;
-        string opened = openBoxes.Contains(box.Token) ? " · 已打开" : "";
-        Label(b, Fit($"{TabLabel(box)}{opened}", w, .8f), x, rect.Y + 7, Ink, .8f);
-        Label(b, Fit($"{box.Location} · ({box.X},{box.Y}) · 已用 {box.Used}/{box.Capacity} 格", w, .68f), x, rect.Y + 27, Muted, .68f);
+        string opened = (openBoxes.Contains(box.Token) ? " · 已打开" : "") + (selected ? " · 已选" : "");
+        Label(b, Fit($"{TabLabel(box)}{opened}", w, .82f), x, rect.Y + 8, Ink, .82f);
         string preview;
         if (box.Items.Length == 0) preview = "空箱，没有物品线索";
         else
         {
-            string[] names = box.Items.OrderByDescending(item => item.Count).Take(4)
-                .Select(item => $"{item.Name}×{item.Count}").ToArray();
-            preview = string.Join("、", names) + (box.Items.Length > 4 ? $" 等 {box.Items.Length} 组" : "");
+            List<(string Name, int Count)> contents = PreviewContents(box);
+            preview = string.Join("、", contents.Take(4).Select(item => $"{item.Name}×{item.Count}"))
+                + (contents.Count > 4 ? $" 等 {contents.Count} 种" : "");
         }
         int fit = BoxFit(box, out int requested);
         string fitText = PickerBagReady
             ? fit >= requested ? "可全部放下" : fit > 0 ? $"可放 {fit} 件" : "放不下"
             : box.Used >= box.Capacity ? "已满" : $"空余 {box.Capacity - box.Used} 格";
-        Label(b, Fit(preview, Math.Max(40, w - 90), .68f), x, rect.Y + 46, Muted, .68f);
-        Label(b, Fit(fitText, 88, .68f), rect.Right - 12 - (int)(Game1.smallFont.MeasureString(fitText).X * .68f * TextScale), rect.Y + 46,
-            PickerBagReady && fit == 0 ? new Color(150, 55, 35) : Muted, .68f);
+        int fitWidth = Math.Min(96, (int)Math.Ceiling(Game1.smallFont.MeasureString(fitText).X * .7f * TextScale));
+        string meta = $"{box.Location} · ({box.X},{box.Y}) · 已用 {box.Used}/{box.Capacity} 格";
+        Label(b, Fit(meta, Math.Max(40, w - fitWidth - 12), .7f), x, rect.Y + 31, Muted, .7f);
+        Label(b, Fit(fitText, fitWidth + 4, .7f), rect.Right - 12 - fitWidth, rect.Y + 31,
+            PickerBagReady && fit == 0 ? new Color(150, 55, 35) : Muted, .7f);
+        Label(b, Fit(preview, w, .7f), x, rect.Y + 54, Muted, .7f);
     }
 
     private void DrawPickerMap(SpriteBatch b)
@@ -684,12 +728,16 @@ internal sealed partial class LedgerMenu
         {
             Label(b, Fit("还没选箱子", pickerMapRect.Width - 16, .85f), pickerMapRect.X + 8, ty, Ink, .85f);
             ty += 26;
-            Label(b, Fit("在右侧点一个箱子，就会显示它自己的物品和容量。", pickerMapRect.Width - 16, .72f), pickerMapRect.X + 8, ty, Muted, .72f);
-            ty += 22;
-            Label(b, Fit("没有命名时，用地点、坐标、颜色和箱内物品来分辨。", pickerMapRect.Width - 16, .72f), pickerMapRect.X + 8, ty, Muted, .72f);
+            string[] hints = { "在右侧点一个箱子，", "查看它的物品与容量。", "没有名称时，可按地点、", "颜色、坐标和箱内物品分辨。" };
+            foreach (string hint in hints)
+            {
+                if (ty + 22 > pickerMapRect.Bottom) break;
+                Label(b, Fit(hint, pickerMapRect.Width - 16, .72f), pickerMapRect.X + 8, ty, Muted, .72f);
+                ty += 22;
+            }
             return;
         }
-        Label(b, Fit(TabLabel(chosen), pickerMapRect.Width - 16, .82f), pickerMapRect.X + 8, ty, Ink, .82f);
+        Label(b, Fit(BoxTabTitle(chosen), pickerMapRect.Width - 16, .82f), pickerMapRect.X + 8, ty, Ink, .82f);
         ty += 24;
         Label(b, Fit($"{chosen.Location} · ({chosen.X},{chosen.Y})", pickerMapRect.Width - 16, .72f), pickerMapRect.X + 8, ty, Muted, .72f);
         ty += 22;
@@ -703,14 +751,19 @@ internal sealed partial class LedgerMenu
         ty += 26;
         if (chosen.Items.Length > 0)
         {
-            Label(b, Fit($"箱内物品 · {chosen.Used} 组（仅预览）", pickerMapRect.Width - 16, .72f), pickerMapRect.X + 8, ty, Muted, .72f);
+            List<(string Name, int Count)> contents = PreviewContents(chosen);
+            Label(b, Fit($"箱内物品 · {contents.Count} 种（仅预览）", pickerMapRect.Width - 16, .72f), pickerMapRect.X + 8, ty, Muted, .72f);
             ty += 22;
             int maxLines = Math.Max(0, (pickerMapRect.Bottom - ty - 4) / 22);
-            string[] names = chosen.Items.OrderByDescending(item => item.Count).Take(maxLines)
-                .Select(item => $"{item.Name}×{item.Count}").ToArray();
+            string[] names = contents.Take(maxLines).Select(item => $"{item.Name}×{item.Count}").ToArray();
             for (int i = 0; i < names.Length; i++) Label(b, Fit(names[i], pickerMapRect.Width - 16, .72f), pickerMapRect.X + 8, ty + i * 22, Ink, .72f);
         }
     }
+
+    private static List<(string Name, int Count)> PreviewContents(BoxRow box)
+        => box.Items.GroupBy(item => item.ItemId, StringComparer.Ordinal)
+            .Select(group => (Name: group.First().Name, Count: group.Sum(item => item.Count)))
+            .OrderByDescending(item => item.Count).ThenBy(item => item.Name, StringComparer.CurrentCulture).ToList();
 
     private static (Rectangle Source, Vector2? Marker) MapPoint(string locationKey)
     {

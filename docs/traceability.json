@@ -99,9 +99,14 @@
           "path": "docs/evidence/box-workspace-localhost.json",
           "scope": "two_process_localhost_targeted_and_automatic_box_transfers",
           "doesNotProve": "different_computers_concurrency_disconnect_or_physical_input"
+        },
+        {
+          "path": "docs/evidence/ui-audit-0.2.1.json",
+          "scope": "real_runtime_ui_readability_audit_and_fixes_at_standard_compact_and_minimum_standard_sizes",
+          "doesNotProve": "physical_input_multiplayer_or_800x480_visual_capture"
         }
       ],
-      "latestChange": "0.2.0 adds the cross-box summary as the default main view and token-bound per-box workspaces; all supported boxes remain shared by default."
+      "latestChange": "0.2.1 keeps the shared-default model and token-bound per-box workspaces, and fixes readable layout across standard, compact and minimum-standard windows after a 30-state real-runtime UI audit."
     },
     {
       "id": "INV-05",
@@ -446,9 +451,14 @@
           "path": "docs/evidence/box-workspace-runtime.json",
           "scope": "isolated_single_player_summary_source_strip_multi_tab_picker_per_box_and_compact_flows",
           "doesNotProve": "physical_keyboard_mouse_ime_or_multiplayer_acceptance"
+        },
+        {
+          "path": "docs/evidence/ui-audit-0.2.1.json",
+          "scope": "thirty_runtime_ui_states_across_three_window_sizes_and_readability_fixes",
+          "doesNotProve": "physical_keyboard_mouse_ime_or_multiplayer_acceptance"
         }
       ],
-      "latestChange": "0.2.0 adds the cross-box summary/source strip and multi-tab per-box workspace with original map reference; broader UI acceptance remains partial."
+      "latestChange": "0.2.1 fixes tab, source-strip, picker-card, compact-control, empty-state and minimum-window readability issues found in a 30-state real-runtime UI audit; broader UI acceptance remains partial."
     },
     {
       "id": "INV-07",
@@ -474,9 +484,14 @@
           "path": "docs/evidence/box-workspace-localhost.json",
           "scope": "two_process_localhost_targeted_deposit_withdraw_and_automatic_cross_box_transfers",
           "doesNotProve": "different_computers_concurrency_disconnect_or_physical_input"
+        },
+        {
+          "path": "docs/evidence/ui-audit-0.2.1.json",
+          "scope": "thirty_state_real_runtime_ui_audit_with_layout_fixes",
+          "doesNotProve": "physical_input_different_computers_or_800x480_visual_capture"
         }
       ],
-      "latestChange": "0.2.0 implements the user-confirmed cross-box summary default and per-box independent tabs with token-bound targets that never fall back to automatic movement."
+      "latestChange": "0.2.1 preserves the 0.2.0 behavior while fixing the readability issues found across summary, picker, tabs, compact controls, empty states and minimum-standard windows."
     },
     {
       "id": "REL-01",

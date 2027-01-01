@@ -18,6 +18,8 @@ internal sealed partial class LedgerMenu : IClickableMenu
     private const int TextPadding = 16;
     private static readonly Color Ink = new(88, 49, 28);
     private static readonly Color Muted = new(126, 94, 64);
+    private static readonly Color DisabledFill = new(205, 196, 179);
+    private static readonly Color DisabledInk = new(101, 86, 68);
     private readonly LedgerSession session;
     private readonly TextBox search;
     private readonly TextBox quantity;
@@ -84,15 +86,15 @@ internal sealed partial class LedgerMenu : IClickableMenu
         listRect = new(x, y + 224, listWidth, Math.Max(64, packY - (y + 224) - 60));
         columns = Math.Max(1, listRect.Width / 64); rows = Math.Max(1, listRect.Height / 64);
         prevButton = new(listRect.X, packY - 54, 54, 44); nextButton = new(listRect.Right - 54, packY - 54, 54, 44);
-        int detailTop = boxesMode ? y + 194 : y + 144;
+        int detailTop = boxesMode ? y + 190 : y + 144;
         detailRect = reading ? new(x, detailTop, width - 64, height - (detailTop - y) - 32)
             : new(listRect.Right + 24, detailTop, width - listRect.Width - 88, packY - detailTop - 12);
         if (reading) quantity.Selected = false;
         readButton = new(detailRect.Right - 148, detailRect.Y, 148, 48);
         int tabWidth = detailRect.Width / 8;
         tabRects = Enumerable.Range(0, 8).Select(i => new Rectangle(detailRect.X + i * tabWidth,
-            detailRect.Y + 76, tabWidth - 4, 48)).ToArray();
-        int contentY = detailRect.Y + 140;
+            detailRect.Y + (boxesMode ? 68 : 76), tabWidth - 4, boxesMode ? 46 : 48)).ToArray();
+        int contentY = detailRect.Y + (boxesMode ? 124 : 140);
         int controlsY = detailRect.Bottom - 146;
         infoRect = new(detailRect.X + TextPadding, contentY, detailRect.Width - TextPadding * 2,
             Math.Max(0, (reading ? detailRect.Bottom - TextPadding : controlsY - 16) - contentY));
@@ -368,7 +370,21 @@ internal sealed partial class LedgerMenu : IClickableMenu
     private static string[] WrapText(string text, int maxWidth) => Game1.parseText(text, Game1.smallFont,
         Math.Max(1, (int)(maxWidth / TextScale))).Replace("\r", "").Split('\n');
     private string[] InfoLines() => WrapText(InfoText(), infoRect.Width);
-    private int InfoLineCount => Math.Max(0, (infoRect.Height - (ShowSourceStrip ? 38 : 0)) / TextLineHeight);
+    private int SourceStripReserve => ShowSourceStrip ? (compact ? 34 : 30) : 0;
+    private int SourceStripY => infoRect.Bottom - (compact ? 34 : 30);
+    private int InfoLineCount => Math.Max(0, (infoRect.Height - SourceStripReserve) / TextLineHeight);
+    private string EmptyListMessage()
+    {
+        if (boxesMode)
+        {
+            BoxRow? box = ActiveBoxRow();
+            if (box is null) return "还没有打开箱子";
+            if (box.Items.Length == 0) return "这个箱子是空的";
+        }
+        if (search.Text.Trim().Length > 0 || qualityFilter >= 0 || categoryIndex > 0 || (catalogMode && onlyStock))
+            return "没有找到符合条件的物品";
+        return "暂无可显示物品";
+    }
     private static string QualityName(int quality) => quality switch { 1 => "银星", 2 => "金星", 4 => "铱星", _ => "普通" };
     private static void Label(SpriteBatch b, string text, int x, int y, Color? color = null, float scale = 1f)
         => b.DrawString(Game1.smallFont, text, new Vector2(x, y), color ?? Ink, 0f, Vector2.Zero, scale * TextScale, SpriteEffects.None, .95f);
@@ -382,11 +398,11 @@ internal sealed partial class LedgerMenu : IClickableMenu
     }
     private static void Button(SpriteBatch b, Rectangle rect, string label, bool active = false, bool enabled = true)
     {
-        drawTextureBox(b, rect.X, rect.Y, rect.Width, rect.Height, enabled ? (active ? new Color(242, 204, 142) : Color.White) : new Color(185, 177, 163));
+        drawTextureBox(b, rect.X, rect.Y, rect.Width, rect.Height, enabled ? (active ? new Color(242, 204, 142) : Color.White) : DisabledFill);
         const float scale = .85f;
         string fitted = Fit(label, rect.Width - TextPadding * 2, scale);
         Vector2 size = Game1.smallFont.MeasureString(fitted) * (scale * TextScale);
-        Label(b, fitted, rect.X + (rect.Width - (int)size.X) / 2, rect.Y + (rect.Height - (int)size.Y) / 2, enabled ? Ink : Muted, scale);
+        Label(b, fitted, rect.X + (rect.Width - (int)size.X) / 2, rect.Y + (rect.Height - (int)size.Y) / 2, enabled ? Ink : DisabledInk, scale);
     }
     private static void Icon(SpriteBatch b, Item? item, Rectangle rect, bool chosen, string? count = null)
     {
@@ -446,7 +462,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
                     row is null ? null : (catalogMode ? StockCount(row) : row.Count).ToString());
             }
             if (filtered.Count == 0 && !(boxesMode && openBoxes.Count == 0))
-                Label(b, boxesMode ? "这个箱子是空的" : "暂无可显示物品", listRect.X + 12, listRect.Y + 20, Muted, .8f);
+                Label(b, EmptyListMessage(), listRect.X + 12, listRect.Y + 20, Muted, .8f);
             Button(b, prevButton, "<", enabled: page > 0); Button(b, nextButton, ">", enabled: page < Pages - 1);
             Label(b, $"{page + 1}/{Pages} 页 · {filtered.Count} 项", prevButton.Right + 16, prevButton.Y + 7, Muted, .75f);
             DrawBoxEmpty(b);
@@ -501,11 +517,11 @@ internal sealed partial class LedgerMenu : IClickableMenu
         Label(b, "星谷万物簿", x, y + 14);
         Button(b, optionsButton, "设置/帮助");
         Button(b, calendarButton, "日历");
-        Button(b, modeButton, "跨箱汇总", !catalogMode && !boxesMode);
-        Button(b, boxesButton, "逐个箱子", boxesMode);
-        Button(b, stockButton, "物品百科", catalogMode);
-        Button(b, qualityButton, catalogMode ? (onlyStock ? "仅看箱内" : "全部物品") : qualityFilter < 0 ? "全部品质" : QualityName(qualityFilter), catalogMode && onlyStock);
-        Button(b, refreshButton, "刷新"); search.Draw(b);
+        DrawMiniButton(b, modeButton, "跨箱", !catalogMode && !boxesMode);
+        DrawMiniButton(b, boxesButton, "逐箱", boxesMode);
+        DrawMiniButton(b, stockButton, "百科", catalogMode);
+        DrawMiniButton(b, qualityButton, catalogMode ? (onlyStock ? "仅箱内" : "全部") : qualityFilter < 0 ? "全部品质" : QualityName(qualityFilter), catalogMode && onlyStock);
+        DrawMiniButton(b, refreshButton, "刷新"); search.Draw(b);
         if (search.Text.Length == 0 && !search.Selected)
             Label(b, Fit("搜索名称 / ID", search.Width - TextPadding * 2, .75f), search.X + TextPadding, search.Y + 9, Muted, .75f);
         string compactHeading = catalogMode ? "物品百科 · 数字为箱内总量"
@@ -522,7 +538,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
                 row is null ? null : (catalogMode ? StockCount(row) : row.Count).ToString());
         }
         if (filtered.Count == 0 && !(boxesMode && openBoxes.Count == 0))
-            Label(b, boxesMode ? "这个箱子是空的" : "暂无可显示物品", listRect.X + 12, listRect.Y + 20, Muted, .8f);
+            Label(b, EmptyListMessage(), listRect.X + 12, listRect.Y + 20, Muted, .8f);
         Button(b, prevButton, "<", enabled: page > 0); Button(b, nextButton, ">", enabled: page < Pages - 1);
         Label(b, Fit($"{page + 1}/{Pages} 页 · {filtered.Count} 项", nextButton.X - prevButton.Right - 8, .7f),
             prevButton.Right + 4, prevButton.Y + 8, Muted, .7f);

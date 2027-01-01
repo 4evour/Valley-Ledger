@@ -175,6 +175,10 @@ internal static class LayoutChecks
                     ("withdraw", layout.WithdrawButton), ("deposit", layout.DepositButton)
                 }, check, $"{label} detail controls");
                 check(layout.WithdrawButton.Y >= layout.QuantityBox.Bottom && layout.DepositButton.Y == layout.WithdrawButton.Y, $"{label}: action row overlaps the quantity row");
+                check(layout.QuantityBox.Height >= 44 && layout.AmountOne.Height >= 44 && layout.WithdrawButton.Height >= 44,
+                    $"{label}: compact transfer controls should be tall enough for readable text");
+                check(layout.QuantityBox.Width >= 80 && layout.AmountAll.Width >= 76 && layout.QualityPick.Width >= 96,
+                    $"{label}: compact amount controls should be wide enough for their labels");
                 check(layout.DepositButton == layout.GenerateButton, $"{label}: generate should share the alternate action slot");
                 check(layout.DetailRect.Bottom == layout.WithdrawButton.Bottom, $"{label}: action row does not end at the detail bottom");
                 check(layout.DetailRect.Bottom <= layout.StatusRect.Y - 8, $"{label}: detail overlaps the status line");
