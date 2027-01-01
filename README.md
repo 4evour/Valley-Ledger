@@ -4,7 +4,7 @@
 
 适用于《星露谷物语》的 SMAPI 模组，使用游戏原生菜单，支持中文搜索、跨箱汇总自动取放、逐箱多标签独立取放、离线物品百科、游戏原生日历入口，以及独立的物品生成模式。
 
-[下载说明](downloads/README.md) · [安装说明](docs/INSTALL.zh-CN.md) · [更新记录](docs/CHANGELOG.md) · [反馈问题](https://github.com/4evour/Valley-Ledger/issues)
+[下载中文安装包](downloads/ValleyLedger-0.2.0-zh-CN.zip) · [安装说明](docs/INSTALL.zh-CN.md) · [更新记录](docs/CHANGELOG.md) · [反馈问题](https://github.com/4evour/Valley-Ledger/issues)
 
 **当前版本：0.2.0。** 新增默认的“跨箱汇总”（保留跨箱自动取放，显示“所在箱子”来源条和实际经过的箱数）与可多开的“逐个箱子”工作区（每箱只能操作自己的物品，部分成功不补数、不转存）。联机目标协议升至 v2，旧版会被明确拒绝；本机双进程 localhost 与隔离单人实机已测，不同电脑、并发和断线重连仍未测。保留游戏原生日历入口和 1,901 条离线百科。详见[更新记录](docs/CHANGELOG.md)。
 
@@ -12,7 +12,7 @@
 
 前提：Windows Steam 版《星露谷物语》并已安装 [SMAPI](https://smapi.io/)。本项目目前使用的环境为游戏 **1.6.15**、SMAPI **4.5.2**。没装过 SMAPI 的，先按[中文安装说明](docs/INSTALL.zh-CN.md)的第 0 步操作。
 
-1. **下载成品 ZIP**：`ValleyLedger-0.2.0-zh-CN.zip`（发布后可从 [下载说明](downloads/README.md) 取得，同目录附 SHA256 校验文件）。
+1. **下载成品 ZIP**：[ValleyLedger-0.2.0-zh-CN.zip](downloads/ValleyLedger-0.2.0-zh-CN.zip)（同目录附 SHA256 校验文件）。
 2. **退出游戏并解压到 Mods**：把 ZIP 内整个 `ValleyLedger` 文件夹放进游戏的 `Mods` 文件夹。
 3. **通过 SMAPI 启动游戏**，加载农场后按 **B** 打开星谷万物簿。
 

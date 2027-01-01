@@ -2,7 +2,7 @@
 
 - [`box-workspace-runtime.json`](box-workspace-runtime.json)：隔离静音单人实机（新建世界 + 原创合成箱）78 项程序化检查。覆盖默认跨箱汇总、来源条、逐箱部分存入 49/120、剩余 71 只进第二箱、逐箱取出 50、三标签/关闭、选箱搜索/原版地图/只看放得下、紧凑布局、重开回汇总和总数守恒。不证明物理键鼠、输入法、房间级地图或双人并发。
 - [`box-workspace-localhost.json`](box-workspace-localhost.json)：隔离静音本机双进程 localhost（原版 LAN 客户端，1.6.15／SMAPI 4.5.2）。客机目标存入 5 只进森林箱、目标取出 7 只减该箱、跨箱自动取出 35（蓝 30 + 森林 5）、自动存入 10 进空蓝箱；双方总数 85，主机 8 项、客机 26 项检查通过。该文件同时记录当前源码与运行 DLL 指纹，供分发包引用。不证明不同电脑、并发、断线重连或物理键鼠。
-- 2027-01-01 完整自动回归：Core **132** / 安装程序集 **18** / 原生根 **33** / Python 知识 **85** / 知识桥接 **4**，均 0 失败；`core-tests*.json`、`game-adapter-tests*.json`、`native-sync-tests*.json`、`knowledge-bridge*.json`、`verification.json`、`documentation-checks.json` 与 `source-state.json` 已按本轮源码刷新。`docs/evidence/distribution-0.2.0.json` 记录 0.2.0 ZIP 的实际哈希与边界（构建后生成）。
+- 2027-01-01 完整自动回归：Core **132** / 安装程序集 **18** / 原生根 **33** / Python 知识 **85** / 知识桥接 **4**，均 0 失败；`core-tests*.json`、`game-adapter-tests*.json`、`native-sync-tests*.json`、`knowledge-bridge*.json`、`verification.json`、`documentation-checks.json` 与 `source-state.json` 已按本轮源码刷新。`docs/evidence/distribution-0.2.0.json` 记录从干净提交 `71c2c42` 构建的 ZIP（1,498,810 字节，SHA-256 `cc74c16819150698afdc63e141e5f271c2737ac724945d9e8770c2e3ccfb5eb1`）；白名单、逐文件哈希、BUILD-INFO 哈希、生产 reader 通过，包内 DLL 与上述实机测试 DLL 相同，ZIP 本身未另行安装启动。
 
 # 0.1.3 联机取放修复与验证（2026-12-28）
 

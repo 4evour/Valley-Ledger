@@ -6,7 +6,9 @@
 - 协议升至 v2：`PeerTransferMessage.Target`、`BoxDirectory.cs` 分页目录、`TransferNarrative.cs` 结果文案；`Target` 纳入 `Operation`/`SameIntent`/客户端响应校验，策略握手要求版本 2，旧版被明确拒绝。目标令牌绑定房主活箱子引用及地点/坐标锚点；移动/替换/删除/忙碌/无该物品时零移动，不进入自动候选集。客机对限流后的库存/目录刷新做最多 5 次、间隔约 1.2 秒的自动重试（由双进程实测暴露并修复）。
 - 无新存档字段、modData、持久中转、设置、WebView 或游戏素材分发。核心新文件：`Core/BoxDirectory.cs`、`Core/TransferNarrative.cs`、`Runtime/LedgerSession.Boxes.cs`、`UI/LedgerMenu.Boxes.cs`；测试新增 `BoxWorkspaceChecks.cs`。
 - 验证：Core 132/132；GameAdapter 18/18；NativeSync 33/33；知识 85 项与桥接 4 项通过。隔离静音单人实机 78 项（新世界、合成箱）：来源条、逐箱 49/120 部分存入、余 71 只进第二箱、逐箱取 50、三箱标签/关闭、选箱搜索/原版地图、紧凑布局与重开回汇总，总数守恒。本机双进程 localhost：客机目标存入只进森林箱、目标取出只减该箱、跨箱取出 30+5 与自动存入均守恒且提示列明；主机/客机结果 passed。详见 [单人实机证据](evidence/box-workspace-runtime.json) 与 [双进程证据](evidence/box-workspace-localhost.json)。
-- 边界：不同电脑、并发操作、断线重连、存读档中取放、物理键鼠/输入法、房间级地图、手柄/分屏/其他平台、任意 Mod 兼容仍未测；`twoComputerTested=false`，离线百科仍为 1,901 条且完整栏目未完成。0.2.0 安装包与线上发布结果见文末 release 记录（构建后补写）；当前需求状态见 [traceability](traceability.json) 与 [设计/实现文档](12-chest-container-selection.md)。
+- 边界：不同电脑、并发操作、断线重连、存读档中取放、物理键鼠/输入法、房间级地图、手柄/分屏/其他平台、任意 Mod 兼容仍未测；`twoComputerTested=false`，离线百科仍为 1,901 条且完整栏目未完成。当前需求状态见 [traceability](traceability.json) 与 [设计/实现文档](12-chest-container-selection.md)。
+- 分发：从干净提交 `71c2c42`（PR #20 合并提交 `a38edf6` + 测试告警清理）构建 `ValleyLedger-0.2.0-zh-CN.zip`：1,498,810 字节，SHA-256 `cc74c16819150698afdc63e141e5f271c2737ac724945d9e8770c2e3ccfb5eb1`。ZIP 白名单 15 个条目、逐文件哈希、BUILD-INFO 哈希、生产 reader 均通过；`sourceTreeDirty=false`、`localMultiplayerSourcesMatch=true`，包内 DLL 哈希 `87b83d65...` 与隔离实机及双进程测试 DLL 相同；ZIP 自身未另行解压安装/启动。线上标签 `v0.2.0` 与 Release 发布记录见 [分发证据](evidence/distribution-0.2.0.json) 和 `downloads/`。
+- OCR：PR #20 的 OpenCodeReview workflow（run `53131664944`）已触发，但模型调用长时间未返回，job 在 30 分钟上限被取消（`code-review` = CANCELLED/timeout）；未产出审查结论或发现项。用户告知 OCR 模型/工作流正在另一对话调整；本轮发布不把超时冒充审查通过，后续工作流恢复后可重新运行。
 
 ## 2027-01-01：跨箱汇总 + 逐箱标签页需求确认与原版素材原型（历史原型记录）
 

@@ -5,7 +5,8 @@
 - 用户确认：跨箱汇总是主要且默认入口，全部受支持箱子默认共享并保留跨箱自动存入/取出；逐个箱子是次要功能，可同时打开多个，每箱只操作自身、不补数不转存；保留物品搜索并合并在汇总页；保留位置小图并复用原版素材；重开菜单回到汇总。按此直接实现，不新增存档/持久中转/设置/游戏素材分发。
 - 实现：原生菜单三入口（跨箱汇总/逐个箱子/物品百科）、来源条点击跳转、选箱面板（搜索、地点、只看放得下、箱内预览、原版世界地图区域参考）、多标签工作区、紧凑布局适配；`BoxDirectory` 分页目录和 `Target` 令牌协议 v2；目标失效/忙碌/无物品零移动、不回退自动；`TransferNarrative` 列明实际箱子与件数。首次双进程实测暴露客机限流后目录停在旧值，已改为最多 5 次、约 1.2 秒间隔的自动重试。
 - 验证：Core 132/132、GameAdapter 18/18、NativeSync 33/33、知识 85 项与桥接 4 项；隔离单人实机 78 项通过；本机双进程 localhost 目标存入/取出、跨箱自动取出 30+5、自动存入均通过且总数守恒。证据：[单人](evidence/box-workspace-runtime.json)、[双进程](evidence/box-workspace-localhost.json)、[核心](evidence/core-tests.json)。不同电脑、并发、断线重连、存读档中取放、物理键鼠/输入法仍未测；位置图为区域参考，不是房间内部图；百科 1,901 条、完整栏目未完成。
-- 分发：0.2.0 ZIP 由干净提交构建并通过白名单/逐文件哈希/BUILD-INFO 校验；实际文件名、哈希与线上标签见 release 记录（构建后补写）。
+- 分发：0.2.0 ZIP 由干净提交 `71c2c42` 构建（1,498,810 字节，SHA-256 `cc74c16819150698afdc63e141e5f271c2737ac724945d9e8770c2e3ccfb5eb1`），白名单、逐文件哈希、BUILD-INFO 与生产 reader 通过；包内 DLL 与实机测试 DLL 相同，`localMultiplayerSourcesMatch=true`。见 [分发证据](evidence/distribution-0.2.0.json) 与 `downloads/ValleyLedger-0.2.0-zh-CN.zip`；线上标签 `v0.2.0`/Release 同日发布。
+- OCR：PR #20 的 OpenCodeReview run 因模型调用未返回在 30 分钟上限取消，未形成审查结论；不把超时当作通过。模型/工作流由另一对话调整后可在恢复时重跑。
 
 ## 2026-12-28：0.1.3 联机取放 `baseline-changed` 修复（INV-03、MP-01）
 

@@ -1,0 +1,45 @@
+{
+  "version": "0.2.0",
+  "recordedAtUtc": "2027-01-01T12:04:10.7913706Z",
+  "recordedDate": "2027-01-01",
+  "sourceCommit": "71c2c422a4b5d04e721a8d7bef6e3937a08424317afbe1d2918134e126ebc91e",
+  "sourceTreeDirty": false,
+  "builtAtUtc": "2027-01-01T12:04:10.7913706Z",
+  "distribution": {
+    "filename": "ValleyLedger-0.2.0-zh-CN.zip",
+    "bytes": 1498810,
+    "sha256": "cc74c16819150698afdc63e141e5f271c2737ac724945d9e8770c2e3ccfb5eb1",
+    "sha256File": "ValleyLedger-0.2.0-zh-CN.zip.sha256",
+    "repositoryPath": "downloads/ValleyLedger-0.2.0-zh-CN.zip",
+    "dllSha256": "87b83d65a0c1e2da0730caafa5bc7bc2c6ded199b80d3863ca9723d91878edc9",
+    "knowledgeItems": 1901,
+    "knowledgeSha256": "14f75f93188170264da4cbe75e5d7c8bb8714ce9fb23a4e1aa26fec823f37b9e",
+    "zipEntryCount": 15
+  },
+  "checks": [
+    "Release build with warnings as errors (0 warnings, 0 errors)",
+    "Bundled 1,901-item dataset accepted by the production C# reader",
+    "ZIP allowlist, per-entry SHA-256 and BUILD-INFO hash verification",
+    "ZIP built from clean source commit 71c2c42 (merge of PR #20 plus test cleanup); sourceTreeDirty=false",
+    "Packaged DLL hash matches the runtime-tested DLL 87b83d6",
+    "Evidence source hashes match the current tree using normalized UTF-8 text",
+    "ZIP SHA-256 sidecar written and copied to downloads"
+  ],
+  "runtime": {
+    "testedDllSha256": "87b83d65a0c1e2da0730caafa5bc7bc2c6ded199b80d3863ca9723d91878edc9",
+    "tested": true,
+    "note": "The packaged DLL hash matches the DLL used for the isolated single-player (78 checks) and two-process localhost box-workspace smoke runs. The ZIP itself was not separately installed or relaunched. Earlier 0.1.3 tool-inventory evidence remains separate."
+  },
+  "scope": [
+    "Release build and package file integrity.",
+    "0.2.0 box workspaces: default cross-box summary with source strip; multi-tab per-box operations; box directory and peer protocol v2; finite refresh retry.",
+    "Two-computer, concurrency, disconnect/save/reconnect, physical keyboard/mouse/IME and complete encyclopedia remain out of scope; twoComputerTested=false."
+  ],
+  "localMultiplayerEvidence": "LOCAL-MULTIPLAYER-SMOKE.json",
+  "localMultiplayerEvidenceScope": "Current-source two-process localhost targeted and automatic box-transfer smoke passed; the packaged DLL hash matches the runtime-tested DLL, while the ZIP itself was not separately installed or relaunched.",
+  "ocr": {
+    "workflowRun": 53131664944,
+    "result": "cancelled-timeout",
+    "note": "The OpenCodeReview workflow on PR #20 was triggered but the model call did not complete and the job exceeded its 30-minute limit. No OCR review verdict or findings were produced; this is not a passed review."
+  }
+}

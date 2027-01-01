@@ -513,9 +513,14 @@
           "path": "docs/evidence/distribution-0.1.0.json",
           "scope": "official_build_actual_data_reader_package_hashes_and_isolated_launch_log",
           "doesNotProve": "fresh_two_computer_concurrency_or_complete_encyclopedia"
+        },
+        {
+          "path": "docs/evidence/distribution-0.2.0.json",
+          "scope": "clean_commit_0.2.0_zip_allowlist_hashes_reader_and_runtime_tested_dll_match",
+          "doesNotProve": "fresh_zip_install_two_computer_concurrency_or_complete_encyclopedia"
         }
       ],
-      "latestChange": "0.1.0 official naming, Chinese player-first README, authorized screenshots, direct-download ZIP, and separate per-version commits."
+      "latestChange": "0.2.0 packages the box-summary/per-box workspace release from clean commit 71c2c42 with verified ZIP/DLL hashes and current runtime evidence; online tag/Release recorded in handoff."
     },
     {
       "id": "GEN-01",
