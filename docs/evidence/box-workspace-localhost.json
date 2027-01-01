@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "version": "0.2.0",
-  "recordedAt": "2027-01-01T11:20:57+00:00",
+  "recordedAt": "2027-01-01T12:03:22+00:00",
   "requirementIds": [
     "INV-07",
     "INV-03",
@@ -13,7 +13,7 @@
   "gameVersion": "1.6.15.24356",
   "smapiVersion": "4.5.2",
   "language": "zh",
-  "testedDllSha256": "948122535c337a01f3fa96cebb6c7548cf5e2b60ebb40dbf21b6a540ac3c8aed",
+  "testedDllSha256": "87b83d65a0c1e2da0730caafa5bc7bc2c6ded199b80d3863ca9723d91878edc9",
   "sourceSha256": {
     "src/ValleyLedger/manifest.json": "658baa0ecbb2439fbb541195e2efd7ab50e6320263e408fdb7433692fb7ce949",
     "src/ValleyLedger/ValleyLedger.csproj": "0e0a332563df8af288bf4ceb34deae9d8bf7e55750af45d2fc55a5d9539f97a4",
@@ -39,6 +39,7 @@
     "src/ValleyLedger/UI/LedgerMenu.Presentation.cs": "6cfbb0144d100e992eba20bbdebeee17e13c80ef20c535526800e3e4ffa9877f",
     "src/ValleyLedger/UI/LedgerMenu.Options.cs": "46cfd24f21c9655d1cb441a62d1034d388b29923a98063ce875221e4f9f95f40"
   },
+  "sourceHashNormalization": "UTF-8 text without BOM; CRLF normalized to LF (same convention as test provenance)",
   "scope": "Two separate isolated, muted game/SMAPI processes on a private desktop; native LAN client to localhost; new co-op farm and original synthetic chest fixtures (blue box 30 wood on Farm, natural box 50 wood on Forest); programmatic native menu callbacks.",
   "operations": [
     "Host fixture: blue box 30 wood, natural box 50 wood; guest backpack 5 wood; total 85.",
@@ -51,7 +52,7 @@
   "host": {
     "state": "passed",
     "stage": 5,
-    "ticks": 2028,
+    "ticks": 1968,
     "checks": [
       {
         "name": "isolated saves",
@@ -206,6 +207,5 @@
     "physical keyboard/mouse or IME",
     "stable-final acceptance or complete encyclopedia"
   ],
-  "note": "Current-source two-process localhost smoke; the final ZIP was built from the same clean tree and was not separately installed/relaunched. Host and client used the same tested DLL hash.",
-  "sourceHashNormalization": "UTF-8 text without BOM; CRLF normalized to LF (same convention as test provenance)"
+  "note": "Current-source two-process localhost smoke; the final ZIP is built from the same clean tree and same DLL hash, but the ZIP itself was not separately installed/relaunched. Host and client used the same tested DLL hash."
 }

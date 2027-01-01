@@ -149,7 +149,7 @@
     },
     {
       "path": "tests/ValleyLedger.CoreTests/BoxWorkspaceChecks.cs",
-      "sha256": "89c06220b9f9b71619c3b1f883009e6972a808d631401844002c4a7a44b2ad81"
+      "sha256": "43b3de3ba65cb5620d561a052d0bf325e5025346d36caec56957e0d1aba7d411"
     },
     {
       "path": "tests/ValleyLedger.CoreTests/CalendarChecks.cs",

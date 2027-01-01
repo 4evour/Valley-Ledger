@@ -10,7 +10,7 @@ internal static class BoxWorkspaceChecks
     private sealed class Rig
     {
         public string Local = Before;
-        public bool Frozen, NativeReady;
+        public bool Frozen;
         public int Executions, Applies, Releases;
         public string? SeenDirection, SeenToken, SeenTarget;
         public PeerTransferHost Server;
@@ -27,7 +27,7 @@ internal static class BoxWorkspaceChecks
                 () => { Frozen = false; Releases++; }, (_, before, after) =>
                 {
                     Applies++;
-                    return () => { if (!NativeReady) return false; Local = after; return true; };
+                    return () => { Local = after; return true; };
                 });
         }
         public PeerTransferMessage Prepare(string target = "", string direction = "withdraw", string token = "",

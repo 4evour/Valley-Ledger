@@ -4,7 +4,7 @@
   "total": 132,
   "failures": 0,
   "randomMoves": 640000,
-  "durationMilliseconds": 13670,
+  "durationMilliseconds": 13941,
   "checks": [
     {
       "name": "empty source and null slot are no-ops",

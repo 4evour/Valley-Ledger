@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "version": "0.2.0",
-  "recordedAt": "2027-01-01T11:20:57+00:00",
+  "recordedAt": "2027-01-01T12:03:22+00:00",
   "requirementIds": [
     "INV-07",
     "INV-04",
@@ -12,7 +12,7 @@
   "gameVersion": "1.6.15.24356",
   "smapiVersion": "4.5.2",
   "language": "zh",
-  "testedDllSha256": "948122535c337a01f3fa96cebb6c7548cf5e2b60ebb40dbf21b6a540ac3c8aed",
+  "testedDllSha256": "87b83d65a0c1e2da0730caafa5bc7bc2c6ded199b80d3863ca9723d91878edc9",
   "sourceSha256": {
     "src/ValleyLedger/manifest.json": "658baa0ecbb2439fbb541195e2efd7ab50e6320263e408fdb7433692fb7ce949",
     "src/ValleyLedger/ValleyLedger.csproj": "0e0a332563df8af288bf4ceb34deae9d8bf7e55750af45d2fc55a5d9539f97a4",
@@ -38,11 +38,12 @@
     "src/ValleyLedger/UI/LedgerMenu.Presentation.cs": "6cfbb0144d100e992eba20bbdebeee17e13c80ef20c535526800e3e4ffa9877f",
     "src/ValleyLedger/UI/LedgerMenu.Options.cs": "46cfd24f21c9655d1cb441a62d1034d388b29923a98063ce875221e4f9f95f40"
   },
+  "sourceHashNormalization": "UTF-8 text without BOM; CRLF normalized to LF (same convention as test provenance)",
   "scope": "Isolated local single-player game/SMAPI process (new world, original synthetic chest fixtures); programmatic menu callbacks, not physical input or multiplayer transport.",
   "state": "passed",
   "stage": 31,
   "ticks": 552,
-  "draws": 272,
+  "draws": 273,
   "harnessBoundary": "Isolated local single-player runtime harness; save/AppData paths redirected; test-process audio forced to zero. New world and original synthetic chests. Native menu receives programmatic callbacks, not physical keyboard/mouse; no multiplayer/host-client transport proof. Not a distributable harness.",
   "doesNotProve": [
     "physical keyboard/mouse or IME",
@@ -363,6 +364,5 @@
       "name": "reopened compact summary renders without stale tab state",
       "passed": true
     }
-  ],
-  "sourceHashNormalization": "UTF-8 text without BOM; CRLF normalized to LF (same convention as test provenance)"
+  ]
 }
