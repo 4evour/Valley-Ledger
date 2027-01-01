@@ -35,6 +35,7 @@ internal sealed class CompactMenuLayout
 
     public LayoutRect OptionsButton { get; private init; }
     public LayoutRect ModeButton { get; private init; }
+    public LayoutRect BoxesButton { get; private init; }
     public LayoutRect StockButton { get; private init; }
     public LayoutRect QualityButton { get; private init; }
     public LayoutRect RefreshButton { get; private init; }
@@ -102,7 +103,8 @@ internal sealed class CompactMenuLayout
         {
             int toolbarY = y + 58;
             var mode = new LayoutRect(innerX, toolbarY, 96, 40);
-            var stock = new LayoutRect(mode.Right + 6, toolbarY, 96, 40);
+            var boxes = new LayoutRect(mode.Right + 6, toolbarY, 96, 40);
+            var stock = new LayoutRect(boxes.Right + 6, toolbarY, 96, 40);
             var quality = new LayoutRect(stock.Right + 6, toolbarY, 116, 40);
             var refresh = new LayoutRect(quality.Right + 6, toolbarY, 64, 40);
             var searchBox = new LayoutRect(refresh.Right + 6, toolbarY, Math.Max(1, innerRight - (refresh.Right + 6)), 40);
@@ -129,6 +131,7 @@ internal sealed class CompactMenuLayout
                 Usable = true,
                 OptionsButton = options,
                 ModeButton = mode,
+                BoxesButton = boxes,
                 StockButton = stock,
                 QualityButton = quality,
                 RefreshButton = refresh,

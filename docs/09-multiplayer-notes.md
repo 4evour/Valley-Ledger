@@ -79,4 +79,13 @@
 
 根因是指纹算法使用了存档序列化 XML。XML 包含只存在于本机、不会被原版联机同步的字段（例如 `Tool.swingTicker`、`Object.scale`），所以只要客机带回工具，房主镜像的 XML 就必然与客机本地不同。只改成整组 `NetFields.WriteFull` 也不行：`NetArray.WriteFull` 会写未使用的底层容量，客机扩容背包后该容量可与房主镜像不同。最终 `NativeInventorySync.Fingerprint` 只序列化最大背包格、逻辑槽数、每槽是否为空、物品类型及该物品的 `NetFields.WriteFull`，从而排除本机字段和底层容量，同时继续校验真正同步的数量、品质、modData、保存基底、工具升级与槽位顺序。只改该指纹实现；传输协议、权限、消息、UI、持久化与取放逻辑不变。
 
+## 2027-01-01：0.2.0 逐箱目录与目标协议 v2（INV-07、MP-01/02）
+
+- `PeerTransferMessage.Protocol` 与 `PeerTransferWire.ProtocolVersion` 升至 2，新增 `Target`（空表示原有跨箱自动路径；非空为房主箱目录令牌）。`Operation` 要求目标为 GUID N 或空；`Target` 加入 `SameIntent`、客户端请求/响应核对与房主回包。`PeerTransferRuntime.MessageType` 改为 `native-transfer-v2`，策略的 `NativeTransferVersion` 也要求 2；新客机/旧房主或旧客机/新房主都会停在“等待房主确认”而不会用旧协议执行。旧消息在版本检查处被丢弃。
+- 客机目录：`BoxDirectoryRequest/Page`（16 箱/页，最多 32 页，`box-directory-request-v1` / `box-directory-page-v1`）带会话 nonce/序号、逐页完整性、重复页幂等、冲突页/重复令牌/字段越界拒绝、10 秒超时；只读展示，不能作为取放凭证。目录与聚合库存快照分别请求，但均来自房主当前扫描。
+- 房主令牌：每次扫描以箱子对象引用 + 地点 `NameOrUniqueName` + 坐标锚点复用/生成令牌。箱子移动、替换、删除、不再受支持或目标中没有该物品组时，操作返回零移动；不会重新按坐标找箱，也不会回退到自动候选集。目标箱子忙碌/锁等待超时同样不换箱；跨箱自动路径保持原多候选行为。
+- 逐箱执行：目标取出只在目标箱的该物品组堆叠上构造一个 `TransferCandidate`；目标存入只对目标箱构造一个容器。房主在提交时重新扫描目录/库存并核对目标；`TransferNarrative` 用真实前后差计算经过箱数与件数。结果 Detail 上限提高到 512 字符并截断保留省略箱数；客户端校验上限一致。
+- 刷新限流：房主对按连接快照/目录请求保留 1 秒限流；客机收到 `rate-limited` 时在约 1.2 秒后自动重试（最多 5 次），期间保留旧完整视图和最近操作结果。此修复来自 0.2.0 双进程实测：快速连续逐箱操作时目录一度停在旧值，修复后自动刷新通过。
+- 2.0 实测：隔离静音、本机双进程 localhost、原版 LAN 客户端；客机目标存入 5 只进森林箱、目标取出 7 只减该箱、随后跨箱取 35 = 蓝 30 + 森林 5、自动存 10 进空蓝箱；双方总数 85、逐箱与提示一致，主机/客机通过。真实不同电脑、并发、断线重连/存读档、物理键鼠仍未测；`local-multiplayer-alpha8.json` 与工具背包测试保留为历史证据。
+
 验证：NativeSync 33/33（新增三项：本机字段不影响指纹但工具升级仍影响；扩容后底层容量不影响指纹；共享协议接受带真实工具和不同 `swingTicker` 的客机）。干净检出 Release 0 警告 0 错误。隔离静音本机双进程 localhost 中，客机带 5 木材和 6 件真实工具（Axe、Pickaxe、Hoe、WateringCan、FishingRod、Shears），取 7 后箱 73／背包 12，存 3 后箱 76／背包 9，木总 85；房主镜像和客机均保留工具，双方结果 passed，客机原生菜单绘制 119 次。详见 [修复证据](evidence/native-transfer-baseline-fix.json)。不同电脑、并发、断线重连、存读档中取放及物理键鼠仍未测；本次没有重测生成。

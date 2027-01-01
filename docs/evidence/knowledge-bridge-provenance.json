@@ -1,5 +1,5 @@
 {
-  "recordedDate": "2026-12-27",
+  "recordedDate": "2027-01-01",
   "report": "docs/evidence/knowledge-bridge.json",
   "scope": "Python DOM compiler to C# book reader with original synthetic data only; not Wiki truth, source rights or native UI proof",
   "files": [
@@ -148,6 +148,10 @@
       "sha256": "f54ad3e623cfe21556855ee77d87a0293cd856ce6d675d06f4cf0badd73fc48f"
     },
     {
+      "path": "tests/ValleyLedger.CoreTests/BoxWorkspaceChecks.cs",
+      "sha256": "89c06220b9f9b71619c3b1f883009e6972a808d631401844002c4a7a44b2ad81"
+    },
+    {
       "path": "tests/ValleyLedger.CoreTests/CalendarChecks.cs",
       "sha256": "bc8cfe8ee87cd40511cac803b4aa3b6f0a8ad40a7f03fbdc3f443abea2a2a2fc"
     },
@@ -161,7 +165,7 @@
     },
     {
       "path": "tests/ValleyLedger.CoreTests/LayoutChecks.cs",
-      "sha256": "10e43ad6d0712723aa54dbf07916ec8535421219ecfd84a7cb20cf1595216f26"
+      "sha256": "03024f5a71f9ec5c17b31cf9c94e178c4fe1cc9d4e7b70ad451455bc7478130d"
     },
     {
       "path": "tests/ValleyLedger.CoreTests/OpenKeyChecks.cs",
@@ -173,7 +177,7 @@
     },
     {
       "path": "tests/ValleyLedger.CoreTests/Program.cs",
-      "sha256": "b10f2a1c96a47cb892111184c9ab503c6d8046f2ac5aa19fe149b0dcba1d8261"
+      "sha256": "629835c1b7f4925ab42be7cdf35369d3d4645b87869505ccaa159d3e25681673"
     },
     {
       "path": "tests/ValleyLedger.CoreTests/SelectionChecks.cs",
@@ -185,7 +189,7 @@
     },
     {
       "path": "tests/ValleyLedger.CoreTests/ValleyLedger.CoreTests.csproj",
-      "sha256": "3c5eca828c347988ecc4785f65545483f52d7ae78e8c732fb46808ecc7d1659d"
+      "sha256": "ee42998d63ee0508b6a7313d4828cad5ce7b40a8ce12c4fea69c25528ee470c3"
     }
   ],
   "normalization": "UTF-8 text without BOM; CRLF normalized to LF"

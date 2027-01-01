@@ -27,12 +27,12 @@ internal sealed class PeerTransferClient
         this.host = host; this.session = session; this.nonce = nonce; this.fingerprint = fingerprint;
         this.flush = flush; this.freeze = freeze; this.release = release; this.apply = apply;
     }
-    public PeerTransferMessage Begin(string direction, string token, int slot, int amount, long now)
+    public PeerTransferMessage Begin(string direction, string token, int slot, int amount, long now, string target = "")
     {
         if (Busy || sequence == long.MaxValue) throw new InvalidOperationException("Previous transfer is not settled.");
         flush(); string before = fingerprint();
         PeerTransferMessage next = new() { Session = session, Nonce = nonce, Sequence = ++sequence,
-            Kind = "prepare", Before = before, Direction = direction, Token = token, Slot = slot, Amount = amount };
+            Kind = "prepare", Before = before, Direction = direction, Token = token, Target = target, Slot = slot, Amount = amount };
         if (!PeerTransferWire.Operation(next)) throw new ArgumentException("Invalid transfer intent.");
         freeze();
         try { if (fingerprint() != before) throw new InvalidOperationException("Inventory changed during preflight."); }
@@ -42,8 +42,9 @@ internal sealed class PeerTransferClient
     }
     public PeerTransferMessage? Receive(long sender, PeerTransferMessage message, long now)
     {
-        if (sender != host || request is null || message.Protocol != 1 || message.Session != session || message.Nonce != nonce
-            || message.Sequence != request.Sequence || message.Before != request.Before || message.Amount != request.Amount) return null;
+        if (sender != host || request is null || message.Protocol != PeerTransferWire.ProtocolVersion || message.Session != session
+            || message.Nonce != nonce || message.Sequence != request.Sequence || message.Before != request.Before
+            || message.Amount != request.Amount || message.Target != request.Target) return null;
         if (State == "preparing")
         {
             if (message.Kind == "rejected") { Finish("rejected", message.Detail); return null; }
@@ -123,7 +124,8 @@ internal sealed class PeerTransferClient
     private PeerTransferMessage Out(string kind)
     { PeerTransferMessage value = request!.Copy(); value.Kind = kind; value.After = header?.After ?? ""; return value; }
     private static bool ValidPage(PeerTransferMessage page) => PeerTransferWire.Fingerprint(page.After) && PeerTransferWire.Fingerprint(page.Hash)
-        && page.Moved >= 0 && page.Moved <= page.Amount && page.Detail is not null && page.Detail.Length <= 240
+        && page.Moved >= 0 && page.Moved <= page.Amount && page.Detail is not null
+        && page.Detail.Length <= PeerTransferWire.MaximumDetail
         && page.Length is > 0 and <= PeerTransferWire.MaximumBytes
         && page.Pages == (page.Length + PeerTransferWire.PageSize - 1) / PeerTransferWire.PageSize
         && page.Index >= 0 && page.Index < page.Pages && page.Data is not null

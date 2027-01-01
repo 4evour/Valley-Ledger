@@ -223,6 +223,7 @@ Test("creative quality enum rejects unsupported values", () =>
 });
 BatchChecks.Register(Test, Check);
 SnapshotChecks.Register(Test, Check);
+BoxWorkspaceChecks.Register(Test, Check);
 PeerTransferChecks.Register(Test, Check);
 KnowledgeChecks.Register(Test, Check);
 LayoutChecks.Register(Test, Check);

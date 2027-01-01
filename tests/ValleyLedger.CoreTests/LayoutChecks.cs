@@ -101,7 +101,7 @@ internal static class LayoutChecks
 
                 var header = new List<(string Name, LayoutRect Rect)>
                 {
-                    ("options", layout.OptionsButton), ("mode", layout.ModeButton), ("stock", layout.StockButton),
+                    ("options", layout.OptionsButton), ("mode", layout.ModeButton), ("boxes", layout.BoxesButton), ("stock", layout.StockButton),
                     ("quality", layout.QualityButton), ("refresh", layout.RefreshButton), ("search", layout.SearchBox)
                 };
                 foreach (var item in header) RequireInside(item.Rect, x, y, width, height, check, $"{label} {item.Name}");

@@ -26,7 +26,7 @@ internal sealed partial class LedgerMenu
     }
     private bool HandleCategoryClick(int x, int y)
     {
-        if (reading) return false;
+        if (reading || boxesMode) return false;
         if (!categoryOpen)
         {
             if (!categoryButton.Contains(x, y)) return false;
@@ -45,6 +45,7 @@ internal sealed partial class LedgerMenu
     }
     private void DrawCategories(SpriteBatch b)
     {
+        if (boxesMode) { DrawBoxTabs(b); return; }
         Button(b, categoryButton, "分类：" + ItemCategories.Names[categoryIndex], categoryIndex > 0);
         if (!categoryOpen) return;
         drawTextureBox(b, categoryPanel.X, categoryPanel.Y, categoryPanel.Width, categoryPanel.Height, Color.White);
@@ -63,12 +64,14 @@ internal sealed partial class LedgerMenu
     private long StockCount(LedgerItem item) => session.Stock.Where(row => row.ItemId == item.ItemId).Sum(row => (long)row.Count);
     private string SelectionSummary() => selected is null ? "" : selectedPackSlot >= 0
         ? $"背包 · {QualityName(selected.Quality)} · {selected.Count} 件"
-        : catalogMode ? $"{selected.Category} · 箱内 {StockCount(selected)} 件" : $"箱子 · {QualityName(selected.Quality)} · {selected.Count} 件";
+        : catalogMode ? $"{selected.Category} · 箱内 {StockCount(selected)} 件"
+        : boxesMode ? $"当前箱 · {QualityName(selected.Quality)} · {selected.Count} 件"
+        : $"跨箱汇总 · {QualityName(selected.Quality)} · {selected.Count} 件";
     private void ShowSelectedStock()
     {
         if (selected is null || StockCount(selected) == 0) { notice = "箱子里暂无此物品。"; return; }
         string id = selected.ItemId;
-        catalogMode = false; qualityFilter = -1; categoryIndex = 0; search.Text = ""; page = 0;
+        catalogMode = false; boxesMode = false; qualityFilter = -1; categoryIndex = 0; search.Text = ""; page = 0;
         selected = null; selectedPackSlot = -1; selectedBackpackItem = null; Refilter();
         int index = filtered.FindIndex(row => row.ItemId == id);
         if (index >= 0) { page = index / PageSize; Select(filtered[index]); }
@@ -77,17 +80,22 @@ internal sealed partial class LedgerMenu
     private void DrawTransferControls(SpriteBatch b)
     {
         int y = quantity.Y - 34;
-        string hint = selected is null ? "选择左侧物品取出，或点击背包物品存入。" : catalogMode
-            ? "百科目录 · 查看箱内实物后取出" : selectedPackSlot >= 0 ? "已选背包物品 → 存入共享箱子" : "已选箱内物品 → 取出到本人背包";
+        string hint = selected is null
+            ? (boxesMode ? "选择当前箱内物品取出，或点击背包物品存入此箱。" : "选择左侧物品取出，或点击背包物品存入。")
+            : catalogMode ? "百科目录 · 查看箱内实物后取出"
+            : boxesMode
+                ? selectedPackSlot >= 0 ? "已选背包物品 → 只存入当前箱子；放不下的留在背包。" : "已选当前箱物品 → 只从当前箱取出，不向其他箱凑数。"
+            : selectedPackSlot >= 0 ? "已选背包物品 → 跨箱自动存入，可能分散到多个箱子。" : "已选汇总物品 → 跨箱自动取出，可能涉及多个箱子。";
         if (!compact) Label(b, Fit(hint, detailRect.Width, .75f), detailRect.X + 4, y, Muted, .75f);
         Label(b, "数量", detailRect.X + 4, compact ? quantity.Y + 7 : quantity.Y + 12, Ink, compact ? .8f : .85f);
         quantity.Draw(b); Button(b, amountOne, "1"); Button(b, amountAll, "全部", enabled: selected is not null && !catalogMode);
-        Button(b, withdrawButton, catalogMode ? "查看箱内物品" : "箱子 → 背包",
+        Button(b, withdrawButton, catalogMode ? "查看箱内物品" : boxesMode ? "取出到背包" : "跨箱取出",
             active: !catalogMode && selectedPackSlot < 0 && selected is not null,
-            enabled: catalogMode ? selected is not null && StockCount(selected) > 0 : session.CanTransfer && selectedPackSlot < 0 && selected is not null);
+            enabled: catalogMode ? selected is not null && StockCount(selected) > 0
+                : session.CanTransfer && selectedPackSlot < 0 && selected is not null && (!boxesMode || ActiveBoxRow() is not null));
         if (!catalogMode)
-            Button(b, depositButton, "背包 → 箱子", active: selectedPackSlot >= 0,
-                enabled: session.CanTransfer && selectedBackpackItem is not null);
+            Button(b, depositButton, boxesMode ? "存入此箱" : "跨箱存入", active: selectedPackSlot >= 0,
+                enabled: session.CanTransfer && selectedBackpackItem is not null && (!boxesMode || ActiveBoxRow() is not null));
         else if (session.CreativeEnabled)
         {
             Button(b, qualityPick, QualityName(Qualities[qualityIndex]));

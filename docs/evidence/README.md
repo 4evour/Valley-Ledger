@@ -1,3 +1,9 @@
+# 0.2.0 跨箱汇总与逐箱工作区（2027-01-01）
+
+- [`box-workspace-runtime.json`](box-workspace-runtime.json)：隔离静音单人实机（新建世界 + 原创合成箱）78 项程序化检查。覆盖默认跨箱汇总、来源条、逐箱部分存入 49/120、剩余 71 只进第二箱、逐箱取出 50、三标签/关闭、选箱搜索/原版地图/只看放得下、紧凑布局、重开回汇总和总数守恒。不证明物理键鼠、输入法、房间级地图或双人并发。
+- [`box-workspace-localhost.json`](box-workspace-localhost.json)：隔离静音本机双进程 localhost（原版 LAN 客户端，1.6.15／SMAPI 4.5.2）。客机目标存入 5 只进森林箱、目标取出 7 只减该箱、跨箱自动取出 35（蓝 30 + 森林 5）、自动存入 10 进空蓝箱；双方总数 85，主机 8 项、客机 26 项检查通过。该文件同时记录当前源码与运行 DLL 指纹，供分发包引用。不证明不同电脑、并发、断线重连或物理键鼠。
+- 2027-01-01 完整自动回归：Core **132** / 安装程序集 **18** / 原生根 **33** / Python 知识 **85** / 知识桥接 **4**，均 0 失败；`core-tests*.json`、`game-adapter-tests*.json`、`native-sync-tests*.json`、`knowledge-bridge*.json`、`verification.json`、`documentation-checks.json` 与 `source-state.json` 已按本轮源码刷新。`docs/evidence/distribution-0.2.0.json` 记录 0.2.0 ZIP 的实际哈希与边界（构建后生成）。
+
 # 0.1.3 联机取放修复与验证（2026-12-28）
 
 - `native-transfer-baseline-fix.json`：非房主双向取放 `baseline-changed` 的最小修复。旧指纹包含本机独有字段（如工具 `swingTicker`、物品 `scale`）和列表底层容量；现只比对逻辑槽位与真正同步字段。NativeSync 33/33；隔离静音本机双进程 localhost 中，带 6 件真实工具的客机取 7／存 3，木总 85，工具保留。未验证不同电脑、并发、断线与物理键鼠。
@@ -28,12 +34,12 @@ alpha.5新增 `knowledge-coverage.json`（1,486个随包物品条目，完整覆
 
 | 文件 | 证据边界 |
 | --- | --- |
-| core-tests.json | 128项通过（2026-12-28在当前源码重跑）；含3项原生日历接线检查；640,000次固定种子搬运；纯核心状态机、UI布局/选择/打开键策略与快照原子发布；不证明游戏、SMAPI或联机 |
+| core-tests.json | 132项通过（2027-01-01在当前源码重跑）；含目标协议/版本拒绝、逐箱目录分页与畸形数据、结果文案、原生日历接线；640,000次固定种子搬运；纯核心状态机、UI布局/选择/打开键策略与快照原子发布；不证明游戏、SMAPI或联机 |
 | game-adapter-tests.json | 18项通过（2026-12-28重跑）；本机合法游戏DLL+原创合成内容/最小身份夹具；实际Inventory、getOne品质/modData/preserve/颜色、成对Inventory根内存增量、原版箱锁与真实箱子适配；不启动游戏或打开真实存档 |
 | native-sync-tests.json | 33项通过（2026-12-28重跑）：实际Farmer/NetFarmerRoot、原版箱批次到远端镜像、显式原生回包、正常插值收据及冻结补丁、同一份生产协议/原生后端联动检查；新增带工具与逻辑槽位指纹回归；四项夹具初始化被跳过；无真实传输、保存或断线 |
 | *-provenance.json | 对应测试的源文件SHA-256，用于发现过期证据，不是数字签名或正确性证明 |
-| verification.json | 2026-12-28综合验证快照：Core 128、安装程序集18、原生根33、知识桥接4、失败0；不证明游戏、双人或百科完整；当前界面实机摘要见`native-calendar-0.1.2.json` 与 `native-transfer-baseline-fix.json` |
-| source-state.json | 2026-12-28源码指纹汇总；不含游戏资源、存档或Wiki缓存 |
+| verification.json | 2027-01-01综合验证快照：Core 132、安装程序集18、原生根33、知识桥接4、失败0；不证明游戏、双人或百科完整；当前界面/联机实机摘要见`box-workspace-runtime.json` 与 `box-workspace-localhost.json` |
+| source-state.json | 2027-01-01源码指纹汇总；不含游戏资源、存档或Wiki缓存 |
 | package-filecheck.json | 干净提交17ff4c2的alpha.4包，101+18+30及桥接4项检查、六文件白名单/哈希/独立目录解压与manifest/DLL核对；不是游戏内安装/升级/卸载实测 |
 | wiki-license-review.json | 英文Wiki通用版权页/许可的核对记录；不等于所有页面/图像或BWIKI获得分发许可，当前未附百科数据 |
 | knowledge-bridge.json | 4项Python编译产物到实际C# reader的原创合成桥接检查（2026-12-17在当前源码重跑并通过）；不证明Wiki事实、授权或UI渲染 |

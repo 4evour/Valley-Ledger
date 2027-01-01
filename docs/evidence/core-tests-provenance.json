@@ -1,5 +1,5 @@
 {
-  "recordedDate": "2026-12-27",
+  "recordedDate": "2027-01-01",
   "report": "docs/evidence/core-tests.json",
   "scope": "game-independent core only; not game or multiplayer proof",
   "files": [
@@ -12,8 +12,12 @@
       "sha256": "16a5f8beb69f84a6d39dd81aabca0183bd4b8ffa1f3042eb5d3e1afe1907c2f5"
     },
     {
+      "path": "src/ValleyLedger/Core/BoxDirectory.cs",
+      "sha256": "1eed2525b3164f8af116e64a5288c8aa9b4c261d1de0c8f449f0c72b75e15bc7"
+    },
+    {
       "path": "src/ValleyLedger/Core/CompactMenuLayout.cs",
-      "sha256": "617b19defa420fac80c49a5e4eb469f6d7c0d0b2f8ffb82e9b1e5cd21cb3616e"
+      "sha256": "0bb9a5adb0140423b20f4f853a09e4a2544961ff988de8f515fc9c8bfae9cfff"
     },
     {
       "path": "src/ValleyLedger/Core/CreativeGate.cs",
@@ -33,11 +37,11 @@
     },
     {
       "path": "src/ValleyLedger/Core/PeerTransferClient.cs",
-      "sha256": "daec4dbffc7d7f365083620faeb8a3c101a8b81787be06d0fc059a109ab48da9"
+      "sha256": "af8269bb52c93ff37422c0c23eabfc6d4eadedf3c3bb558de2c64df179e367d0"
     },
     {
       "path": "src/ValleyLedger/Core/PeerTransferProtocol.cs",
-      "sha256": "c74283f2e3e20f8cb7702e4dae8074dcc6f7c0fdbeba554ea3b4f8de6ebcfb5f"
+      "sha256": "04a3bd76017683504911e5b84810a56f6d41ff94d562f6eb9eca34ab86e0b02b"
     },
     {
       "path": "src/ValleyLedger/Core/StockSnapshot.cs",
@@ -56,8 +60,16 @@
       "sha256": "fbe93289a0df8405c4a7ff475fc4aa1aa9d7fa6859a263bd1b6553ccd53f94c3"
     },
     {
+      "path": "src/ValleyLedger/Core/TransferNarrative.cs",
+      "sha256": "b2273c38b353aa70fe962b78c242b5edc57d082133d11dd6c5f5f3c4089555e1"
+    },
+    {
       "path": "tests/ValleyLedger.CoreTests/BatchChecks.cs",
       "sha256": "f54ad3e623cfe21556855ee77d87a0293cd856ce6d675d06f4cf0badd73fc48f"
+    },
+    {
+      "path": "tests/ValleyLedger.CoreTests/BoxWorkspaceChecks.cs",
+      "sha256": "89c06220b9f9b71619c3b1f883009e6972a808d631401844002c4a7a44b2ad81"
     },
     {
       "path": "tests/ValleyLedger.CoreTests/CalendarChecks.cs",
@@ -73,7 +85,7 @@
     },
     {
       "path": "tests/ValleyLedger.CoreTests/LayoutChecks.cs",
-      "sha256": "10e43ad6d0712723aa54dbf07916ec8535421219ecfd84a7cb20cf1595216f26"
+      "sha256": "03024f5a71f9ec5c17b31cf9c94e178c4fe1cc9d4e7b70ad451455bc7478130d"
     },
     {
       "path": "tests/ValleyLedger.CoreTests/OpenKeyChecks.cs",
@@ -85,7 +97,7 @@
     },
     {
       "path": "tests/ValleyLedger.CoreTests/Program.cs",
-      "sha256": "b10f2a1c96a47cb892111184c9ab503c6d8046f2ac5aa19fe149b0dcba1d8261"
+      "sha256": "629835c1b7f4925ab42be7cdf35369d3d4645b87869505ccaa159d3e25681673"
     },
     {
       "path": "tests/ValleyLedger.CoreTests/SelectionChecks.cs",
@@ -97,7 +109,7 @@
     },
     {
       "path": "tests/ValleyLedger.CoreTests/ValleyLedger.CoreTests.csproj",
-      "sha256": "3c5eca828c347988ecc4785f65545483f52d7ae78e8c732fb46808ecc7d1659d"
+      "sha256": "ee42998d63ee0508b6a7313d4828cad5ce7b40a8ce12c4fea69c25528ee470c3"
     }
   ],
   "normalization": "UTF-8 text without BOM; CRLF normalized to LF"

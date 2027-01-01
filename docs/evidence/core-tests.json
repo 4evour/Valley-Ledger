@@ -1,10 +1,10 @@
 {
   "suite": "ValleyLedger.CoreTests",
   "evidenceScope": "game-independent core only; not game adapter or multiplayer validation",
-  "total": 128,
+  "total": 132,
   "failures": 0,
   "randomMoves": 640000,
-  "durationMilliseconds": 32149,
+  "durationMilliseconds": 13670,
   "checks": [
     {
       "name": "empty source and null slot are no-ops",
@@ -338,6 +338,26 @@
     },
     {
       "name": "normal refresh still publishes and refresh failure clear keeps previous groups",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "box target is validated, carried by prepare/commit and included in idempotent intent",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "protocol version 1 or mismatched target replies cannot enter the target protocol",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "box directory pages assemble out of order and fail closed on conflicts and malformed rows",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "transfer narratives name every actual box and never hide a partial or rejected target",
       "passed": true,
       "error": null
     },

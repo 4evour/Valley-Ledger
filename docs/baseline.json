@@ -25,9 +25,9 @@
       "chineseQuickStartIncluded": true,
       "nativeSettingsAndHelp": true,
       "manualConfigEditingRequiredForCommonSettings": false,
-      "directDownloadPath": "https://github.com/4evour/Valley-Ledger/raw/main/downloads/ValleyLedger-0.1.3-zh-CN.zip"
+      "directDownloadPath": "https://github.com/4evour/Valley-Ledger/raw/main/downloads/ValleyLedger-0.2.0-zh-CN.zip"
     },
-    "currentVersion": "0.1.3",
+    "currentVersion": "0.2.0",
     "releaseDesignation": "official_user_confirmed",
     "preserveVersionedCommits": true
   },
@@ -45,6 +45,10 @@
     "sharedRealInventory": true,
     "allSupportedChestsShared": true,
     "privateOrExcludedChests": false,
+    "defaultCrossBoxSummary": true,
+    "perBoxWorkspaceWithMultipleTabs": true,
+    "perBoxOperationsStayInCurrentBox": true,
+    "staleTargetNeverFallsBackToAutomatic": true,
     "fullEncyclopediaColumns": true,
     "wikiBatchReuseFirst": true,
     "nativeUiNotWebView": true,
@@ -121,6 +125,23 @@
       "newPersistentData": false,
       "newNetworkMessages": false,
       "returnsToLedgerOnClose": true
+    },
+    "boxWorkspace": {
+      "defaultView": "cross_box_summary",
+      "openBoxTabsPersistAcrossMenuReopen": false,
+      "newPersistentData": false,
+      "newSettings": false,
+      "directoryPagingMessageVersion": 1,
+      "peerTransferProtocolVersion": 2,
+      "oldProtocolRejected": true,
+      "positionMap": "vanilla_world_map_area_reference_not_room_plan",
+      "ownInventoryOnly": true,
+      "sourceStripClickOpensBox": true,
+      "resultTextListsActualBoxesAndCounts": true,
+      "evidence": [
+        "docs/evidence/box-workspace-runtime.json",
+        "docs/evidence/box-workspace-localhost.json"
+      ]
     }
   },
   "safety": {
