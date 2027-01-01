@@ -4,7 +4,7 @@
 
 - 0.2.0 → 0.2.1 的 OCR 增量审查 PR #21 在 Secret 更新后成功完成（run `53156552982`，10/10 文件覆盖，19 findings）。逐条处理：标题/选箱卡片/页脚/地图/详情标题统一到 `BoxTabTitle`，标题、令牌、来源条展示数据按修订号缓存并把来源重复统计从每帧平方级降为刷新时一次；选箱卡片适配结果按实际字宽绘制、去掉 96px 上限并为元数据留 10px 间距；来源条增加 <140px 保护与 `chipW` 边界钳制，单机实机新增每箱计数断言；`BoxEmptyGeometry` 提取到 Core 并补 64–166px 高度/窄宽度/紧凑视口/标准窗口几何测试，顺带修复 800×480 几何下空箱面板越出 64px 列表行；无匹配文案 `Fit`；标准布局偏移常量集中；历史 0.2.1 审计证据字段规范化。
 - 验证：Core **133/133**、GameAdapter 18/18、NativeSync 33/33、知识 85、桥接 4/4；隔离单人实机 78 项（含新增计数断言）、双进程 localhost 主机 8/客机 26、UI 审查 30 状态全部通过；DLL `43453809…`；原始 30 张 0.2.2 截图在 ignored 的 `work/runtime-ui-audit-20270101/screenshots/`，记录见 [ui-audit-0.2.2.json](evidence/ui-audit-0.2.2.json)。800×480 仍无实机截图；不同电脑/并发/断线/物理键鼠仍未测。
-- 分发：0.2.2 ZIP 与 `v0.2.2` Release 在干净提交构建后记录于 `downloads/`、[distribution-0.2.2.json](evidence/distribution-0.2.2.json) 与 [接续记录](00-handoff.md)。
+- 分发：0.2.2 ZIP 由干净提交 `1aa5d33` 构建（1,502,422 字节，SHA-256 `61041ff0534e38dd59809acdeefe537af6d5737b7d1b082702c79c43138a1821`），白名单、逐文件哈希、BUILD-INFO 与生产 reader 通过；包内 DLL `43453809…` 与测试 DLL 相同，`localMultiplayerSourcesMatch=true`。见 [分发证据](evidence/distribution-0.2.2.json)、`downloads/ValleyLedger-0.2.2-zh-CN.zip` 与 [接续记录](00-handoff.md)；线上标签 `v0.2.2`/Release 在同日发布。
 
 ## 2027-01-01：0.2.1 全界面审查与排版修复（UI-01、INV-07）
 

@@ -2,6 +2,7 @@
 
 - [`ui-audit-0.2.2.json`](ui-audit-0.2.2.json)：OCR 对 0.2.0 → 0.2.1 的增量审查返回 19 条意见后，重新在隔离静音真实游戏捕获 30 个状态（1440×900 标准、1280×720 紧凑、1148×728 最小标准窗口及高缩放试探），验证标题统一、选箱卡片适配结果与间距、来源条计数与窄宽度保护、空箱面板布局等修复。原始 30 张截图保存在 ignored 的 `work/runtime-ui-audit-20270101/screenshots/`；README 六张预览图由本轮 0.2.2 捕获重新裁剪压平。
 - 0.2.2 重新执行：Core **133/133**（新增空箱面板几何测试：64–166px 全高度、窄宽度、紧凑最小视口与最小标准窗口列表几何）、安装程序集 18/18、原生根 33/33、知识 85 项、桥接 4/4；隔离单人实机 78 项（来源条断言已包含每箱计数）、双进程 localhost 主机 8 项/客机 26 项，全部通过。`box-workspace-runtime.json`、`box-workspace-localhost.json`、`ui-audit-0.2.2.json` 记录同一 0.2.2 DLL `43453809…` 与 23 文件规范化源码哈希；`core-tests*.json`、`game-adapter-tests*.json`、`native-sync-tests*.json`、`knowledge-bridge*.json`、`verification.json`、`documentation-checks.json` 与 `source-state.json` 已按本轮源码刷新。
+- [`distribution-0.2.2.json`](distribution-0.2.2.json)：从干净提交 `1aa5d33` 构建的 `ValleyLedger-0.2.2-zh-CN.zip` 为 **1,502,422 字节**，SHA-256 `61041ff0534e38dd59809acdeefe537af6d5737b7d1b082702c79c43138a1821`；15 个白名单条目、逐文件哈希、BUILD-INFO、生产 reader 校验通过；`sourceTreeDirty=false`、`localMultiplayerSourcesMatch=true`，包内 DLL `43453809…` 与实机测试 DLL 相同；ZIP 自身未另行解压安装/启动。该记录还保留 OCR 增量审查 run `53156552982` 的结果与处理说明。
 - 历史 [`ui-audit-0.2.1.json`](ui-audit-0.2.1.json) 仅规范化元数据：游戏版本补全为 `1.6.15.24356`，`sourceSha256` 补齐为同 DLL 23 文件清单，`screenshotsLocal` 更名为 `screenshotsLocalIgnored` 并注明路径不入库，高 UI 缩放 1707×1067 试探写入 `doesNotProve`；没有改动 0.2.1 的测试结果、计数或截图。0.2.1 的 `distribution-0.2.1.json` 保留原样。
 - 边界：程序化原生菜单回调，未验收物理键鼠、输入法、不同电脑、并发、断线重连；800×480 最小逻辑窗口只有 Core 几何测试，没有实机截图。
 

@@ -17,7 +17,7 @@
     },
     {
       "path": "src/ValleyLedger/Core/CompactMenuLayout.cs",
-      "sha256": "3007c9b7922d3a583cd36f6b674c7e017cc99cca17de31e8bdb854d57833dd8a"
+      "sha256": "23e4b37172e13702768b23c7c8d2886acd16b76d3b1d2c2558e4363fb028230f"
     },
     {
       "path": "src/ValleyLedger/Core/CreativeGate.cs",
@@ -85,7 +85,7 @@
     },
     {
       "path": "tests/ValleyLedger.CoreTests/LayoutChecks.cs",
-      "sha256": "941e51700657ac7224473e4d92a64955f20aaa669b5ab40d4b47dab95c77ade1"
+      "sha256": "3b17c4c04d4eaa9b1b6f160f781555b2bd1aa5fb5927c1e8a9bd4fbb46e00f00"
     },
     {
       "path": "tests/ValleyLedger.CoreTests/OpenKeyChecks.cs",

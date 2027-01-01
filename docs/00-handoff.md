@@ -8,7 +8,7 @@
 - **选箱卡片**：去掉 96px 适配结果硬上限，按 `Fit` 后实际字宽绘制并留 10px 间距，元数据先省略；预览以“种类：”开头，地图详情写“箱内 N 种 · 占 X 格（品质合并预览）”，区分种类与槽位口径。
 - **来源条与空箱面板**：来源条剩余宽度 <140px 不绘制，`chipW` 按可用宽度钳制，箭头保持在信息区内；实机检查明确断言每箱计数（初始 `×950/×30/×40`，调整后 `×999/×51/×40`）。空箱面板几何提取为 `Core/BoxEmptyGeometry`：全高布局条件为面板高 ≥150px 且宽 ≥300px，面板始终在列表矩形内（修复 800×480 逻辑几何下 64px 高列表里的越界面板），按钮先收缩而标题保留可达宽度；Core 新增 64–166px 全高度、窄宽度、紧凑最小视口与最小标准窗口的几何检查。无匹配文案改用 `Fit`；标准布局逐箱/汇总偏移常量集中；提示气泡保持原 560px 换行与视口夹取。
 - **重新验证**：Core 133/133（新增 1 项空箱面板几何测试，含大量高度/宽度断言）、GameAdapter 18/18、NativeSync 33/33、知识 85 项、桥接 4/4；隔离单人实机 78 项、双进程 localhost 主机 8 项/客机 26 项、UI 审查 30 个状态全部通过；新 DLL 哈希 `43453809…`。README 六张预览图已用 0.2.2 实机捕获重新生成；`ui-audit-0.2.2.json`、新的 `box-workspace-runtime.json`/`box-workspace-localhost.json` 记录同一 DLL 与 23 文件源码哈希。800×480 仍只有 Core 几何测试、无实机截图；不同电脑、并发、断线重连、存读档中取放、物理键鼠/输入法仍未测。
-- **分发**：0.2.2 ZIP 将在干净源码提交上构建后记录最终大小、SHA-256、BUILD-INFO 与 `distribution-0.2.2.json`，随后发布 `v0.2.2` Release。
+- **分发**：从干净提交 `1aa5d33` 构建 `ValleyLedger-0.2.2-zh-CN.zip`：**1,502,422 字节**，SHA-256 `61041ff0534e38dd59809acdeefe537af6d5737b7d1b082702c79c43138a1821`。ZIP 白名单 15 个条目、逐文件哈希、BUILD-INFO 与生产 reader 通过；`sourceTreeDirty=false`、`localMultiplayerSourcesMatch=true`，包内 DLL `43453809…` 与单人 78 项、双进程 8/26 项、30 状态 UI 审查及 README 截图所用 DLL 相同；ZIP 自身未另行解压安装/启动。离线百科仍为 1,901 条，知识数据 SHA-256 `14f75f93…`。见 [分发证据](evidence/distribution-0.2.2.json) 与 `downloads/ValleyLedger-0.2.2-zh-CN.zip`；Release `v0.2.2` 见 https://github.com/4evour/Valley-Ledger/releases/tag/v0.2.2。
 
 ## 2027-01-01：0.2.1 全界面实机审查与排版修复（UI-01、INV-07、REL-01）
 

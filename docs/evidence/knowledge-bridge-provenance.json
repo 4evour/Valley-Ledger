@@ -165,7 +165,7 @@
     },
     {
       "path": "tests/ValleyLedger.CoreTests/LayoutChecks.cs",
-      "sha256": "941e51700657ac7224473e4d92a64955f20aaa669b5ab40d4b47dab95c77ade1"
+      "sha256": "3b17c4c04d4eaa9b1b6f160f781555b2bd1aa5fb5927c1e8a9bd4fbb46e00f00"
     },
     {
       "path": "tests/ValleyLedger.CoreTests/OpenKeyChecks.cs",

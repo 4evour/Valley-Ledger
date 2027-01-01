@@ -5,27 +5,27 @@
   "failures": 0,
   "checks": [
     {
-      "expectedExitCode": 0,
+      "actualExitCode": 0,
       "name": "valid",
-      "actualExitCode": 0,
-      "passed": true
-    },
-    {
       "expectedExitCode": 0,
-      "name": "conflict",
+      "passed": true
+    },
+    {
       "actualExitCode": 0,
+      "name": "conflict",
+      "expectedExitCode": 0,
       "passed": true
     },
     {
-      "expectedExitCode": 2,
+      "actualExitCode": 2,
       "name": "unreviewed",
-      "actualExitCode": 2,
+      "expectedExitCode": 2,
       "passed": true
     },
     {
-      "expectedExitCode": 2,
-      "name": "missing-column",
       "actualExitCode": 2,
+      "name": "missing-column",
+      "expectedExitCode": 2,
       "passed": true
     }
   ],

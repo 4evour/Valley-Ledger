@@ -1,10 +1,10 @@
 {
   "suite": "ValleyLedger.CoreTests",
   "evidenceScope": "game-independent core only; not game adapter or multiplayer validation",
-  "total": 132,
+  "total": 133,
   "failures": 0,
   "randomMoves": 640000,
-  "durationMilliseconds": 14396,
+  "durationMilliseconds": 13352,
   "checks": [
     {
       "name": "empty source and null slot are no-ops",
@@ -598,6 +598,11 @@
     },
     {
       "name": "compact reading expands the article area and hides transfer controls",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "empty box panel keeps its button and text inside the panel across height and width thresholds",
       "passed": true,
       "error": null
     },

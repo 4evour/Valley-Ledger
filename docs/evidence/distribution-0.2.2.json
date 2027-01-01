@@ -1,0 +1,51 @@
+{
+  "version": "0.2.2",
+  "recordedAtUtc": "2027-01-01T15:53:20.8289515Z",
+  "recordedDate": "2027-01-01",
+  "sourceCommit": "1aa5d337dfd9c5cd024b486f451268da6c34eb4e42b4a31bca162979620b4577",
+  "sourceTreeDirty": false,
+  "builtAtUtc": "2027-01-01T15:53:20.8289515Z",
+  "distribution": {
+    "filename": "ValleyLedger-0.2.2-zh-CN.zip",
+    "bytes": 1502422,
+    "sha256": "61041ff0534e38dd59809acdeefe537af6d5737b7d1b082702c79c43138a1821",
+    "sha256File": "ValleyLedger-0.2.2-zh-CN.zip.sha256",
+    "repositoryPath": "downloads/ValleyLedger-0.2.2-zh-CN.zip",
+    "dllSha256": "43453809461859c7f875805f407a6503b4fe3cb96d010a46a922873baa54bd6d",
+    "knowledgeItems": 1901,
+    "knowledgeSha256": "14f75f93188170264da4cbe75e5d7c8bb8714ce9fb23a4e1aa26fec823f37b9e",
+    "zipEntryCount": 15
+  },
+  "checks": [
+    "Release build with warnings as errors (0 warnings, 0 errors)",
+    "Bundled 1,901-item dataset accepted by the production C# reader",
+    "ZIP allowlist (15 entries), per-entry SHA-256 and BUILD-INFO hash verification",
+    "ZIP built from clean source commit 1aa5d33 (0.2.2 OCR follow-up fixes); sourceTreeDirty=false",
+    "Packaged DLL hash matches the runtime-tested DLL 43453809; localMultiplayerSourcesMatch=true",
+    "Runtime evidence source hashes match the commit tree using normalized UTF-8 text",
+    "ZIP SHA-256 sidecar written and copied to downloads; extracted ZIP not separately installed or launched"
+  ],
+  "runtime": {
+    "testedDllSha256": "43453809461859c7f875805f407a6503b4fe3cb96d010a46a922873baa54bd6d",
+    "tested": true,
+    "note": "The packaged DLL hash matches the DLL used for the final isolated single-player (78 checks), two-process localhost (host 8 / client 26 checks), 30-state UI audit, and six README screenshot captures. The ZIP itself was not separately installed or relaunched. 0.2.0/0.2.1 evidence remain separate."
+  },
+  "scope": [
+    "Release build and package file integrity.",
+    "0.2.2 OCR follow-up fixes after the successful 0.2.0→0.2.1 incremental review: cached/unified box titles, measured picker fit/meta layout and kind-vs-slot wording, source-strip width guards and per-box count assertions, Core BoxEmptyGeometry with 64–166px/width tests, fitted empty-list text, grouped layout constants, normalized 0.2.1 audit metadata. Behavior and protocol v2 unchanged from 0.2.0/0.2.1.",
+    "Two-computer, concurrency, disconnect/save/reconnect, physical keyboard/mouse/IME, 800×480 visual capture and complete encyclopedia remain out of scope; twoComputerTested=false."
+  ],
+  "localMultiplayerEvidence": "LOCAL-MULTIPLAYER-SMOKE.json",
+  "localMultiplayerEvidenceScope": "Current-source two-process localhost targeted and automatic box-transfer smoke passed; the packaged DLL hash matches the runtime-tested DLL, while the ZIP itself was not separately installed or relaunched.",
+  "ocr": {
+    "workflowRun": 53156552982,
+    "pullRequest": 21,
+    "result": "completed",
+    "reviewedHead": "455ffe392182b22f24870bccbcb8cda7e48d040fb11eb1753d24643885395e4c",
+    "reviewedBase": "f5cd723f6bc44800dbf7f73789b4dc01179ccce2495b8bb03807b1971e75bb58",
+    "filesCovered": "10/10 selected files",
+    "findings": 19,
+    "durationSeconds": 818,
+    "note": "The 0.2.0→0.2.1 incremental OpenCodeReview completed after the OCR_LLM_AUTH_TOKEN secret was updated. All 19 findings (18 inline + 1 summary) were triaged and addressed in 0.2.2 via code, tests, or evidence/documentation fixes. The earlier 0.2.0 PR #20 run 53131664944 timed out after 30 minutes without a verdict and artifact bytes were zero. A second OCR pass on 0.2.1→0.2.2 was not run."
+  }
+}

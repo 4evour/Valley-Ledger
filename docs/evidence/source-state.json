@@ -150,7 +150,7 @@
     },
     {
       "path": "src/ValleyLedger/Core/CompactMenuLayout.cs",
-      "sha256": "3007c9b7922d3a583cd36f6b674c7e017cc99cca17de31e8bdb854d57833dd8a"
+      "sha256": "23e4b37172e13702768b23c7c8d2886acd16b76d3b1d2c2558e4363fb028230f"
     },
     {
       "path": "src/ValleyLedger/Core/CreativeGate.cs",
@@ -198,7 +198,7 @@
     },
     {
       "path": "src/ValleyLedger/manifest.json",
-      "sha256": "0281a0a16e778c203e728cbf9219e67e2c9df52c9511474dce440d8e407e5ac4"
+      "sha256": "4eedb8fe68a896902e56c2a452d1f79eb2afe3eaaf8700176a66a98cd32541fe"
     },
     {
       "path": "src/ValleyLedger/ModEntry.cs",
@@ -258,7 +258,7 @@
     },
     {
       "path": "src/ValleyLedger/UI/LedgerMenu.Boxes.cs",
-      "sha256": "ace07fc42e00074ca1b13934f31eb1e4c7fb68d16036ec5c11fa9cbfd3b4bc97"
+      "sha256": "76c1ce8ca67cce0bfd69a9315032aafc47ec48a5fe197897ad148edae625ff38"
     },
     {
       "path": "src/ValleyLedger/UI/LedgerMenu.Calendar.cs",
@@ -266,7 +266,7 @@
     },
     {
       "path": "src/ValleyLedger/UI/LedgerMenu.cs",
-      "sha256": "260288223266b84671bb78f6f84fadfe70357d2dc2ad4abd7f4d918d9a3caebe"
+      "sha256": "c1efca73ed056aaac2523188f581216ca578de32cc6311bd51d39492f2e8ad27"
     },
     {
       "path": "src/ValleyLedger/UI/LedgerMenu.Options.cs",
@@ -278,7 +278,7 @@
     },
     {
       "path": "src/ValleyLedger/ValleyLedger.csproj",
-      "sha256": "f0d0aceb9b9ff56f63e161f77a162bf043137f5c0613faacb707d8cd40fec2ad"
+      "sha256": "4f3d8214fdd9a967e15156d002630b42bc508e090f674c8f7ed1a71719807ef2"
     },
     {
       "path": "tests/knowledge/test_collections.py",
@@ -338,7 +338,7 @@
     },
     {
       "path": "tests/ValleyLedger.CoreTests/LayoutChecks.cs",
-      "sha256": "941e51700657ac7224473e4d92a64955f20aaa669b5ab40d4b47dab95c77ade1"
+      "sha256": "3b17c4c04d4eaa9b1b6f160f781555b2bd1aa5fb5927c1e8a9bd4fbb46e00f00"
     },
     {
       "path": "tests/ValleyLedger.CoreTests/OpenKeyChecks.cs",
