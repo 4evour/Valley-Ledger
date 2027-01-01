@@ -238,3 +238,65 @@ internal sealed class CompactMenuLayout
             new LayoutRect(panelX + panelWidth - 132, panelY + panelHeight - 62, 112, 48), choices);
     }
 }
+
+/// <summary>Integer geometry for the per-box "no box opened" panel and its open button.</summary>
+internal readonly record struct BoxEmptyLayout(
+    LayoutRect Panel,
+    LayoutRect Button,
+    bool Horizontal,
+    int TitleX,
+    int TitleY,
+    int TitleMaxWidth,
+    int SubtitleX,
+    int SubtitleY,
+    int SubtitleMaxWidth);
+
+/// <summary>
+/// Shared by the menu and the core layout checks. Full layout needs a panel at least 150px high
+/// and 300px wide; otherwise the title and the open button share one row and the button shrinks
+/// before the title is reduced to an ellipsis. Button and text placement are always derived from
+/// the same panel rectangle so no height between 64px and 166px can push the button outside it.
+/// </summary>
+internal static class BoxEmptyGeometry
+{
+    public const int PanelInsetX = 8, PanelInsetY = 12, PanelVerticalReserve = 24;
+    public const int MinimumPanelHeight = 64, MaximumPanelHeight = 166;
+    public const int FullMinimumPanelHeight = 150, FullMinimumPanelWidth = 300;
+    public const int FullTitleTop = 16, FullSubtitleTop = 50, FullButtonTop = 96;
+    public const int FullButtonWidth = 168, FullButtonHeight = 44;
+    public const int CompactButtonWidth = 140, CompactButtonHeight = 38, MinimumCompactButtonWidth = 96;
+    public const int ButtonRightInset = 12, TextInset = 12, TitleGap = 8, MinimumTitleWidth = 130;
+
+    public static BoxEmptyLayout Compute(LayoutRect listRect, bool compactWindow)
+    {
+        int panelWidth = Math.Max(1, listRect.Width - PanelInsetX * 2);
+        int panelHeight = Math.Min(MaximumPanelHeight, Math.Max(MinimumPanelHeight, listRect.Height - PanelVerticalReserve));
+        // The minimum compact list is only one 64px row tall. Never let the 64px panel minimum
+        // push the panel past the list rectangle; normal heights keep the original 12px inset.
+        if (panelHeight > listRect.Height) panelHeight = Math.Max(1, listRect.Height);
+        int panelY = listRect.Y + Math.Min(PanelInsetY, Math.Max(0, listRect.Height - panelHeight));
+        var panel = new LayoutRect(listRect.X + PanelInsetX, panelY, panelWidth, panelHeight);
+        bool horizontal = panelHeight < FullMinimumPanelHeight || panelWidth < FullMinimumPanelWidth;
+        int buttonWidth = compactWindow ? CompactButtonWidth : FullButtonWidth;
+        int buttonHeight = compactWindow ? CompactButtonHeight : FullButtonHeight;
+        if (!horizontal)
+        {
+            int buttonY = Math.Min(panel.Y + FullButtonTop, Math.Max(panel.Y, panel.Bottom - buttonHeight));
+            var button = new LayoutRect(panel.X + (panel.Width - buttonWidth) / 2, buttonY, buttonWidth, buttonHeight);
+            return new BoxEmptyLayout(panel, button, false,
+                panel.X + TextInset, panel.Y + FullTitleTop, Math.Max(1, panel.Width - TextInset * 2),
+                panel.X + TextInset, panel.Y + FullSubtitleTop, Math.Max(1, panel.Width - TextInset * 2));
+        }
+
+        int maxButtonWidth = panelWidth - (TextInset + TitleGap + ButtonRightInset + MinimumTitleWidth);
+        int resolvedWidth = Math.Min(buttonWidth, Math.Max(MinimumCompactButtonWidth, maxButtonWidth));
+        resolvedWidth = Math.Max(1, Math.Min(resolvedWidth, Math.Max(1, panelWidth - ButtonRightInset * 2)));
+        int horizontalButtonY = Math.Clamp(panel.Y + (panel.Height - buttonHeight) / 2,
+            panel.Y, Math.Max(panel.Y, panel.Bottom - buttonHeight));
+        var horizontalButton = new LayoutRect(panel.Right - ButtonRightInset - resolvedWidth, horizontalButtonY,
+            resolvedWidth, buttonHeight);
+        int titleX = panel.X + TextInset;
+        int titleMaxWidth = Math.Max(1, horizontalButton.X - titleX - TitleGap);
+        return new BoxEmptyLayout(panel, horizontalButton, true, titleX, panel.Y, titleMaxWidth, 0, 0, 0);
+    }
+}

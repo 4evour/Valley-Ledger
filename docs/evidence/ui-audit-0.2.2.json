@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "version": "0.2.2",
+  "recordedAt": "2027-01-01T23:44:21+08:00",
+  "requirementIds": [
+    "UI-01",
+    "INV-07"
+  ],
+  "feature": "Comprehensive real-runtime UI audit after OCR follow-up fixes for 0.2.1 findings",
+  "gameVersion": "1.6.15.24356",
+  "smapiVersion": "4.5.2",
+  "language": "zh",
+  "testedDllSha256": "43453809461859c7f875805f407a6503b4fe3cb96d010a46a922873baa54bd6d",
+  "sourceSha256": {
+    "src/ValleyLedger/manifest.json": "4eedb8fe68a896902e56c2a452d1f79eb2afe3eaaf8700176a66a98cd32541fe",
+    "src/ValleyLedger/ValleyLedger.csproj": "4f3d8214fdd9a967e15156d002630b42bc508e090f674c8f7ed1a71719807ef2",
+    "src/ValleyLedger/Core/BoxDirectory.cs": "1eed2525b3164f8af116e64a5288c8aa9b4c261d1de0c8f449f0c72b75e15bc7",
+    "src/ValleyLedger/Core/PeerTransferProtocol.cs": "04a3bd76017683504911e5b84810a56f6d41ff94d562f6eb9eca34ab86e0b02b",
+    "src/ValleyLedger/Core/PeerTransferClient.cs": "af8269bb52c93ff37422c0c23eabfc6d4eadedf3c3bb558de2c64df179e367d0",
+    "src/ValleyLedger/Core/TransferNarrative.cs": "b2273c38b353aa70fe962b78c242b5edc57d082133d11dd6c5f5f3c4089555e1",
+    "src/ValleyLedger/Core/TransferBatch.cs": "fbe93289a0df8405c4a7ff475fc4aa1aa9d7fa6859a263bd1b6553ccd53f94c3",
+    "src/ValleyLedger/Core/CreativeGate.cs": "994fed6e79a9f345fe09f57eafd227962506d9a9ab8d13aad3a4026369b2cfd0",
+    "src/ValleyLedger/Core/Transfer.cs": "2f36c0550da517d2472b054d6268e18e80c9885c5b2643822a7d4de3f5b40548",
+    "src/ValleyLedger/Core/CompactMenuLayout.cs": "23e4b37172e13702768b23c7c8d2886acd16b76d3b1d2c2558e4363fb028230f",
+    "src/ValleyLedger/Runtime/LedgerSession.cs": "cabfb67ad2d7185fa7d313563e531d864c4bfb28eaab5bc8d1b901f937ccf259",
+    "src/ValleyLedger/Runtime/LedgerSession.Boxes.cs": "42ee035d1e32d8c7b38b1921de703836bd83ca883c6278c6160bce5c176e7ec3",
+    "src/ValleyLedger/Runtime/PeerTransferRuntime.cs": "777e7de81246bf73264d21a51f9a6cddd3609704b4c4f63808b8100fa318018e",
+    "src/ValleyLedger/Storage/WorldStorage.cs": "1bd3edc07450125d930d9920947239cec3d86c7f94a956d2974dadb08eace652",
+    "src/ValleyLedger/Storage/NativeChestContainer.cs": "7beed9f21fd670a1c4211c7e4c6fdc67cb26170ea05febca35b5d30252c6e3cc",
+    "src/ValleyLedger/Storage/NativePeerTransfer.cs": "1337d19d93f82a1b6486ca28c7d27edf4aaa31133e756d8c3fce6c0e1b5255fc",
+    "src/ValleyLedger/Storage/NativeInventorySync.cs": "009103ff2087f10c94e598fcc12dc24495daebe366b03d75b46df1a2612333b6",
+    "src/ValleyLedger/Storage/GameStacks.cs": "b147b8f978c50bb967acd82d9560e254d3686ac11d6ca6214c7b36c9ee30ea8c",
+    "src/ValleyLedger/Runtime/PeerInventoryGuard.cs": "1315f081ff563ce0f6514ebd0d5a353f381918ffab7fb585276fc17fc37db5c0",
+    "src/ValleyLedger/UI/LedgerMenu.cs": "c1efca73ed056aaac2523188f581216ca578de32cc6311bd51d39492f2e8ad27",
+    "src/ValleyLedger/UI/LedgerMenu.Boxes.cs": "76c1ce8ca67cce0bfd69a9315032aafc47ec48a5fe197897ad148edae625ff38",
+    "src/ValleyLedger/UI/LedgerMenu.Presentation.cs": "6cfbb0144d100e992eba20bbdebeee17e13c80ef20c535526800e3e4ffa9877f",
+    "src/ValleyLedger/UI/LedgerMenu.Options.cs": "46cfd24f21c9655d1cb441a62d1034d388b29923a98063ce875221e4f9f95f40"
+  },
+  "sourceHashNormalization": "UTF-8 text without BOM; CRLF normalized to LF (same convention as test provenance)",
+  "scope": "Isolated muted game/SMAPI process with redirected save/AppData paths, original synthetic chest fixtures and programmatic native menu interactions. Captures are real runtime UI frames; no physical keyboard/mouse or two-computer session.",
+  "testedSizes": [
+    "1440x900 standard",
+    "1280x720 compact",
+    "1148x728 minimum standard (menu 1100x680)"
+  ],
+  "statesCaptured": 30,
+  "screenshotsLocalIgnored": [
+    "audit-01-summary-sources-ui.png",
+    "audit-02-category-panel-ui.png",
+    "audit-03-encyclopedia-ui.png",
+    "audit-04-encyclopedia-reading-ui.png",
+    "audit-05-boxes-empty-ui.png",
+    "audit-06-picker-default-ui.png",
+    "audit-07-picker-fits-ui.png",
+    "audit-08-picker-page2-ui.png",
+    "audit-09-boxes-five-tabs-ui.png",
+    "audit-10-boxes-empty-chest-ui.png",
+    "audit-11-boxes-no-match-ui.png",
+    "audit-12-summary-no-match-ui.png",
+    "audit-13-options-settings-ui.png",
+    "audit-14-options-help-ui.png",
+    "audit-15-compact-summary-list-ui.png",
+    "audit-16-compact-category-ui.png",
+    "audit-17-compact-detail-ui.png",
+    "audit-18-compact-reading-ui.png",
+    "audit-19-compact-boxes-list-ui.png",
+    "audit-20-compact-picker-default-ui.png",
+    "audit-21-compact-picker-selected-ui.png",
+    "audit-22-compact-boxes-detail-ui.png",
+    "audit-23-min-window-boxes-ui.png",
+    "audit-24-min-window-summary-ui.png",
+    "audit-25-min-window-picker-ui.png",
+    "audit-26-compact-options-settings-ui.png",
+    "audit-27-compact-options-help-ui.png",
+    "audit-28-ui-scale-summary-ui.png",
+    "audit-29-ui-scale-detail-ui.png",
+    "audit-30-ui-scale-picker-ui.png"
+  ],
+  "screenshotsRepoNote": "Raw captures are in ignored work/runtime-ui-audit-20270101/screenshots (not committed). Committed previews are listed in publishedPreviews under docs/images.",
+  "statesCovered": [
+    "default cross-box summary with source strip (3 and 7 sources)",
+    "category panel",
+    "encyclopedia search/result",
+    "expanded reading",
+    "per-box empty state",
+    "chest picker default/selected/only-fit/page 2",
+    "box tabs with overflow arrows",
+    "empty chest",
+    "no-match search (summary and boxes)",
+    "settings",
+    "help text",
+    "compact summary list",
+    "compact category panel",
+    "compact summary detail and reading",
+    "compact box workspace",
+    "compact picker and selected preview",
+    "compact bins detail",
+    "minimum standard window box workspace, summary and picker",
+    "high UI-scale re-layout probe (1707x1067 canvas, not minimum-window evidence)"
+  ],
+  "followUpFixesVerified": [
+    "Per-box title lookup is cached per session revision; no per-tab, per-frame full box-list scan or per-frame source duplicate scan.",
+    "Tabs, picker cards, picker footer, map title and detail headings share BoxTabTitle; unique boxes use the same short title in the tabs and picker states.",
+    "Picker decision text is measured after Fit, no longer capped at 96px, and has a 10px gap from metadata; metadata yields first when narrow.",
+    "Picker wording separates item kinds from slots: cards label previews as 种类 and the map shows kinds and occupied slots explicitly (quality-merged preview).",
+    "Source strip names and per-box counts remain separate; chip width is bounded by available width and arrows fit; duplicate descriptors are resolved once per revision. Single-player runtime asserts ×950/×30/×40 initially and ×999/×51/×40 after transfers.",
+    "Empty-box panel geometry comes from shared Core BoxEmptyGeometry: full layout requires at least 150px height and 300px width; the panel stays inside a single-row 64px compact list (800x480 geometry), and the button shrinks before the title.",
+    "Empty-list text is width-fitted in standard and compact lists; standard layout spacing constants are grouped; tooltip keeps its viewport-clamped 560px wrap.",
+    "README previews were regenerated from this 0.2.2 runtime capture; no visible overflow or new text overlap was observed in the 30-state contact sheet."
+  ],
+  "checks": [
+    {
+      "name": "isolated saves",
+      "passed": true
+    },
+    {
+      "name": "nine fixture boxes",
+      "passed": true
+    },
+    {
+      "name": "ledger menu opened",
+      "passed": true
+    },
+    {
+      "name": "compact layout at 1280x720",
+      "passed": true
+    },
+    {
+      "name": "compact layout for options audit",
+      "passed": true
+    }
+  ],
+  "result": "passed",
+  "harnessBoundary": "Isolated muted game/SMAPI process with redirected save/AppData paths; original synthetic chest fixtures; programmatic menu state/callbacks; screenshots are from the actual runtime UI render target.",
+  "doesNotProve": [
+    "physical keyboard/mouse or IME input",
+    "minimum 800x480 logical-window visual capture (geometry is covered by Core layout tests)",
+    "high UI-scale probe used a 1707x1067 canvas and is not minimum-window evidence",
+    "multiplayer behavior in this audit",
+    "full encyclopedia content completeness or stable-final acceptance"
+  ],
+  "publishedPreviews": [
+    "docs/images/box-summary-preview.png",
+    "docs/images/box-partial-preview.png",
+    "docs/images/box-picker-preview.png",
+    "docs/images/box-tabs-preview.png",
+    "docs/images/box-compact-preview.png",
+    "docs/images/encyclopedia-preview.png"
+  ],
+  "note": "Raw audit captures are kept in ignored work/runtime-ui-audit-20270101/screenshots (not committed in this repository); published README previews are flattened/cropped from the final 0.2.2 captures and committed as docs/images/*.png. The high-scale probe changed the canvas to 1707x1067 and was not a 800x480 logical capture. sourceSha256 covers the same 23 source/project files as the runtime and localhost evidence for this tested DLL. The earlier 0.2.1 evidence file was also normalized in this release to use the full game build number, the same 23-file source list and an explicit screenshotsLocalIgnored field; no test result or screenshot from 0.2.1 was rewritten."
+}

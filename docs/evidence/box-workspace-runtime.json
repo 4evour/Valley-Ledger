@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "version": "0.2.1",
-  "recordedAt": "2027-01-01T13:46:26+00:00",
+  "version": "0.2.2",
+  "recordedAt": "2027-01-01T23:42:11+08:00",
   "requirementIds": [
     "INV-07",
     "INV-04",
     "UI-01",
     "INV-03"
   ],
-  "feature": "Cross-box summary default with per-box workspaces, source strip, original-map picker and independent per-box transfers after UI readability polish",
+  "feature": "Cross-box summary default with per-box workspaces, source strip, original-map picker and independent per-box transfers after OCR follow-up fixes",
   "gameVersion": "1.6.15.24356",
   "smapiVersion": "4.5.2",
   "language": "zh",
-  "testedDllSha256": "f5dc17eebd0451995e68d0f69811446a4e8548940f27193c332b0ae8b42f30c2",
+  "testedDllSha256": "43453809461859c7f875805f407a6503b4fe3cb96d010a46a922873baa54bd6d",
   "sourceSha256": {
-    "src/ValleyLedger/manifest.json": "0281a0a16e778c203e728cbf9219e67e2c9df52c9511474dce440d8e407e5ac4",
-    "src/ValleyLedger/ValleyLedger.csproj": "f0d0aceb9b9ff56f63e161f77a162bf043137f5c0613faacb707d8cd40fec2ad",
+    "src/ValleyLedger/manifest.json": "4eedb8fe68a896902e56c2a452d1f79eb2afe3eaaf8700176a66a98cd32541fe",
+    "src/ValleyLedger/ValleyLedger.csproj": "4f3d8214fdd9a967e15156d002630b42bc508e090f674c8f7ed1a71719807ef2",
     "src/ValleyLedger/Core/BoxDirectory.cs": "1eed2525b3164f8af116e64a5288c8aa9b4c261d1de0c8f449f0c72b75e15bc7",
     "src/ValleyLedger/Core/PeerTransferProtocol.cs": "04a3bd76017683504911e5b84810a56f6d41ff94d562f6eb9eca34ab86e0b02b",
     "src/ValleyLedger/Core/PeerTransferClient.cs": "af8269bb52c93ff37422c0c23eabfc6d4eadedf3c3bb558de2c64df179e367d0",
@@ -23,7 +23,7 @@
     "src/ValleyLedger/Core/TransferBatch.cs": "fbe93289a0df8405c4a7ff475fc4aa1aa9d7fa6859a263bd1b6553ccd53f94c3",
     "src/ValleyLedger/Core/CreativeGate.cs": "994fed6e79a9f345fe09f57eafd227962506d9a9ab8d13aad3a4026369b2cfd0",
     "src/ValleyLedger/Core/Transfer.cs": "2f36c0550da517d2472b054d6268e18e80c9885c5b2643822a7d4de3f5b40548",
-    "src/ValleyLedger/Core/CompactMenuLayout.cs": "3007c9b7922d3a583cd36f6b674c7e017cc99cca17de31e8bdb854d57833dd8a",
+    "src/ValleyLedger/Core/CompactMenuLayout.cs": "23e4b37172e13702768b23c7c8d2886acd16b76d3b1d2c2558e4363fb028230f",
     "src/ValleyLedger/Runtime/LedgerSession.cs": "cabfb67ad2d7185fa7d313563e531d864c4bfb28eaab5bc8d1b901f937ccf259",
     "src/ValleyLedger/Runtime/LedgerSession.Boxes.cs": "42ee035d1e32d8c7b38b1921de703836bd83ca883c6278c6160bce5c176e7ec3",
     "src/ValleyLedger/Runtime/PeerTransferRuntime.cs": "777e7de81246bf73264d21a51f9a6cddd3609704b4c4f63808b8100fa318018e",
@@ -33,8 +33,8 @@
     "src/ValleyLedger/Storage/NativeInventorySync.cs": "009103ff2087f10c94e598fcc12dc24495daebe366b03d75b46df1a2612333b6",
     "src/ValleyLedger/Storage/GameStacks.cs": "b147b8f978c50bb967acd82d9560e254d3686ac11d6ca6214c7b36c9ee30ea8c",
     "src/ValleyLedger/Runtime/PeerInventoryGuard.cs": "1315f081ff563ce0f6514ebd0d5a353f381918ffab7fb585276fc17fc37db5c0",
-    "src/ValleyLedger/UI/LedgerMenu.cs": "260288223266b84671bb78f6f84fadfe70357d2dc2ad4abd7f4d918d9a3caebe",
-    "src/ValleyLedger/UI/LedgerMenu.Boxes.cs": "ace07fc42e00074ca1b13934f31eb1e4c7fb68d16036ec5c11fa9cbfd3b4bc97",
+    "src/ValleyLedger/UI/LedgerMenu.cs": "c1efca73ed056aaac2523188f581216ca578de32cc6311bd51d39492f2e8ad27",
+    "src/ValleyLedger/UI/LedgerMenu.Boxes.cs": "76c1ce8ca67cce0bfd69a9315032aafc47ec48a5fe197897ad148edae625ff38",
     "src/ValleyLedger/UI/LedgerMenu.Presentation.cs": "6cfbb0144d100e992eba20bbdebeee17e13c80ef20c535526800e3e4ffa9877f",
     "src/ValleyLedger/UI/LedgerMenu.Options.cs": "46cfd24f21c9655d1cb441a62d1034d388b29923a98063ce875221e4f9f95f40"
   },
@@ -43,7 +43,7 @@
   "state": "passed",
   "stage": 31,
   "ticks": 552,
-  "draws": 271,
+  "draws": 272,
   "harnessBoundary": "Isolated local single-player runtime harness; save/AppData paths redirected; test-process audio forced to zero. New world and original synthetic chests. Native menu receives programmatic callbacks, not physical keyboard/mouse; no multiplayer/host-client transport proof. Not a distributable harness.",
   "doesNotProve": [
     "physical keyboard/mouse or IME",
@@ -101,7 +101,7 @@
       "passed": true
     },
     {
-      "name": "summary source strip lists every box that contains wood: 蓝色木箱 | 原木色木箱 | 绿色大木箱",
+      "name": "summary source strip lists every matching box and its per-box wood count: 蓝色木箱 ×950 | 原木色木箱 ×30 | 绿色大木箱 ×40",
       "passed": true
     },
     {
@@ -281,7 +281,7 @@
       "passed": true
     },
     {
-      "name": "summary source strip reflects each box's updated counts: 蓝色木箱 | 原木色木箱 | 绿色大木箱",
+      "name": "summary source strip reflects each box's updated per-box counts: 蓝色木箱 ×999 | 原木色木箱 ×51 | 绿色大木箱 ×40",
       "passed": true
     },
     {

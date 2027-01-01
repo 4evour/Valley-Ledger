@@ -229,6 +229,102 @@ internal static class LayoutChecks
             }
         });
 
+        test("empty box panel keeps its button and text inside the panel across height and width thresholds", () =>
+        {
+            LayoutRect TitleBand(BoxEmptyLayout item) => item.Horizontal
+                ? new LayoutRect(item.TitleX, item.Panel.Y, item.TitleMaxWidth, item.Panel.Height)
+                : new LayoutRect(item.TitleX, item.TitleY, item.TitleMaxWidth, Math.Max(0, item.Button.Y - item.TitleY));
+
+            for (int panelHeight = BoxEmptyGeometry.MinimumPanelHeight; panelHeight <= BoxEmptyGeometry.MaximumPanelHeight; panelHeight++)
+            {
+                var listRect = new LayoutRect(40, 60, 320, panelHeight + 24);
+                BoxEmptyLayout empty = BoxEmptyGeometry.Compute(listRect, compactWindow: false);
+                check(empty.Panel.Height == panelHeight, $"height {panelHeight}: panel height mismatch");
+                check(empty.Horizontal == (panelHeight < BoxEmptyGeometry.FullMinimumPanelHeight),
+                    $"height {panelHeight}: wrong layout branch");
+                RequireInside(empty.Button, empty.Panel.X, empty.Panel.Y, empty.Panel.Width, empty.Panel.Height, check,
+                    $"height {panelHeight} button");
+                check(empty.TitleMaxWidth > 0, $"height {panelHeight}: title lost its width");
+                if (empty.Horizontal)
+                {
+                    check(!TitleBand(empty).Intersects(empty.Button), $"height {panelHeight}: title overlaps the open button");
+                    check(empty.Button.Width >= BoxEmptyGeometry.MinimumCompactButtonWidth,
+                        $"height {panelHeight}: compact button shrank below its minimum");
+                }
+                else
+                {
+                    check(empty.Button.Bottom <= empty.Panel.Bottom - 10,
+                        $"height {panelHeight}: full button is too close to or outside the panel bottom");
+                    check(empty.Button.Y == empty.Panel.Y + BoxEmptyGeometry.FullButtonTop,
+                        $"height {panelHeight}: full button moved from its fixed row");
+                    check(empty.SubtitleY > empty.TitleY && empty.SubtitleY + 24 <= empty.Button.Y,
+                        $"height {panelHeight}: subtitle overlaps the button");
+                }
+            }
+            check(!BoxEmptyGeometry.Compute(new LayoutRect(0, 0, 320, 150 + 24), false).Horizontal,
+                "150px panel should fit the full layout");
+            check(BoxEmptyGeometry.Compute(new LayoutRect(0, 0, 320, 149 + 24), false).Horizontal,
+                "149px panel should use the horizontal layout");
+
+            foreach (int panelWidth in new[] { 140, 180, 220, 260, 299, 300, 304, 400 })
+            {
+                var listRect = new LayoutRect(10, 20, panelWidth + 16, 190);
+                BoxEmptyLayout empty = BoxEmptyGeometry.Compute(listRect, compactWindow: true);
+                string label = $"width {panelWidth}";
+                check(empty.Panel.Width == panelWidth, $"{label}: panel width mismatch");
+                check(empty.Horizontal == (panelWidth < BoxEmptyGeometry.FullMinimumPanelWidth), $"{label}: wrong layout branch");
+                RequireInside(empty.Button, empty.Panel.X, empty.Panel.Y, empty.Panel.Width, empty.Panel.Height, check,
+                    $"{label} button");
+                check(empty.TitleMaxWidth > 0, $"{label}: title width collapsed");
+                check(!TitleBand(empty).Intersects(empty.Button), $"{label}: title overlaps the open button");
+                if (empty.Horizontal && panelWidth >= 258)
+                {
+                    check(empty.Horizontal && empty.Button.Width >= BoxEmptyGeometry.MinimumCompactButtonWidth,
+                        $"{label}: compact button should keep its readable minimum");
+                    check(empty.TitleMaxWidth >= BoxEmptyGeometry.MinimumTitleWidth,
+                        $"{label}: title should keep its readable width");
+                }
+                else if (!empty.Horizontal)
+                {
+                    check(empty.Button.Width == BoxEmptyGeometry.CompactButtonWidth,
+                        $"{label}: full layout in a compact window should keep the 140px button");
+                    check(empty.TitleMaxWidth == panelWidth - BoxEmptyGeometry.TextInset * 2,
+                        $"{label}: full layout should use the whole inner text width");
+                }
+            }
+
+            foreach (var viewport in new[] { (800, 480), (853, 480), (960, 540), (1024, 768), (1280, 720) })
+            {
+                var menu = MenuForViewport(viewport.Item1, viewport.Item2);
+                CompactMenuLayout layout = CompactMenuLayout.Create(0, 0, menu.Width, menu.Height, false, false);
+                check(layout.Usable, $"viewport {viewport.Item1}x{viewport.Item2}: compact list should be usable");
+                if (!layout.Usable) continue;
+                BoxEmptyLayout empty = BoxEmptyGeometry.Compute(layout.ListRect, compactWindow: true);
+                RequireInside(empty.Panel, layout.ListRect.X, layout.ListRect.Y, layout.ListRect.Width, layout.ListRect.Height, check,
+                    $"viewport {viewport.Item1}x{viewport.Item2} empty panel");
+                RequireInside(empty.Button, empty.Panel.X, empty.Panel.Y, empty.Panel.Width, empty.Panel.Height, check,
+                    $"viewport {viewport.Item1}x{viewport.Item2} empty button");
+                check(!TitleBand(empty).Intersects(empty.Button), $"viewport {viewport.Item1}x{viewport.Item2}: title overlaps empty button");
+                check(empty.TitleMaxWidth >= BoxEmptyGeometry.MinimumTitleWidth,
+                    $"viewport {viewport.Item1}x{viewport.Item2}: empty title column is too narrow");
+            }
+
+            foreach (var (width, height) in new[] { (1100, 680), (1100, 759), (1100, 760), (1280, 720), (1320, 920) })
+            {
+                int listWidth = ((int)(width * .37f) - 32) / 64 * 64;
+                int packRows = height < 760 ? 1 : 2;
+                int packY = height - (packRows == 1 ? 152 : 208);
+                var listRect = new LayoutRect(32, 224, listWidth, Math.Max(64, packY - 224 - 60));
+                BoxEmptyLayout empty = BoxEmptyGeometry.Compute(listRect, compactWindow: false);
+                string label = $"{width}x{height}";
+                check(!empty.Horizontal, $"{label}: minimum standard window should keep the full empty layout");
+                RequireInside(empty.Button, empty.Panel.X, empty.Panel.Y, empty.Panel.Width, empty.Panel.Height, check,
+                    $"{label} empty button");
+                check(empty.Button.Bottom <= empty.Panel.Bottom - 10, $"{label}: standard empty button is too close to the panel bottom");
+                check(empty.TitleMaxWidth >= 200 && empty.SubtitleMaxWidth >= 200, $"{label}: standard empty text should keep a wide column");
+            }
+        });
+
         test("menu wiring keeps compact input enabled and routes both compact views", () =>
         {
             string root = FindRepositoryRoot() ?? throw new InvalidOperationException("repository root containing LedgerMenu.cs was not found");

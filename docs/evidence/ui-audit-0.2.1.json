@@ -7,14 +7,30 @@
     "INV-07"
   ],
   "feature": "Comprehensive real-runtime UI audit and readability fixes after 0.2.0",
-  "gameVersion": "1.6.15",
+  "gameVersion": "1.6.15.24356",
   "smapiVersion": "4.5.2",
   "language": "zh",
   "testedDllSha256": "f5dc17eebd0451995e68d0f69811446a4e8548940f27193c332b0ae8b42f30c2",
   "sourceSha256": {
     "src/ValleyLedger/manifest.json": "0281a0a16e778c203e728cbf9219e67e2c9df52c9511474dce440d8e407e5ac4",
     "src/ValleyLedger/ValleyLedger.csproj": "f0d0aceb9b9ff56f63e161f77a162bf043137f5c0613faacb707d8cd40fec2ad",
+    "src/ValleyLedger/Core/BoxDirectory.cs": "1eed2525b3164f8af116e64a5288c8aa9b4c261d1de0c8f449f0c72b75e15bc7",
+    "src/ValleyLedger/Core/PeerTransferProtocol.cs": "04a3bd76017683504911e5b84810a56f6d41ff94d562f6eb9eca34ab86e0b02b",
+    "src/ValleyLedger/Core/PeerTransferClient.cs": "af8269bb52c93ff37422c0c23eabfc6d4eadedf3c3bb558de2c64df179e367d0",
+    "src/ValleyLedger/Core/TransferNarrative.cs": "b2273c38b353aa70fe962b78c242b5edc57d082133d11dd6c5f5f3c4089555e1",
+    "src/ValleyLedger/Core/TransferBatch.cs": "fbe93289a0df8405c4a7ff475fc4aa1aa9d7fa6859a263bd1b6553ccd53f94c3",
+    "src/ValleyLedger/Core/CreativeGate.cs": "994fed6e79a9f345fe09f57eafd227962506d9a9ab8d13aad3a4026369b2cfd0",
+    "src/ValleyLedger/Core/Transfer.cs": "2f36c0550da517d2472b054d6268e18e80c9885c5b2643822a7d4de3f5b40548",
     "src/ValleyLedger/Core/CompactMenuLayout.cs": "3007c9b7922d3a583cd36f6b674c7e017cc99cca17de31e8bdb854d57833dd8a",
+    "src/ValleyLedger/Runtime/LedgerSession.cs": "cabfb67ad2d7185fa7d313563e531d864c4bfb28eaab5bc8d1b901f937ccf259",
+    "src/ValleyLedger/Runtime/LedgerSession.Boxes.cs": "42ee035d1e32d8c7b38b1921de703836bd83ca883c6278c6160bce5c176e7ec3",
+    "src/ValleyLedger/Runtime/PeerTransferRuntime.cs": "777e7de81246bf73264d21a51f9a6cddd3609704b4c4f63808b8100fa318018e",
+    "src/ValleyLedger/Storage/WorldStorage.cs": "1bd3edc07450125d930d9920947239cec3d86c7f94a956d2974dadb08eace652",
+    "src/ValleyLedger/Storage/NativeChestContainer.cs": "7beed9f21fd670a1c4211c7e4c6fdc67cb26170ea05febca35b5d30252c6e3cc",
+    "src/ValleyLedger/Storage/NativePeerTransfer.cs": "1337d19d93f82a1b6486ca28c7d27edf4aaa31133e756d8c3fce6c0e1b5255fc",
+    "src/ValleyLedger/Storage/NativeInventorySync.cs": "009103ff2087f10c94e598fcc12dc24495daebe366b03d75b46df1a2612333b6",
+    "src/ValleyLedger/Storage/GameStacks.cs": "b147b8f978c50bb967acd82d9560e254d3686ac11d6ca6214c7b36c9ee30ea8c",
+    "src/ValleyLedger/Runtime/PeerInventoryGuard.cs": "1315f081ff563ce0f6514ebd0d5a353f381918ffab7fb585276fc17fc37db5c0",
     "src/ValleyLedger/UI/LedgerMenu.cs": "260288223266b84671bb78f6f84fadfe70357d2dc2ad4abd7f4d918d9a3caebe",
     "src/ValleyLedger/UI/LedgerMenu.Boxes.cs": "ace07fc42e00074ca1b13934f31eb1e4c7fb68d16036ec5c11fa9cbfd3b4bc97",
     "src/ValleyLedger/UI/LedgerMenu.Presentation.cs": "6cfbb0144d100e992eba20bbdebeee17e13c80ef20c535526800e3e4ffa9877f",
@@ -28,7 +44,7 @@
     "1148x728 minimum standard (menu 1100x680)"
   ],
   "statesCaptured": 30,
-  "screenshotsLocal": [
+  "screenshotsLocalIgnored": [
     "audit-01-summary-sources-ui.png",
     "audit-02-category-panel-ui.png",
     "audit-03-encyclopedia-ui.png",
@@ -60,6 +76,7 @@
     "audit-29-ui-scale-detail-ui.png",
     "audit-30-ui-scale-picker-ui.png"
   ],
+  "screenshotsRepoNote": "Raw captures are in ignored work/runtime-ui-audit-20270101/screenshots (not committed). Committed previews are listed in publishedPreviews under docs/images.",
   "statesCovered": [
     "default cross-box summary with source strip (3 and 7 sources)",
     "category panel",
@@ -125,7 +142,8 @@
     "physical keyboard/mouse or IME input",
     "minimum 800x480 logical-window visual capture (geometry is covered by Core layout tests)",
     "multiplayer behavior in this audit",
-    "full encyclopedia content completeness or stable-final acceptance"
+    "full encyclopedia content completeness or stable-final acceptance",
+    "high UI-scale probe used a 1707x1067 canvas and is not minimum-window evidence"
   ],
   "publishedPreviews": [
     "docs/images/box-summary-preview.png",
@@ -135,5 +153,5 @@
     "docs/images/box-compact-preview.png",
     "docs/images/encyclopedia-preview.png"
   ],
-  "note": "Raw audit captures are kept in ignored work/runtime-ui-audit-20270101/screenshots; published README previews are flattened/cropped from the final 0.2.1 captures and committed as docs/images/*.png. The high-scale probe changed the canvas to 1707x1067 and was not a 800x480 logical capture."
+  "note": "Raw audit captures are kept in ignored work/runtime-ui-audit-20270101/screenshots (not committed in this repository); published README previews are flattened/cropped from the final 0.2.1 captures and committed as docs/images/*.png. The high-scale probe changed the canvas to 1707x1067 and was not a 800x480 logical capture. sourceSha256 now covers the same 23 source/project files as the runtime and localhost evidence for DLL f5dc17ee..."
 }

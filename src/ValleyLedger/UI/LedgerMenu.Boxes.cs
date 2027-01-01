@@ -32,6 +32,14 @@ internal sealed partial class LedgerMenu
     private readonly List<(Rectangle Rect, string Token, string Name, string Count)> sourceHitRects = new();
     private Rectangle sourcePrev, sourceNext;
     private int sourceOffset;
+    private readonly Dictionary<string, int> boxDescriptorCounts = new(StringComparer.Ordinal);
+    private readonly Dictionary<(string Descriptor, string Location), int> boxLookCounts = new();
+    private readonly Dictionary<string, BoxRow> boxByToken = new(StringComparer.Ordinal);
+    private int boxTitleRevision = -1, boxTitleCount = -1;
+    private IReadOnlyList<BoxSource> boxSources = Array.Empty<BoxSource>();
+    private readonly List<(BoxSource Source, string Name)> sourceEntries = new();
+    private string boxSourcesKey = "";
+    private int boxSourcesRevision = -1;
 
     private string DisplayStatus => notice.Length > 0 ? notice : session.Outcome.Length > 0 ? session.Outcome : session.Status;
     private int PickerRequested => int.TryParse(quantity.Text, out int amount) && amount is >= 1 and <= 9999 ? amount : 0;
@@ -39,35 +47,50 @@ internal sealed partial class LedgerMenu
     private BoxRow? ActiveBoxRow()
     {
         if (activeBox.Length == 0) return null;
-        foreach (BoxRow box in session.Boxes) if (box.Token == activeBox) return box;
-        return null;
+        return BoxByToken(activeBox);
     }
 
     private BoxRow? BoxByToken(string token)
     {
         if (token.Length == 0) return null;
-        foreach (BoxRow box in session.Boxes) if (box.Token == token) return box;
-        return null;
+        EnsureBoxTitleCache();
+        return boxByToken.TryGetValue(token, out BoxRow? box) ? box : null;
     }
 
-    private static string TabLabel(BoxRow box) => box.Location + "·" + BoxNaming.Descriptor(box.Kind, box.Color);
+    private void EnsureBoxTitleCache()
+    {
+        if (boxTitleRevision == session.Revision && boxTitleCount == session.Boxes.Count) return;
+        boxDescriptorCounts.Clear();
+        boxLookCounts.Clear();
+        boxByToken.Clear();
+        foreach (BoxRow box in session.Boxes)
+        {
+            string descriptor = BoxNaming.Descriptor(box.Kind, box.Color);
+            boxDescriptorCounts[descriptor] = boxDescriptorCounts.GetValueOrDefault(descriptor) + 1;
+            (string, string) key = (descriptor, box.Location);
+            boxLookCounts[key] = boxLookCounts.GetValueOrDefault(key) + 1;
+            boxByToken[box.Token] = box;
+        }
+        boxTitleRevision = session.Revision;
+        boxTitleCount = session.Boxes.Count;
+    }
     private string BoxTabTitle(BoxRow box)
     {
+        EnsureBoxTitleCache();
         string descriptor = BoxNaming.Descriptor(box.Kind, box.Color);
-        List<BoxRow> sameLook = session.Boxes.Where(other => BoxNaming.Descriptor(other.Kind, other.Color) == descriptor).ToList();
-        if (sameLook.Count <= 1) return descriptor;
-        if (sameLook.Count(other => other.Location == box.Location) == 1) return box.Location + "·" + descriptor;
+        if (boxDescriptorCounts.GetValueOrDefault(descriptor) <= 1) return descriptor;
+        if (boxLookCounts.GetValueOrDefault((descriptor, box.Location)) == 1) return box.Location + "·" + descriptor;
         return $"{box.Location}·{descriptor} ({box.X},{box.Y})";
     }
 
     private bool PruneBoxes()
     {
         if (openBoxes.Count == 0) return false;
-        HashSet<string> valid = session.Boxes.Select(box => box.Token).ToHashSet(StringComparer.Ordinal);
+        EnsureBoxTitleCache();
         bool changed = false;
         for (int i = openBoxes.Count - 1; i >= 0; i--)
         {
-            if (valid.Contains(openBoxes[i])) continue;
+            if (boxByToken.ContainsKey(openBoxes[i])) continue;
             if (activeBox == openBoxes[i]) activeBox = "";
             openBoxes.RemoveAt(i);
             changed = true;
@@ -142,11 +165,7 @@ internal sealed partial class LedgerMenu
         boxTabOpen = new(x + w - openW, y, openW, h);
         if (openBoxes.Count == 0)
         {
-            int bw = compact ? 140 : 168, bh = compact ? 38 : 44;
-            Rectangle panel = BoxEmptyPanel();
-            boxEmptyOpen = BoxEmptyCompact
-                ? new Rectangle(panel.Right - bw - 12, panel.Y + (panel.Height - bh) / 2, bw, bh)
-                : new Rectangle(panel.X + (panel.Width - bw) / 2, panel.Y + 96, bw, bh);
+            boxEmptyOpen = ToRectangle(EmptyBoxLayout().Button);
             return;
         }
         int maxVisible = 4;
@@ -232,13 +251,13 @@ internal sealed partial class LedgerMenu
             bool active = hit.Token == activeBox;
             Rectangle tab = new(hit.Rect.X, hit.Rect.Y + 4, hit.Rect.Width, hit.Rect.Height - 8);
             int closeSize = hit.Close.Width;
-            int labelWidth = Math.Max(12, tab.Width - closeSize - 12);
+            int labelWidth = Math.Max(12, tab.Width - closeSize - 20);
             drawTextureBox(b, tab.X, tab.Y, tab.Width, tab.Height, active ? new Color(242, 204, 142) : Color.White);
             string label = Fit(BoxTabTitle(box), labelWidth, .78f);
             Vector2 labelSize = Game1.smallFont.MeasureString(label) * (.78f * TextScale);
-            Label(b, label, tab.X + 6 + Math.Max(0, (labelWidth - (int)labelSize.X) / 2),
+            Label(b, label, tab.X + 8 + Math.Max(0, (labelWidth - (int)labelSize.X) / 2),
                 tab.Y + (tab.Height - (int)labelSize.Y) / 2, Ink, .78f);
-            b.Draw(Game1.staminaRect, new Rectangle(tab.X + 4, tab.Y + tab.Height - 4, labelWidth, 3),
+            b.Draw(Game1.staminaRect, new Rectangle(tab.X + 8, tab.Y + tab.Height - 4, labelWidth, 3),
                 active ? new Color(122, 64, 27) : new Color(180, 130, 83));
             DrawMiniButton(b, hit.Close, "×", active: true);
         }
@@ -247,12 +266,8 @@ internal sealed partial class LedgerMenu
         if (boxTabNext != default) DrawMiniButton(b, boxTabNext, ">", enabled: boxTabOffset + Math.Min(4, openBoxes.Count) < openBoxes.Count);
     }
 
-    private Rectangle BoxEmptyPanel()
-    {
-        int height = Math.Min(166, Math.Max(64, listRect.Height - 24));
-        return new(listRect.X + 8, listRect.Y + 12, Math.Max(1, listRect.Width - 16), height);
-    }
-    private bool BoxEmptyCompact => BoxEmptyPanel().Height < 144;
+    private BoxEmptyLayout EmptyBoxLayout()
+        => BoxEmptyGeometry.Compute(new LayoutRect(listRect.X, listRect.Y, listRect.Width, listRect.Height), compact);
 
     private void DrawBoxEmpty(SpriteBatch b)
     {
@@ -260,21 +275,22 @@ internal sealed partial class LedgerMenu
         if (compact && compactDetail) return;
         LayoutBoxTabs();
         if (boxEmptyOpen == default) return;
-        Rectangle panel = BoxEmptyPanel();
+        BoxEmptyLayout empty = EmptyBoxLayout();
+        Rectangle panel = ToRectangle(empty.Panel);
         Panel(b, panel, new Color(248, 224, 187));
         string title = "还没有打开箱子";
-        if (BoxEmptyCompact)
+        if (empty.Horizontal)
         {
             int textHeight = (int)(Game1.smallFont.MeasureString("测").Y * .85f * TextScale);
-            Label(b, Fit(title, Math.Max(20, boxEmptyOpen.X - (panel.X + 12) - 8), .85f), panel.X + 12,
+            Label(b, Fit(title, empty.TitleMaxWidth, .85f), empty.TitleX,
                 panel.Y + (panel.Height - textHeight) / 2, Ink, .85f);
             Button(b, boxEmptyOpen, "打开箱子", active: true);
         }
         else
         {
             Vector2 size = Game1.smallFont.MeasureString(title) * TextScale;
-            Label(b, title, panel.X + (panel.Width - (int)size.X) / 2, panel.Y + 16);
-            Label(b, Fit("点下方按钮，按地点、颜色或箱内物品选一个。", panel.Width - 24, .75f), panel.X + 12, panel.Y + 50, Muted, .75f);
+            Label(b, Fit(title, empty.TitleMaxWidth), empty.TitleX + Math.Max(0, (empty.TitleMaxWidth - (int)size.X) / 2), empty.TitleY);
+            Label(b, Fit("点下方按钮，按地点、颜色或箱内物品选一个。", empty.SubtitleMaxWidth, .75f), empty.SubtitleX, empty.SubtitleY, Muted, .75f);
             Button(b, boxEmptyOpen, "打开箱子", active: true);
         }
     }
@@ -301,16 +317,43 @@ internal sealed partial class LedgerMenu
     private bool ShowSourceStrip => !reading && selected is not null && selectedPackSlot < 0 && !catalogMode && !boxesMode
         && selected.Key.Length > 0;
 
+    private IReadOnlyList<BoxSource> CurrentBoxSources()
+    {
+        if (selected is null) return Array.Empty<BoxSource>();
+        if (boxSourcesRevision == session.Revision && boxSourcesKey == selected.Key) return boxSources;
+        boxSources = session.BoxSources(selected.Key);
+        boxSourcesKey = selected.Key;
+        boxSourcesRevision = session.Revision;
+        EnsureBoxTitleCache();
+        Dictionary<string, int> descriptorCounts = new(StringComparer.Ordinal);
+        List<(BoxSource Source, BoxRow? Row, string Descriptor)> resolved = new(boxSources.Count);
+        foreach (BoxSource source in boxSources)
+        {
+            BoxRow? row = BoxByToken(source.BoxToken);
+            string descriptor = row is null ? source.Label : BoxNaming.Descriptor(row.Kind, row.Color);
+            descriptorCounts[descriptor] = descriptorCounts.GetValueOrDefault(descriptor) + 1;
+            resolved.Add((source, row, descriptor));
+        }
+        sourceEntries.Clear();
+        foreach (var item in resolved)
+        {
+            bool duplicate = item.Row is not null && descriptorCounts.GetValueOrDefault(item.Descriptor) > 1;
+            string name = (duplicate ? item.Row!.Location + "·" : "") + item.Descriptor;
+            sourceEntries.Add((item.Source, name));
+        }
+        return boxSources;
+    }
+
     private void LayoutSourceStrip()
     {
         sourceHitRects.Clear();
         sourcePrev = sourceNext = default;
         if (!ShowSourceStrip || selected is null) return;
-        IReadOnlyList<BoxSource> sources = session.BoxSources(selected.Key);
-        if (sources.Count == 0) return;
+        IReadOnlyList<BoxSource> sources = CurrentBoxSources();
+        if (sources.Count == 0 || sourceEntries.Count != sources.Count) return;
         int x0 = infoRect.X + 78;
         int total = infoRect.Right - x0;
-        if (total < 80) return;
+        if (total < 140) return;
         int gap = 6;
         int navW = 40;
         const int desiredChip = 128;
@@ -319,19 +362,15 @@ internal sealed partial class LedgerMenu
         int maxChips = Math.Max(1, (avail + gap) / (desiredChip + gap));
         int shown = Math.Min(sources.Count, maxChips);
         sourceOffset = Math.Clamp(sourceOffset, 0, Math.Max(0, sources.Count - shown));
-        int chipW = Math.Min(150, Math.Max(96, (avail - (shown - 1) * gap) / Math.Max(1, shown)));
+        int rawChipW = (avail - (shown - 1) * gap) / Math.Max(1, shown);
+        int chipW = Math.Min(150, Math.Max(96, rawChipW));
+        if (overflow) chipW = Math.Min(chipW, Math.Max(32, rawChipW));
         int tx = x0;
         for (int i = 0; i < shown; i++)
         {
-            BoxSource source = sources[sourceOffset + i];
-            BoxRow? row = BoxByToken(source.BoxToken);
-            string desc = row is null ? source.Label : BoxNaming.Descriptor(row.Kind, row.Color);
-            bool duplicate = row is not null && sources.Count(other =>
-            {
-                BoxRow? r = BoxByToken(other.BoxToken);
-                return r is not null && BoxNaming.Descriptor(r.Kind, r.Color) == desc;
-            }) > 1;
-            string name = (duplicate && row is not null ? row.Location + "·" : "") + desc;
+            var entry = sourceEntries[sourceOffset + i];
+            BoxSource source = entry.Source;
+            string name = entry.Name;
             sourceHitRects.Add((new Rectangle(tx, SourceStripY, chipW, 30), source.BoxToken, name, "×" + source.Count));
             tx += chipW + gap;
         }
@@ -366,7 +405,7 @@ internal sealed partial class LedgerMenu
         if (sourcePrev != default)
         {
             DrawMiniButton(b, sourcePrev, "<", enabled: sourceOffset > 0);
-            DrawMiniButton(b, sourceNext, ">", enabled: sourceOffset + sourceHitRects.Count < session.BoxSources(selected!.Key).Count);
+            DrawMiniButton(b, sourceNext, ">", enabled: sourceOffset + sourceHitRects.Count < CurrentBoxSources().Count);
         }
     }
 
@@ -652,7 +691,7 @@ internal sealed partial class LedgerMenu
         }
 
         BoxRow? chosen = BoxByToken(pickerSelected);
-        string footer = chosen is null ? "请选择一个箱子，再点“打开这个箱子”。" : $"已选：{TabLabel(chosen)} · 已用 {chosen.Used}/{chosen.Capacity} 格";
+        string footer = chosen is null ? "请选择一个箱子，再点“打开这个箱子”。" : $"已选：{BoxTabTitle(chosen)} · 已用 {chosen.Used}/{chosen.Capacity} 格";
         Label(b, Fit(footer, Math.Max(80, pickerConfirm.X - (pickerPanel.X + 20) - 12), .8f), pickerPanel.X + 20, pickerCancel.Y + 10, chosen is null ? Muted : Ink, .8f);
         Button(b, pickerCancel, "取消");
         Button(b, pickerConfirm, "打开这个箱子", active: true, enabled: chosen is not null && PickerCandidates().Any(box => box.Token == chosen.Token));
@@ -665,24 +704,30 @@ internal sealed partial class LedgerMenu
         drawTextureBox(b, rect.X, rect.Y, rect.Width, rect.Height, selected ? new Color(242, 204, 142) : Color.White);
         int x = rect.X + 12, w = rect.Width - 24;
         string opened = (openBoxes.Contains(box.Token) ? " · 已打开" : "") + (selected ? " · 已选" : "");
-        Label(b, Fit($"{TabLabel(box)}{opened}", w, .82f), x, rect.Y + 8, Ink, .82f);
+        Label(b, Fit($"{BoxTabTitle(box)}{opened}", w, .82f), x, rect.Y + 8, Ink, .82f);
         string preview;
         if (box.Items.Length == 0) preview = "空箱，没有物品线索";
         else
         {
             List<(string Name, int Count)> contents = PreviewContents(box);
-            preview = string.Join("、", contents.Take(4).Select(item => $"{item.Name}×{item.Count}"))
+            preview = "种类：" + string.Join("、", contents.Take(4).Select(item => $"{item.Name}×{item.Count}"))
                 + (contents.Count > 4 ? $" 等 {contents.Count} 种" : "");
         }
         int fit = BoxFit(box, out int requested);
         string fitText = PickerBagReady
             ? fit >= requested ? "可全部放下" : fit > 0 ? $"可放 {fit} 件" : "放不下"
             : box.Used >= box.Capacity ? "已满" : $"空余 {box.Capacity - box.Used} 格";
-        int fitWidth = Math.Min(96, (int)Math.Ceiling(Game1.smallFont.MeasureString(fitText).X * .7f * TextScale));
+        const float metaScale = .7f;
+        const int metaGap = 10;
+        // Measure what will actually be drawn instead of clamping the fit label to 96px;
+        // the decision text stays complete while long location metadata yields first.
+        string fitShown = Fit(fitText, Math.Max(48, w - metaGap - 40), metaScale);
+        int fitWidth = (int)Math.Ceiling(Game1.smallFont.MeasureString(fitShown).X * metaScale * TextScale);
         string meta = $"{box.Location} · ({box.X},{box.Y}) · 已用 {box.Used}/{box.Capacity} 格";
-        Label(b, Fit(meta, Math.Max(40, w - fitWidth - 12), .7f), x, rect.Y + 31, Muted, .7f);
-        Label(b, Fit(fitText, fitWidth + 4, .7f), rect.Right - 12 - fitWidth, rect.Y + 31,
-            PickerBagReady && fit == 0 ? new Color(150, 55, 35) : Muted, .7f);
+        int metaWidth = w - fitWidth - metaGap;
+        if (metaWidth > 0) Label(b, Fit(meta, metaWidth, metaScale), x, rect.Y + 31, Muted, metaScale);
+        Label(b, fitShown, rect.Right - 12 - fitWidth, rect.Y + 31,
+            PickerBagReady && fit == 0 ? new Color(150, 55, 35) : Muted, metaScale);
         Label(b, Fit(preview, w, .7f), x, rect.Y + 54, Muted, .7f);
     }
 
@@ -752,7 +797,7 @@ internal sealed partial class LedgerMenu
         if (chosen.Items.Length > 0)
         {
             List<(string Name, int Count)> contents = PreviewContents(chosen);
-            Label(b, Fit($"箱内物品 · {contents.Count} 种（仅预览）", pickerMapRect.Width - 16, .72f), pickerMapRect.X + 8, ty, Muted, .72f);
+            Label(b, Fit($"箱内 {contents.Count} 种 · 占 {chosen.Used} 格（品质合并预览）", pickerMapRect.Width - 16, .72f), pickerMapRect.X + 8, ty, Muted, .72f);
             ty += 22;
             int maxLines = Math.Max(0, (pickerMapRect.Bottom - ty - 4) / 22);
             string[] names = contents.Take(maxLines).Select(item => $"{item.Name}×{item.Count}").ToArray();

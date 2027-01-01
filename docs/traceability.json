@@ -77,7 +77,7 @@
           "doesNotProve": "different_computers_concurrency_disconnect_reload_or_physical_input"
         }
       ],
-      "latestChange": "0.2.0 adds per-box target tokens and paged box directory while preserving automatic cross-box transfers; targeted and automatic localhost checks passed, broader multiplayer matrix remains open."
+      "latestChange": "0.2.2 re-runs the per-box target and automatic cross-box transfer localhost smoke after the OCR follow-up fixes; targeted and automatic transfers remain conservative and totals are unchanged; broader multiplayer matrix remains open."
     },
     {
       "id": "INV-04",
@@ -104,9 +104,14 @@
           "path": "docs/evidence/ui-audit-0.2.1.json",
           "scope": "real_runtime_ui_readability_audit_and_fixes_at_standard_compact_and_minimum_standard_sizes",
           "doesNotProve": "physical_input_multiplayer_or_800x480_visual_capture"
+        },
+        {
+          "path": "docs/evidence/ui-audit-0.2.2.json",
+          "scope": "thirty_runtime_ui_states_after_ocr_followup_fixes_across_three_window_sizes",
+          "doesNotProve": "physical_input_multiplayer_or_800x480_visual_capture"
         }
       ],
-      "latestChange": "0.2.1 keeps the shared-default model and token-bound per-box workspaces, and fixes readable layout across standard, compact and minimum-standard windows after a 30-state real-runtime UI audit."
+      "latestChange": "0.2.2 keeps the shared-default model and token-bound per-box workspaces; OCR follow-up fixes unify tab/picker titles, clamp source-strip geometry and lift empty-box layout into tested Core geometry; 30-state runtime audit rerun passed."
     },
     {
       "id": "INV-05",
@@ -174,7 +179,7 @@
           "doesNotProve": "different_computers_concurrency_disconnect_or_physical_input"
         }
       ],
-      "latestChange": "0.2.0 raises the peer protocol to version 2 with a per-box target; targeted deposit/withdraw and automatic cross-box transfers passed in localhost two-process smoke."
+      "latestChange": "0.2.2 re-runs the version-2 peer protocol, targeted deposit/withdraw and automatic cross-box transfers in localhost two-process smoke after the OCR follow-up fixes; broader two-computer matrix remains open."
     },
     {
       "id": "MP-02",
@@ -198,7 +203,7 @@
       "evidence": [
         {
           "path": "docs/evidence/core-tests.json",
-          "scope": "132_core_checks_including_640000_fake_adapter_moves_peer_protocol_and_box_directory_faults",
+          "scope": "133_core_checks_including_640000_fake_adapter_moves_peer_protocol_box_directory_and_empty_box_geometry",
           "doesNotProve": "game_adapter_or_multiplayer"
         },
         {
@@ -217,7 +222,7 @@
           "doesNotProve": "different_computers_concurrency_disconnect_or_physical_input"
         }
       ],
-      "latestChange": "0.2.0 adds target-infused intent, old-protocol rejection, box directory paging and finite retry for rate-limited snapshot refresh; concurrency/disconnect limits remain."
+      "latestChange": "0.2.2 re-runs the localhost smoke and core/native regression (133 core checks including the new empty-box geometry test); concurrency/disconnect limits remain."
     },
     {
       "id": "ENC-01",
@@ -456,9 +461,14 @@
           "path": "docs/evidence/ui-audit-0.2.1.json",
           "scope": "thirty_runtime_ui_states_across_three_window_sizes_and_readability_fixes",
           "doesNotProve": "physical_keyboard_mouse_ime_or_multiplayer_acceptance"
+        },
+        {
+          "path": "docs/evidence/ui-audit-0.2.2.json",
+          "scope": "thirty_runtime_ui_states_after_ocr_followup_fixes",
+          "doesNotProve": "physical_keyboard_mouse_ime_or_multiplayer_acceptance"
         }
       ],
-      "latestChange": "0.2.1 fixes tab, source-strip, picker-card, compact-control, empty-state and minimum-window readability issues found in a 30-state real-runtime UI audit; broader UI acceptance remains partial."
+      "latestChange": "0.2.2 addresses OCR findings on the 0.2.1 UI changes: cached title lookup, unified title text, measured picker fit text, source-strip count assertions and narrow-width guards, Core empty-box geometry with 64-166px/width tests, fitted empty-list text; 30-state runtime audit rerun passed; broader UI acceptance remains partial."
     },
     {
       "id": "INV-07",
@@ -489,9 +499,14 @@
           "path": "docs/evidence/ui-audit-0.2.1.json",
           "scope": "thirty_state_real_runtime_ui_audit_with_layout_fixes",
           "doesNotProve": "physical_input_different_computers_or_800x480_visual_capture"
+        },
+        {
+          "path": "docs/evidence/ui-audit-0.2.2.json",
+          "scope": "thirty_state_real_runtime_ui_audit_after_ocr_followup_fixes",
+          "doesNotProve": "physical_input_different_computers_or_800x480_visual_capture"
         }
       ],
-      "latestChange": "0.2.1 preserves the 0.2.0 behavior while fixing the readability issues found across summary, picker, tabs, compact controls, empty states and minimum-standard windows."
+      "latestChange": "0.2.2 preserves 0.2.0 behavior and the 0.2.1 readability fixes while resolving the OCR incremental-review findings: title caching/consistency, picker fit/meta spacing, source-strip bounds and count checks, empty-box geometry/tests and evidence consistency."
     },
     {
       "id": "REL-01",
@@ -538,9 +553,14 @@
           "path": "docs/evidence/distribution-0.2.1.json",
           "scope": "clean_commit_0.2.1_zip_allowlist_hashes_reader_and_runtime_tested_dll_match_after_ui_readability_fixes",
           "doesNotProve": "fresh_zip_install_two_computer_concurrency_or_complete_encyclopedia"
+        },
+        {
+          "path": "docs/evidence/distribution-0.2.2.json",
+          "scope": "clean_commit_0.2.2_zip_allowlist_hashes_reader_and_runtime_tested_dll_match_after_ocr_followup_fixes",
+          "doesNotProve": "fresh_zip_install_two_computer_concurrency_or_complete_encyclopedia"
         }
       ],
-      "latestChange": "0.2.1 packages the UI readability fixes and real runtime screenshots from clean commit 455ffe3 with verified ZIP/DLL hashes and current runtime evidence; online tag/Release recorded in handoff."
+      "latestChange": "0.2.2 packages the OCR follow-up fixes and refreshed runtime screenshots from the clean 0.2.2 source commit with verified ZIP/DLL hashes and current runtime evidence; online tag/Release recorded in handoff."
     },
     {
       "id": "GEN-01",

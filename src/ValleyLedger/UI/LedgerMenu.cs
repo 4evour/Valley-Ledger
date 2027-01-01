@@ -86,15 +86,23 @@ internal sealed partial class LedgerMenu : IClickableMenu
         listRect = new(x, y + 224, listWidth, Math.Max(64, packY - (y + 224) - 60));
         columns = Math.Max(1, listRect.Width / 64); rows = Math.Max(1, listRect.Height / 64);
         prevButton = new(listRect.X, packY - 54, 54, 44); nextButton = new(listRect.Right - 54, packY - 54, 54, 44);
-        int detailTop = boxesMode ? y + 190 : y + 144;
+        // Per-box mode draws a tab row above the detail header, so its detail, tabs and
+        // content start earlier than in summary mode. Keep each group together so a future
+        // spacing tweak cannot move only one of the three offsets.
+        const int SummaryDetailTop = 144, BoxesDetailTop = 190;
+        int detailTop = y + (boxesMode ? BoxesDetailTop : SummaryDetailTop);
         detailRect = reading ? new(x, detailTop, width - 64, height - (detailTop - y) - 32)
             : new(listRect.Right + 24, detailTop, width - listRect.Width - 88, packY - detailTop - 12);
         if (reading) quantity.Selected = false;
         readButton = new(detailRect.Right - 148, detailRect.Y, 148, 48);
         int tabWidth = detailRect.Width / 8;
+        const int SummaryTabOffset = 76, BoxesTabOffset = 68, SummaryTabHeight = 48, BoxesTabHeight = 46;
+        int tabOffset = boxesMode ? BoxesTabOffset : SummaryTabOffset;
+        int tabHeight = boxesMode ? BoxesTabHeight : SummaryTabHeight;
         tabRects = Enumerable.Range(0, 8).Select(i => new Rectangle(detailRect.X + i * tabWidth,
-            detailRect.Y + (boxesMode ? 68 : 76), tabWidth - 4, boxesMode ? 46 : 48)).ToArray();
-        int contentY = detailRect.Y + (boxesMode ? 124 : 140);
+            detailRect.Y + tabOffset, tabWidth - 4, tabHeight)).ToArray();
+        const int SummaryContentOffset = 140, BoxesContentOffset = 124;
+        int contentY = detailRect.Y + (boxesMode ? BoxesContentOffset : SummaryContentOffset);
         int controlsY = detailRect.Bottom - 146;
         infoRect = new(detailRect.X + TextPadding, contentY, detailRect.Width - TextPadding * 2,
             Math.Max(0, (reading ? detailRect.Bottom - TextPadding : controlsY - 16) - contentY));
@@ -357,7 +365,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
             if (!boxesMode) return "点击物品查看详情。";
             BoxRow? box = ActiveBoxRow();
             return box is null ? "还没有打开箱子。点“打开箱子”，选择要单独查看的箱子；这里只显示当前箱内的物品。"
-                : $"当前箱子 {TabLabel(box)} 是空的。可从背包存入物品，或点“打开箱子”换一个。";
+                : $"当前箱子 {BoxTabTitle(box)} 是空的。可从背包存入物品，或点“打开箱子”换一个。";
         }
         string text = session.Knowledge.Render(selected.ItemId, ValleyLedger.Core.KnowledgeBook.Fields[tab]);
         if (tab == 0) return selected.Description + (text == "暂无资料" ? "" : "\n\n" + text);
@@ -450,7 +458,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
         if (!reading)
         {
             string heading = catalogMode ? "物品百科 · 数字为箱内总量"
-                : boxesMode ? (ActiveBoxRow() is BoxRow active ? $"{TabLabel(active)} · 仅本箱" : "逐个箱子 · 还没有打开箱子")
+                : boxesMode ? (ActiveBoxRow() is BoxRow active ? $"{BoxTabTitle(active)} · 仅本箱" : "逐个箱子 · 还没有打开箱子")
                 : $"跨箱汇总 · {session.ChestCount} 个受支持箱子";
             Label(b, Fit(heading, listRect.Width, .75f), listRect.X + 4, listRect.Y - 34, Muted, .75f);
             for (int i = 0; i < PageSize; i++)
@@ -462,7 +470,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
                     row is null ? null : (catalogMode ? StockCount(row) : row.Count).ToString());
             }
             if (filtered.Count == 0 && !(boxesMode && openBoxes.Count == 0))
-                Label(b, EmptyListMessage(), listRect.X + 12, listRect.Y + 20, Muted, .8f);
+                Label(b, Fit(EmptyListMessage(), listRect.Width - 24, .8f), listRect.X + 12, listRect.Y + 20, Muted, .8f);
             Button(b, prevButton, "<", enabled: page > 0); Button(b, nextButton, ">", enabled: page < Pages - 1);
             Label(b, $"{page + 1}/{Pages} 页 · {filtered.Count} 项", prevButton.Right + 16, prevButton.Y + 7, Muted, .75f);
             DrawBoxEmpty(b);
@@ -525,7 +533,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
         if (search.Text.Length == 0 && !search.Selected)
             Label(b, Fit("搜索名称 / ID", search.Width - TextPadding * 2, .75f), search.X + TextPadding, search.Y + 9, Muted, .75f);
         string compactHeading = catalogMode ? "物品百科 · 数字为箱内总量"
-            : boxesMode ? (ActiveBoxRow() is BoxRow activeBoxRow ? $"{TabLabel(activeBoxRow)} · 仅本箱" : "逐个箱子 · 还没有打开箱子")
+            : boxesMode ? (ActiveBoxRow() is BoxRow activeBoxRow ? $"{BoxTabTitle(activeBoxRow)} · 仅本箱" : "逐个箱子 · 还没有打开箱子")
             : $"跨箱汇总 · {session.ChestCount} 个受支持箱子";
         Label(b, Fit(compactHeading, Math.Max(1, statusRect.Right - categoryButton.Right - 10), .75f),
             categoryButton.Right + 10, categoryButton.Y + 7, Muted, .75f);
@@ -538,7 +546,7 @@ internal sealed partial class LedgerMenu : IClickableMenu
                 row is null ? null : (catalogMode ? StockCount(row) : row.Count).ToString());
         }
         if (filtered.Count == 0 && !(boxesMode && openBoxes.Count == 0))
-            Label(b, EmptyListMessage(), listRect.X + 12, listRect.Y + 20, Muted, .8f);
+            Label(b, Fit(EmptyListMessage(), listRect.Width - 24, .8f), listRect.X + 12, listRect.Y + 20, Muted, .8f);
         Button(b, prevButton, "<", enabled: page > 0); Button(b, nextButton, ">", enabled: page < Pages - 1);
         Label(b, Fit($"{page + 1}/{Pages} 页 · {filtered.Count} 项", nextButton.X - prevButton.Right - 8, .7f),
             prevButton.Right + 4, prevButton.Y + 8, Muted, .7f);

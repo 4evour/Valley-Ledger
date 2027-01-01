@@ -1,3 +1,10 @@
+# 0.2.2 OCR 增量审查收尾（2027-01-01）
+
+- [`ui-audit-0.2.2.json`](ui-audit-0.2.2.json)：OCR 对 0.2.0 → 0.2.1 的增量审查返回 19 条意见后，重新在隔离静音真实游戏捕获 30 个状态（1440×900 标准、1280×720 紧凑、1148×728 最小标准窗口及高缩放试探），验证标题统一、选箱卡片适配结果与间距、来源条计数与窄宽度保护、空箱面板布局等修复。原始 30 张截图保存在 ignored 的 `work/runtime-ui-audit-20270101/screenshots/`；README 六张预览图由本轮 0.2.2 捕获重新裁剪压平。
+- 0.2.2 重新执行：Core **133/133**（新增空箱面板几何测试：64–166px 全高度、窄宽度、紧凑最小视口与最小标准窗口列表几何）、安装程序集 18/18、原生根 33/33、知识 85 项、桥接 4/4；隔离单人实机 78 项（来源条断言已包含每箱计数）、双进程 localhost 主机 8 项/客机 26 项，全部通过。`box-workspace-runtime.json`、`box-workspace-localhost.json`、`ui-audit-0.2.2.json` 记录同一 0.2.2 DLL `43453809…` 与 23 文件规范化源码哈希；`core-tests*.json`、`game-adapter-tests*.json`、`native-sync-tests*.json`、`knowledge-bridge*.json`、`verification.json`、`documentation-checks.json` 与 `source-state.json` 已按本轮源码刷新。
+- 历史 [`ui-audit-0.2.1.json`](ui-audit-0.2.1.json) 仅规范化元数据：游戏版本补全为 `1.6.15.24356`，`sourceSha256` 补齐为同 DLL 23 文件清单，`screenshotsLocal` 更名为 `screenshotsLocalIgnored` 并注明路径不入库，高 UI 缩放 1707×1067 试探写入 `doesNotProve`；没有改动 0.2.1 的测试结果、计数或截图。0.2.1 的 `distribution-0.2.1.json` 保留原样。
+- 边界：程序化原生菜单回调，未验收物理键鼠、输入法、不同电脑、并发、断线重连；800×480 最小逻辑窗口只有 Core 几何测试，没有实机截图。
+
 # 0.2.1 界面审查与排版修复（2027-01-01）
 
 - [`ui-audit-0.2.1.json`](ui-audit-0.2.1.json)：在隔离静音真实游戏中检查 1440×900 标准、1280×720 紧凑与 1148×728 最小标准窗口，共 30 个捕获状态：汇总/来源条、分类、百科、展开阅读、逐箱空态、多标签与溢出、选箱默认/选中/只看放得下/翻页、空箱、无匹配、设置/帮助、紧凑列表/详情/选箱、最小窗口汇总/逐箱/选箱。发现并修复标签关闭按钮压字、来源条数量截断、选箱卡片三行拥挤、紧凑按钮和输入框裁切、空状态按钮压字、无匹配提示不准确、最小窗口文章区无线等问题。原始截图保留在 ignored 的 `work/runtime-ui-audit-20270101/screenshots/`；README 预览图取自最终 0.2.1 实机捕获。
@@ -41,11 +48,11 @@ alpha.5新增 `knowledge-coverage.json`（1,486个随包物品条目，完整覆
 
 | 文件 | 证据边界 |
 | --- | --- |
-| core-tests.json | 132项通过（2027-01-01在当前源码重跑）；含目标协议/版本拒绝、逐箱目录分页与畸形数据、结果文案、原生日历接线；640,000次固定种子搬运；纯核心状态机、UI布局/选择/打开键策略与快照原子发布；不证明游戏、SMAPI或联机 |
+| core-tests.json | 133项通过（2027-01-01在当前源码重跑）；含目标协议/版本拒绝、逐箱目录分页与畸形数据、结果文案、原生日历接线、空箱面板64–166px高度与窄宽度几何；640,000次固定种子搬运；纯核心状态机、UI布局/选择/打开键策略与快照原子发布；不证明游戏、SMAPI或联机 |
 | game-adapter-tests.json | 18项通过（2026-12-28重跑）；本机合法游戏DLL+原创合成内容/最小身份夹具；实际Inventory、getOne品质/modData/preserve/颜色、成对Inventory根内存增量、原版箱锁与真实箱子适配；不启动游戏或打开真实存档 |
 | native-sync-tests.json | 33项通过（2026-12-28重跑）：实际Farmer/NetFarmerRoot、原版箱批次到远端镜像、显式原生回包、正常插值收据及冻结补丁、同一份生产协议/原生后端联动检查；新增带工具与逻辑槽位指纹回归；四项夹具初始化被跳过；无真实传输、保存或断线 |
 | *-provenance.json | 对应测试的源文件SHA-256，用于发现过期证据，不是数字签名或正确性证明 |
-| verification.json | 2027-01-01综合验证快照：Core 132、安装程序集18、原生根33、知识桥接4、失败0；不证明游戏、双人或百科完整；当前界面/联机实机摘要见`box-workspace-runtime.json` 与 `box-workspace-localhost.json` |
+| verification.json | 2027-01-01综合验证快照：Core 133、安装程序集18、原生根33、知识桥接4、失败0；不证明游戏、双人或百科完整；当前界面/联机实机摘要见`ui-audit-0.2.2.json`、`box-workspace-runtime.json` 与 `box-workspace-localhost.json` |
 | source-state.json | 2027-01-01源码指纹汇总；不含游戏资源、存档或Wiki缓存 |
 | package-filecheck.json | 干净提交17ff4c2的alpha.4包，101+18+30及桥接4项检查、六文件白名单/哈希/独立目录解压与manifest/DLL核对；不是游戏内安装/升级/卸载实测 |
 | wiki-license-review.json | 英文Wiki通用版权页/许可的核对记录；不等于所有页面/图像或BWIKI获得分发许可，当前未附百科数据 |
