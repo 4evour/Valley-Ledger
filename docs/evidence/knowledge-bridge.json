@@ -6,26 +6,26 @@
   "checks": [
     {
       "actualExitCode": 0,
-      "passed": true,
       "expectedExitCode": 0,
+      "passed": true,
       "name": "valid"
     },
     {
       "actualExitCode": 0,
-      "passed": true,
       "expectedExitCode": 0,
+      "passed": true,
       "name": "conflict"
     },
     {
       "actualExitCode": 2,
-      "passed": true,
       "expectedExitCode": 2,
+      "passed": true,
       "name": "unreviewed"
     },
     {
       "actualExitCode": 2,
-      "passed": true,
       "expectedExitCode": 2,
+      "passed": true,
       "name": "missing-column"
     }
   ],

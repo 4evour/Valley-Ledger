@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "version": "0.2.0",
+  "recordedAt": "2027-01-01T11:20:57+00:00",
+  "requirementIds": [
+    "INV-07",
+    "INV-04",
+    "UI-01",
+    "INV-03"
+  ],
+  "feature": "Cross-box summary default with per-box workspaces, source strip, original-map picker and independent per-box transfers in the native menu",
+  "gameVersion": "1.6.15.24356",
+  "smapiVersion": "4.5.2",
+  "language": "zh",
+  "testedDllSha256": "948122535c337a01f3fa96cebb6c7548cf5e2b60ebb40dbf21b6a540ac3c8aed",
+  "sourceSha256": {
+    "src/ValleyLedger/manifest.json": "658baa0ecbb2439fbb541195e2efd7ab50e6320263e408fdb7433692fb7ce949",
+    "src/ValleyLedger/ValleyLedger.csproj": "0e0a332563df8af288bf4ceb34deae9d8bf7e55750af45d2fc55a5d9539f97a4",
+    "src/ValleyLedger/Core/BoxDirectory.cs": "1eed2525b3164f8af116e64a5288c8aa9b4c261d1de0c8f449f0c72b75e15bc7",
+    "src/ValleyLedger/Core/PeerTransferProtocol.cs": "04a3bd76017683504911e5b84810a56f6d41ff94d562f6eb9eca34ab86e0b02b",
+    "src/ValleyLedger/Core/PeerTransferClient.cs": "af8269bb52c93ff37422c0c23eabfc6d4eadedf3c3bb558de2c64df179e367d0",
+    "src/ValleyLedger/Core/TransferNarrative.cs": "b2273c38b353aa70fe962b78c242b5edc57d082133d11dd6c5f5f3c4089555e1",
+    "src/ValleyLedger/Core/TransferBatch.cs": "fbe93289a0df8405c4a7ff475fc4aa1aa9d7fa6859a263bd1b6553ccd53f94c3",
+    "src/ValleyLedger/Core/CreativeGate.cs": "994fed6e79a9f345fe09f57eafd227962506d9a9ab8d13aad3a4026369b2cfd0",
+    "src/ValleyLedger/Core/Transfer.cs": "2f36c0550da517d2472b054d6268e18e80c9885c5b2643822a7d4de3f5b40548",
+    "src/ValleyLedger/Core/CompactMenuLayout.cs": "0bb9a5adb0140423b20f4f853a09e4a2544961ff988de8f515fc9c8bfae9cfff",
+    "src/ValleyLedger/Runtime/LedgerSession.cs": "cabfb67ad2d7185fa7d313563e531d864c4bfb28eaab5bc8d1b901f937ccf259",
+    "src/ValleyLedger/Runtime/LedgerSession.Boxes.cs": "42ee035d1e32d8c7b38b1921de703836bd83ca883c6278c6160bce5c176e7ec3",
+    "src/ValleyLedger/Runtime/PeerTransferRuntime.cs": "777e7de81246bf73264d21a51f9a6cddd3609704b4c4f63808b8100fa318018e",
+    "src/ValleyLedger/Storage/WorldStorage.cs": "1bd3edc07450125d930d9920947239cec3d86c7f94a956d2974dadb08eace652",
+    "src/ValleyLedger/Storage/NativeChestContainer.cs": "7beed9f21fd670a1c4211c7e4c6fdc67cb26170ea05febca35b5d30252c6e3cc",
+    "src/ValleyLedger/Storage/NativePeerTransfer.cs": "1337d19d93f82a1b6486ca28c7d27edf4aaa31133e756d8c3fce6c0e1b5255fc",
+    "src/ValleyLedger/Storage/NativeInventorySync.cs": "009103ff2087f10c94e598fcc12dc24495daebe366b03d75b46df1a2612333b6",
+    "src/ValleyLedger/Storage/GameStacks.cs": "b147b8f978c50bb967acd82d9560e254d3686ac11d6ca6214c7b36c9ee30ea8c",
+    "src/ValleyLedger/Runtime/PeerInventoryGuard.cs": "1315f081ff563ce0f6514ebd0d5a353f381918ffab7fb585276fc17fc37db5c0",
+    "src/ValleyLedger/UI/LedgerMenu.cs": "0fca50481bde1805e239249cb4e1c4f42479c2f3d46d9a943c5cf47352db4722",
+    "src/ValleyLedger/UI/LedgerMenu.Boxes.cs": "0a650a8df577b80d9f7f1e81d22207569fb5d4f20aab7b1b34021d70ba63f840",
+    "src/ValleyLedger/UI/LedgerMenu.Presentation.cs": "6cfbb0144d100e992eba20bbdebeee17e13c80ef20c535526800e3e4ffa9877f",
+    "src/ValleyLedger/UI/LedgerMenu.Options.cs": "46cfd24f21c9655d1cb441a62d1034d388b29923a98063ce875221e4f9f95f40"
+  },
+  "scope": "Isolated local single-player game/SMAPI process (new world, original synthetic chest fixtures); programmatic menu callbacks, not physical input or multiplayer transport.",
+  "state": "passed",
+  "stage": 31,
+  "ticks": 552,
+  "draws": 272,
+  "harnessBoundary": "Isolated local single-player runtime harness; save/AppData paths redirected; test-process audio forced to zero. New world and original synthetic chests. Native menu receives programmatic callbacks, not physical keyboard/mouse; no multiplayer/host-client transport proof. Not a distributable harness.",
+  "doesNotProve": [
+    "physical keyboard/mouse or IME",
+    "multiplayer transport, different computers, concurrency, disconnect/reconnect",
+    "room-level interior map",
+    "full encyclopedia or stable-final acceptance"
+  ],
+  "checks": [
+    {
+      "name": "save path is isolated before world creation",
+      "passed": true
+    },
+    {
+      "name": "assembly and manifest versions agree",
+      "passed": true
+    },
+    {
+      "name": "invalid persisted Escape falls back to B",
+      "passed": true
+    },
+    {
+      "name": "four box fixtures exposed through stock and directory",
+      "passed": true
+    },
+    {
+      "name": "initial wood total is 1140 across boxes and backpack",
+      "passed": true
+    },
+    {
+      "name": "box directory rows include anchor, capacity and contents",
+      "passed": true
+    },
+    {
+      "name": "registered mod opens its native menu",
+      "passed": true
+    },
+    {
+      "name": "native menu uses full layout at 1440x900",
+      "passed": true
+    },
+    {
+      "name": "standard native menu renders in the installed game",
+      "passed": true
+    },
+    {
+      "name": "first open defaults to cross-box summary",
+      "passed": true
+    },
+    {
+      "name": "real transfers enabled without opt-in",
+      "passed": true
+    },
+    {
+      "name": "native list dispatch selects (O)388",
+      "passed": true
+    },
+    {
+      "name": "summary source strip lists every box that contains wood: 蓝色木箱 ×950 | 原木色木箱 ×30 | 绿色大木箱 ×40",
+      "passed": true
+    },
+    {
+      "name": "source chip switches to per-box mode",
+      "passed": true
+    },
+    {
+      "name": "source chip opened one box tab",
+      "passed": true
+    },
+    {
+      "name": "the clicked blue source is the active box",
+      "passed": true
+    },
+    {
+      "name": "blue box reports 36/36 used slots",
+      "passed": true
+    },
+    {
+      "name": "per-box list only contains this box's aggregated item types",
+      "passed": true
+    },
+    {
+      "name": "per-box wood count is the active box's 950, not the cross-box total",
+      "passed": true
+    },
+    {
+      "name": "backpack click selects the wood stack for this-box deposit",
+      "passed": true
+    },
+    {
+      "name": "still on per-box mode before partial deposit",
+      "passed": true
+    },
+    {
+      "name": "per-box partial deposit moved only the 49 that fit into the blue box",
+      "passed": true
+    },
+    {
+      "name": "per-box partial deposit did not touch any other box",
+      "passed": true
+    },
+    {
+      "name": "per-box partial prompt states actual count and that the rest stayed in the backpack: 已向 VL020农场 · 蓝色木箱 存入 49/120 件；其余 71 件留在背包，未转存其他箱子。",
+      "passed": true
+    },
+    {
+      "name": "per-box standard view renders after deposit",
+      "passed": true
+    },
+    {
+      "name": "add-box button opens the chest picker",
+      "passed": true
+    },
+    {
+      "name": "picker loaded the original world-map texture",
+      "passed": true
+    },
+    {
+      "name": "picker search row is separate from the box panes",
+      "passed": true
+    },
+    {
+      "name": "picker search by location narrows to the Town chest",
+      "passed": true
+    },
+    {
+      "name": "Town search resolves the green big chest",
+      "passed": true
+    },
+    {
+      "name": "picker search by location key shows both FarmHouse boxes",
+      "passed": true
+    },
+    {
+      "name": "picker card click selects the natural wood box",
+      "passed": true
+    },
+    {
+      "name": "confirming the picker closes it and stays in per-box mode",
+      "passed": true
+    },
+    {
+      "name": "picker adds a second box tab without closing the first",
+      "passed": true
+    },
+    {
+      "name": "newly opened natural box becomes active",
+      "passed": true
+    },
+    {
+      "name": "backpack selection and remaining 71 wood survive opening another box",
+      "passed": true
+    },
+    {
+      "name": "second box tab shows its own 30 wood and 20 stone, not the first box's contents",
+      "passed": true
+    },
+    {
+      "name": "multi-tab per-box view renders",
+      "passed": true
+    },
+    {
+      "name": "depositing the remaining 71 goes only into the active natural box",
+      "passed": true
+    },
+    {
+      "name": "second per-box deposit leaves other boxes unchanged",
+      "passed": true
+    },
+    {
+      "name": "complete per-box deposit prompt names this box and count: 已向 VL020农场 · 原木色木箱 存入 71/71 件；只操作此箱，未涉及其他箱子。",
+      "passed": true
+    },
+    {
+      "name": "native list dispatch selects (O)388",
+      "passed": true
+    },
+    {
+      "name": "selecting a box row clears backpack selection",
+      "passed": true
+    },
+    {
+      "name": "per-box withdrawal takes 50 only from the active natural box",
+      "passed": true
+    },
+    {
+      "name": "per-box withdrawal leaves other boxes unchanged",
+      "passed": true
+    },
+    {
+      "name": "per-box withdrawal prompt names this box and count: 已从 VL020农场 · 原木色木箱 取出 50/50 件到背包；只操作此箱，未涉及其他箱子。",
+      "passed": true
+    },
+    {
+      "name": "picker opens again for a third tab",
+      "passed": true
+    },
+    {
+      "name": "Town search remains exact after operations",
+      "passed": true
+    },
+    {
+      "name": "multi-tab workspace holds three open boxes",
+      "passed": true
+    },
+    {
+      "name": "third opened box is active",
+      "passed": true
+    },
+    {
+      "name": "three box tabs are laid out for clicking",
+      "passed": true
+    },
+    {
+      "name": "clicking a tab close button closes only that box",
+      "passed": true
+    },
+    {
+      "name": "closing the active tab switches to another open box",
+      "passed": true
+    },
+    {
+      "name": "closing a tab did not move items",
+      "passed": true
+    },
+    {
+      "name": "mode button returns to cross-box summary",
+      "passed": true
+    },
+    {
+      "name": "switching to summary keeps the session's open tabs for later",
+      "passed": true
+    },
+    {
+      "name": "native list dispatch selects (O)388",
+      "passed": true
+    },
+    {
+      "name": "summary source strip reflects each box's updated counts: 蓝色木箱 ×999 | 原木色木箱 ×51 | 绿色大木箱 ×40",
+      "passed": true
+    },
+    {
+      "name": "cross-box withdrawal took 999 from blue and 31 from natural, leaving green untouched (wood conserved at 1140)",
+      "passed": true
+    },
+    {
+      "name": "cross-box prompt lists actual boxes and moved counts: 跨箱取出 1030/1030 件：VL020农场 · 蓝色木箱 999 件、VL020农场 · 原木色木箱 31 件。",
+      "passed": true
+    },
+    {
+      "name": "cross-box prompt should not claim an untouched box was used",
+      "passed": true
+    },
+    {
+      "name": "resizing switches the box workspace to compact layout",
+      "passed": true
+    },
+    {
+      "name": "compact toolbar switches to per-box mode",
+      "passed": true
+    },
+    {
+      "name": "compact list keeps the open box tabs",
+      "passed": true
+    },
+    {
+      "name": "compact box workspace renders and opens the picker",
+      "passed": true
+    },
+    {
+      "name": "compact picker fits inside the logical viewport",
+      "passed": true
+    },
+    {
+      "name": "compact picker renders clickable box cards",
+      "passed": true
+    },
+    {
+      "name": "compact picker cards and footer stay in order",
+      "passed": true
+    },
+    {
+      "name": "closing compact picker returns to per-box mode without side effects",
+      "passed": true
+    },
+    {
+      "name": "compact per-box list is not empty",
+      "passed": true
+    },
+    {
+      "name": "compact per-box item opens the transfer detail view",
+      "passed": true
+    },
+    {
+      "name": "compact detail renders and returns to the per-box list",
+      "passed": true
+    },
+    {
+      "name": "menu closes cleanly after per-box operations",
+      "passed": true
+    },
+    {
+      "name": "menu reopens after closing",
+      "passed": true
+    },
+    {
+      "name": "reopening returns to cross-box summary",
+      "passed": true
+    },
+    {
+      "name": "reopening starts with no preserved box tabs",
+      "passed": true
+    },
+    {
+      "name": "wood is conserved after all per-box and cross-box operations",
+      "passed": true
+    },
+    {
+      "name": "reopened compact summary renders without stale tab state",
+      "passed": true
+    }
+  ],
+  "sourceHashNormalization": "UTF-8 text without BOM; CRLF normalized to LF (same convention as test provenance)"
+}

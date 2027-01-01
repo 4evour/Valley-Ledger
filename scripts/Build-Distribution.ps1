@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
     [string]$Dotnet,
     [string]$GamePath = 'D:\Steam\steamapps\common\Stardew Valley',
@@ -26,12 +26,19 @@ if ($coverage.items -ne $reader.ItemCount -or $coverage.dataVersion -ne $reader.
 $categoryAudit = Get-Content -LiteralPath (Join-Path $root 'docs/evidence/item-category-audit.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $classifierHash = (Get-FileHash -LiteralPath (Join-Path $root 'src/ValleyLedger/Catalog/ItemCategories.cs') -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($categoryAudit.productionClassifierSha256 -ne $classifierHash) { throw 'Item category audit is out of sync with the classifier.' }
-$runtimeEvidence = Get-Content -LiteralPath (Join-Path $root 'docs/evidence/local-multiplayer-alpha8.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$runtimeEvidence = Get-Content -LiteralPath (Join-Path $root 'docs/evidence/box-workspace-localhost.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $runtimeSourcesMatch = $true
 foreach ($source in $runtimeEvidence.sourceSha256.PSObject.Properties) {
     $path = Join-Path $root $source.Name
-    if (-not (Test-Path -LiteralPath $path) -or (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $source.Value) { $runtimeSourcesMatch = $false; break }
+    if (-not (Test-Path -LiteralPath $path)) { $runtimeSourcesMatch = $false; break }
+    $text = [IO.File]::ReadAllText($path, [Text.Encoding]::UTF8).Replace("`r`n", "`n")
+    $hasher = [Security.Cryptography.SHA256]::Create()
+    try { $hash = [BitConverter]::ToString($hasher.ComputeHash([Text.Encoding]::UTF8.GetBytes($text))).Replace('-', '').ToLowerInvariant() }
+    finally { $hasher.Dispose() }
+    if ($hash -ne $source.Value) { $runtimeSourcesMatch = $false; break }
 }
+$builtDllHash = (Get-FileHash -LiteralPath (Join-Path $root 'src/ValleyLedger/bin/Release/net6.0/ValleyLedger.dll') -Algorithm SHA256).Hash.ToLowerInvariant()
+$testedDllMatches = $runtimeEvidence.testedDllSha256 -eq $builtDllHash
 $manifest = Get-Content -LiteralPath (Join-Path $root 'src/ValleyLedger/manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 if ($manifest.EntryDll -ne 'ValleyLedger.dll' -or $manifest.Version -notmatch '^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$') { throw 'Invalid entry DLL or semantic version.' }
 $zip = Join-Path $OutputDirectory ("ValleyLedger-" + $manifest.Version + '-zh-CN.zip')
@@ -53,7 +60,7 @@ $files = [ordered]@{
     'KNOWLEDGE-LICENSE.md' = 'docs/KNOWLEDGE-LICENSE.md'
     'KNOWLEDGE-COVERAGE.json' = 'docs/evidence/knowledge-coverage.json'
     'KNOWLEDGE-SOURCE-REVIEW.json' = 'docs/evidence/official-zh-text-review.json'
-    'LOCAL-MULTIPLAYER-SMOKE.json' = 'docs/evidence/local-multiplayer-alpha8.json'
+    'LOCAL-MULTIPLAYER-SMOKE.json' = 'docs/evidence/box-workspace-localhost.json'
 }
 foreach ($pair in $files.GetEnumerator()) {
     $destination = Join-Path $package $pair.Key
@@ -72,8 +79,8 @@ foreach ($name in $files.Keys) { $hashes[$name] = (Get-FileHash -LiteralPath (Jo
     checks=@('Release build', 'Bundled dataset accepted by production C# reader', 'ZIP allowlist and file hashes')
     localMultiplayerEvidence='LOCAL-MULTIPLAYER-SMOKE.json'
     localMultiplayerSourcesMatch=$runtimeSourcesMatch
-    localMultiplayerEvidenceScope=if ($runtimeSourcesMatch) { 'Two-process localhost smoke of matching production C# source before metadata-only version bump; this ZIP binary was not relaunched.' } else { 'Historical two-process localhost source evidence; current C# source differs and was not relaunched.' }
-    knownLimits=@('Real transfers are always enabled; native safety guard and same-version peer handshake are still required.', 'Two-computer concurrency, disconnect/save/reconnect are untested.', 'Empty encyclopedia columns show a short no-data label; provenance and coverage states are in Sources.')
+    localMultiplayerEvidenceScope=if ($runtimeSourcesMatch -and $testedDllMatches) { 'Current-source two-process localhost targeted and automatic box-transfer smoke passed; the packaged DLL hash matches the runtime-tested DLL, while the ZIP itself was not separately installed or relaunched.' } elseif ($runtimeSourcesMatch) { 'Two-process localhost smoke passed for matching C# source; this release binary was built from the same clean commit but was not itself relaunched.' } else { 'Historical two-process localhost source evidence; current C# source differs and was not relaunched.' }
+    knownLimits=@('Real transfers are always enabled; native safety guard and same-version peer handshake are still required.', 'Two-computer concurrency, disconnect/save/reconnect and physical input are untested.', 'Per-box targets are token-bound to a live chest and never fall back to automatic cross-box movement when stale.', 'Empty encyclopedia columns show a short no-data label; provenance and coverage states are in Sources.')
     files=$hashes
 } | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $package 'BUILD-INFO.json') -Encoding utf8
 Compress-Archive -LiteralPath $package -DestinationPath $zip

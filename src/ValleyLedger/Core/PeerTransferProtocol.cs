@@ -5,7 +5,7 @@ namespace ValleyLedger.Core;
 // MP-01 / MP-02: messages describe intent, never item factories or replacement inventories.
 internal sealed class PeerTransferMessage
 {
-    public int Protocol { get; set; } = 1;
+    public int Protocol { get; set; } = PeerTransferWire.ProtocolVersion;
     public string Session { get; set; } = "";
     public string Nonce { get; set; } = "";
     public long Sequence { get; set; }
@@ -15,6 +15,9 @@ internal sealed class PeerTransferMessage
     public string After { get; set; } = "";
     public string Direction { get; set; } = "";
     public string Token { get; set; } = "";
+    // Empty means the existing cross-box automatic target. A box-directory token
+    // restricts the batch to that one live chest; the backend never falls back.
+    public string Target { get; set; } = "";
     public int Slot { get; set; } = -1;
     public int Amount { get; set; }
     public int Moved { get; set; }
@@ -29,13 +32,16 @@ internal sealed class PeerTransferMessage
 internal sealed record PeerTransferExecution(string After, byte[] Delta, int Moved, string Detail);
 internal static class PeerTransferWire
 {
+    public const int ProtocolVersion = 2;
     public const int PageSize = 16 * 1024;
     public const int MaximumBytes = 4 * 1024 * 1024;
+    public const int MaximumDetail = 512;
     public static bool Id(string value) => value is not null && Guid.TryParseExact(value, "N", out _);
     public static bool Fingerprint(string value) => value is not null && value.Length == 64 && value.All(c => c is >= '0' and <= '9' or >= 'a' and <= 'f');
     public static string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
     public static bool Operation(PeerTransferMessage value) => CreativeGate.ValidAmount(value.Amount)
-        && Fingerprint(value.Before) && (value.Direction == "withdraw" && Id(value.Token) && value.Slot == -1
+        && Fingerprint(value.Before) && (value.Target == "" || Id(value.Target))
+        && (value.Direction == "withdraw" && Id(value.Token) && value.Slot == -1
             || value.Direction == "deposit" && value.Token == "" && value.Slot is >= 0 and < 1024);
 }
 
@@ -73,7 +79,7 @@ internal sealed class PeerTransferHost
     public void Disconnect(long player) => peers.Remove(player);
     public IReadOnlyList<PeerTransferMessage> Receive(long player, PeerTransferMessage message, long now)
     {
-        if (message.Protocol != 1 || message.Session != session || message.Sequence <= 0
+        if (message.Protocol != PeerTransferWire.ProtocolVersion || message.Session != session || message.Sequence <= 0
             || !peers.TryGetValue(player, out Peer? peer) || message.Nonce != peer.Nonce) return Array.Empty<PeerTransferMessage>();
         if (message.Kind == "prepare")
         {
@@ -124,19 +130,21 @@ internal sealed class PeerTransferHost
                 || result.Delta.Length == 0 && (result.Moved != 0 || result.After != peer.Request.Before))
                 throw new InvalidDataException("Invalid transfer backend result after commit.");
             peer.After = result.After; peer.Delta = result.Delta.ToArray(); peer.Moved = result.Moved;
-            peer.Detail = (result.Detail ?? "")[..Math.Min(result.Detail?.Length ?? 0, 240)];
+            peer.Detail = (result.Detail ?? "")[..Math.Min(result.Detail?.Length ?? 0, PeerTransferWire.MaximumDetail)];
             peer.State = peer.Delta.Length == 0 ? "rejected" : "result";
         }
         catch { peer.State = "uncertain"; peer.Detail = "backend-failed-do-not-retry-move"; }
         return Reply(peer);
     }
     private static bool SameIntent(PeerTransferMessage a, PeerTransferMessage b) => a.Before == b.Before
-        && a.Direction == b.Direction && a.Token == b.Token && a.Slot == b.Slot && a.Amount == b.Amount;
+        && a.Direction == b.Direction && a.Token == b.Token && a.Target == b.Target
+        && a.Slot == b.Slot && a.Amount == b.Amount;
     private IReadOnlyList<PeerTransferMessage> Reply(Peer peer)
     {
         PeerTransferMessage Base() => new() { Session = session, Nonce = peer.Nonce, Sequence = peer.Request!.Sequence,
             Ticket = peer.Ticket, Kind = peer.State, Before = peer.Request.Before, After = peer.After,
-            Amount = peer.Request.Amount, Moved = peer.Moved, Detail = peer.Detail };
+            Direction = peer.Request.Direction, Token = peer.Request.Token, Target = peer.Request.Target,
+            Slot = peer.Request.Slot, Amount = peer.Request.Amount, Moved = peer.Moved, Detail = peer.Detail };
         if (peer.State != "result") return new[] { Base() };
         int count = (peer.Delta.Length + PeerTransferWire.PageSize - 1) / PeerTransferWire.PageSize;
         string hash = PeerTransferWire.Hash(peer.Delta);

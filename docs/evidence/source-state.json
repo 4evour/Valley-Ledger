@@ -2,7 +2,7 @@
   "files": [
     {
       "path": "scripts/Build-Distribution.ps1",
-      "sha256": "0ca58ccc82758bc10b936b481370baf9ad7062d0161c256665331d64b0aa4ea1"
+      "sha256": "a18016ad9fa0c954050b1c3d26772f0f4461eebc494b78511d05ec5451e86408"
     },
     {
       "path": "scripts/Build-TestPackage.ps1",
@@ -145,8 +145,12 @@
       "sha256": "16a5f8beb69f84a6d39dd81aabca0183bd4b8ffa1f3042eb5d3e1afe1907c2f5"
     },
     {
+      "path": "src/ValleyLedger/Core/BoxDirectory.cs",
+      "sha256": "1eed2525b3164f8af116e64a5288c8aa9b4c261d1de0c8f449f0c72b75e15bc7"
+    },
+    {
       "path": "src/ValleyLedger/Core/CompactMenuLayout.cs",
-      "sha256": "617b19defa420fac80c49a5e4eb469f6d7c0d0b2f8ffb82e9b1e5cd21cb3616e"
+      "sha256": "0bb9a5adb0140423b20f4f853a09e4a2544961ff988de8f515fc9c8bfae9cfff"
     },
     {
       "path": "src/ValleyLedger/Core/CreativeGate.cs",
@@ -166,11 +170,11 @@
     },
     {
       "path": "src/ValleyLedger/Core/PeerTransferClient.cs",
-      "sha256": "daec4dbffc7d7f365083620faeb8a3c101a8b81787be06d0fc059a109ab48da9"
+      "sha256": "af8269bb52c93ff37422c0c23eabfc6d4eadedf3c3bb558de2c64df179e367d0"
     },
     {
       "path": "src/ValleyLedger/Core/PeerTransferProtocol.cs",
-      "sha256": "c74283f2e3e20f8cb7702e4dae8074dcc6f7c0fdbeba554ea3b4f8de6ebcfb5f"
+      "sha256": "04a3bd76017683504911e5b84810a56f6d41ff94d562f6eb9eca34ab86e0b02b"
     },
     {
       "path": "src/ValleyLedger/Core/StockSnapshot.cs",
@@ -189,8 +193,12 @@
       "sha256": "fbe93289a0df8405c4a7ff475fc4aa1aa9d7fa6859a263bd1b6553ccd53f94c3"
     },
     {
+      "path": "src/ValleyLedger/Core/TransferNarrative.cs",
+      "sha256": "b2273c38b353aa70fe962b78c242b5edc57d082133d11dd6c5f5f3c4089555e1"
+    },
+    {
       "path": "src/ValleyLedger/manifest.json",
-      "sha256": "c87834e8947d6898d8e99ff17b746cc377fba8d935230808945f7ced5b5ae73e"
+      "sha256": "658baa0ecbb2439fbb541195e2efd7ab50e6320263e408fdb7433692fb7ce949"
     },
     {
       "path": "src/ValleyLedger/ModEntry.cs",
@@ -201,8 +209,12 @@
       "sha256": "f204e5b02c40750f39aa479a5b9a750d906c1eb750427f669b5e157a6537e3e7"
     },
     {
+      "path": "src/ValleyLedger/Runtime/LedgerSession.Boxes.cs",
+      "sha256": "42ee035d1e32d8c7b38b1921de703836bd83ca883c6278c6160bce5c176e7ec3"
+    },
+    {
       "path": "src/ValleyLedger/Runtime/LedgerSession.cs",
-      "sha256": "57bd5cf89ba28354b2e7e1c017f8cd590671c0d4cbf983d11ed59f56e5c7fc50"
+      "sha256": "cabfb67ad2d7185fa7d313563e531d864c4bfb28eaab5bc8d1b901f937ccf259"
     },
     {
       "path": "src/ValleyLedger/Runtime/LedgerSession.Preferences.cs",
@@ -214,7 +226,7 @@
     },
     {
       "path": "src/ValleyLedger/Runtime/PeerTransferRuntime.cs",
-      "sha256": "1766443969ac70a31dc4e17812fd73a8a9d699f7e96a6cbc55564f893c72102c"
+      "sha256": "777e7de81246bf73264d21a51f9a6cddd3609704b4c4f63808b8100fa318018e"
     },
     {
       "path": "src/ValleyLedger/Storage/GameStacks.cs",
@@ -238,11 +250,15 @@
     },
     {
       "path": "src/ValleyLedger/Storage/WorldStorage.cs",
-      "sha256": "79c8864deb384fa80a7a28a3f93fb8b4a5f1006144f1fb32aee79cc737e1fa5d"
+      "sha256": "1bd3edc07450125d930d9920947239cec3d86c7f94a956d2974dadb08eace652"
     },
     {
       "path": "src/ValleyLedger/UI/LedgerCalendarMenu.cs",
       "sha256": "7ffc9c33ba84e98691ffbaf6ef8cce562288d84abf31b6c20dab2c5112bc3249"
+    },
+    {
+      "path": "src/ValleyLedger/UI/LedgerMenu.Boxes.cs",
+      "sha256": "0a650a8df577b80d9f7f1e81d22207569fb5d4f20aab7b1b34021d70ba63f840"
     },
     {
       "path": "src/ValleyLedger/UI/LedgerMenu.Calendar.cs",
@@ -250,19 +266,19 @@
     },
     {
       "path": "src/ValleyLedger/UI/LedgerMenu.cs",
-      "sha256": "a2e6d4ffbb1d1dbabe7f407ff30c10e038e493f253b1508514cd705c8cae69d0"
+      "sha256": "0fca50481bde1805e239249cb4e1c4f42479c2f3d46d9a943c5cf47352db4722"
     },
     {
       "path": "src/ValleyLedger/UI/LedgerMenu.Options.cs",
-      "sha256": "45b32c48b343a63e7edf583293597bf72ea208cf1901f2cd9f0fb791e36df3fc"
+      "sha256": "46cfd24f21c9655d1cb441a62d1034d388b29923a98063ce875221e4f9f95f40"
     },
     {
       "path": "src/ValleyLedger/UI/LedgerMenu.Presentation.cs",
-      "sha256": "48891c96dc6717b939c26a74038f81253b4241e882d1defbd47f9c0fa4fa985a"
+      "sha256": "6cfbb0144d100e992eba20bbdebeee17e13c80ef20c535526800e3e4ffa9877f"
     },
     {
       "path": "src/ValleyLedger/ValleyLedger.csproj",
-      "sha256": "ebc57ec8dd2fdb9ed113aa60e7d97f4bbbf13b471811962cf88ae4e647dd39f7"
+      "sha256": "0e0a332563df8af288bf4ceb34deae9d8bf7e55750af45d2fc55a5d9539f97a4"
     },
     {
       "path": "tests/knowledge/test_collections.py",
@@ -305,6 +321,10 @@
       "sha256": "f54ad3e623cfe21556855ee77d87a0293cd856ce6d675d06f4cf0badd73fc48f"
     },
     {
+      "path": "tests/ValleyLedger.CoreTests/BoxWorkspaceChecks.cs",
+      "sha256": "89c06220b9f9b71619c3b1f883009e6972a808d631401844002c4a7a44b2ad81"
+    },
+    {
       "path": "tests/ValleyLedger.CoreTests/CalendarChecks.cs",
       "sha256": "bc8cfe8ee87cd40511cac803b4aa3b6f0a8ad40a7f03fbdc3f443abea2a2a2fc"
     },
@@ -318,7 +338,7 @@
     },
     {
       "path": "tests/ValleyLedger.CoreTests/LayoutChecks.cs",
-      "sha256": "10e43ad6d0712723aa54dbf07916ec8535421219ecfd84a7cb20cf1595216f26"
+      "sha256": "03024f5a71f9ec5c17b31cf9c94e178c4fe1cc9d4e7b70ad451455bc7478130d"
     },
     {
       "path": "tests/ValleyLedger.CoreTests/OpenKeyChecks.cs",
@@ -330,7 +350,7 @@
     },
     {
       "path": "tests/ValleyLedger.CoreTests/Program.cs",
-      "sha256": "b10f2a1c96a47cb892111184c9ab503c6d8046f2ac5aa19fe149b0dcba1d8261"
+      "sha256": "629835c1b7f4925ab42be7cdf35369d3d4645b87869505ccaa159d3e25681673"
     },
     {
       "path": "tests/ValleyLedger.CoreTests/SelectionChecks.cs",
@@ -342,7 +362,7 @@
     },
     {
       "path": "tests/ValleyLedger.CoreTests/ValleyLedger.CoreTests.csproj",
-      "sha256": "3c5eca828c347988ecc4785f65545483f52d7ae78e8c732fb46808ecc7d1659d"
+      "sha256": "ee42998d63ee0508b6a7313d4828cad5ce7b40a8ce12c4fea69c25528ee470c3"
     },
     {
       "path": "tests/ValleyLedger.GameAdapterTests/AdapterChecks.cs",
